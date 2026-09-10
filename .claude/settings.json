@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --screenshot=/tmp/homepage-check.png --window-size=1280,900 http://localhost:5179/)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --screenshot=/tmp/homepage-full.png --window-size=1280,1200 http://localhost:5179/)",
+      "Bash(xargs cat)",
+      "Bash(node -e ' *)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --screenshot=/tmp/homepage-tall.png --window-size=1280,1400 --virtual-time-budget=5000 http://localhost:5179/)",
+      "Bash(pkill -f \"vite --port\")",
+      "WebFetch(domain:vercel.com)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --screenshot=/tmp/vercel-ship.png --window-size=1440,900 --virtual-time-budget=5000 \"https://vercel.com/ship\")",
+      "Bash(curl -s http://localhost:5180)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --screenshot=/tmp/homepage-hero.png --window-size=1440,900 --virtual-time-budget=5000 http://localhost:5180/)",
+      "Bash(npx --yes playwright screenshot --browser=chromium --viewport='1440x900' http://localhost:5180/ /tmp/pw-test.png)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --screenshot=/tmp/buttons-zoom.png --window-size=600,400 --virtual-time-budget=5000 http://localhost:5180/)",
+      "Bash(mkdir -p /Users/sajidreshamwala/dev-projects/double-mellow-site/public/inspo)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --screenshot=/Users/sajidreshamwala/dev-projects/double-mellow-site/public/inspo/vercel-ship.png --window-size=1440,900 --virtual-time-budget=5000 \"https://vercel.com/ship\")",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --screenshot=/Users/sajidreshamwala/dev-projects/double-mellow-site/public/inspo/seong-ryul.png --window-size=1440,1200 --virtual-time-budget=5000 \"https://seongryul.com\")",
+      "Bash(lsof -ti:5180)",
+      "Bash(xargs kill)",
+      "Bash(curl -so /dev/null -w \"%{http_code}\" http://localhost:5180/inspo)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --screenshot=/tmp/inspo-page.png --window-size=1440,900 --virtual-time-budget=5000 http://localhost:5180/inspo)",
+      "Bash(xargs ls -lt)",
+      "Bash(find /var/folders -maxdepth 5 -name \"*.png\" -newer /Users/sajidreshamwala/dev-projects/double-mellow-site/package.json 2>/dev/null | head -20)",
+      "Read(//private/var/folders/**)",
+      "Bash(npx shadcn@latest add button -y)",
+      "Bash(curl -so /dev/null -w \"%{http_code}\" http://localhost:5180/)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --screenshot=/tmp/shadcn-buttons.png --window-size=1440,1400 --virtual-time-budget=8000 http://localhost:5180/)",
+      "Bash(ls -la /Users/sajidreshamwala/dev-projects/fold-llm/ 2>/dev/null | head -5 && echo \"---\" && ls -la /Users/sajidreshamwala/dev-projects/durham-waterways/ 2>/dev/null | head -5)",
+      "Read(//Users/sajidreshamwala/dev-projects/**)",
+      "Read(//Users/sajidreshamwala/dev-projects/durham-waterways/**)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --screenshot=/tmp/theme-creek.png --window-size=1440,900 --virtual-time-budget=6000 \"http://localhost:5180/#\")",
+      "Bash(lsof -iTCP -sTCP:LISTEN -n -P)"
+    ],
+    "additionalDirectories": [
+      "/Users/sajidreshamwala/dev-projects/double-mellow-site/public"
+    ]
+  }
+}

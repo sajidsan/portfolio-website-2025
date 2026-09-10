@@ -1,193 +1,287 @@
-
-import { useEffect, useRef, useState } from "react"
-import ProjectCard from "@/components/ProjectCard"
-import TextRotate, { type TextRotateRef } from "@/fancy/components/text/text-rotate"
 import { motion } from "framer-motion"
+import { Link } from "react-router-dom"
+import { Button } from "@/components/ui/button"
+import { ArrowRight } from "lucide-react"
 import ScrollReveal from "@/components/ScrollReveal"
-import { Link, useLocation } from 'react-router-dom'
 import Footer from "@/components/footer"
-import HeaderBackground from "@/components/HeaderBackground"
-import WhatIDo from "@/components/WhatIDo"
-import LogoBar from "@/components/LogoBar"
+import Approach from "@/components/Approach"
+import ServicesListSection from "@/components/ServicesListSection"
+
+const thinkingPosts = [
+  {
+    title: "Improvisation and the Death (and Birth) of the Framework",
+    href: "https://the-year-of.ghost.io/improvisation-and-the-death-and-birth-of-the-framework/",
+    tag: "Design + Jazz",
+  },
+  {
+    title: "Vibe Coding and the Case for the Struggle",
+    href: "https://the-year-of.ghost.io/vibe-coding-and-the-case-for-the-struggle/",
+    tag: "AI + Tools",
+  },
+]
 
 export default function HomePage() {
-    const { hash } = useLocation()
-    const textRotateRef = useRef<TextRotateRef | null>(null)
-    const tapAudioRef = useRef<HTMLAudioElement | null>(null)
-    const [isInstantRotate, setIsInstantRotate] = useState(false)
-
-    useEffect(() => {
-      tapAudioRef.current = new Audio("/sounds/snd02-piano/tap_01.wav")
-      tapAudioRef.current.preload = "auto"
-    }, [])
-
-    useEffect(() => {
-      if (hash === "#projects") {
-        const section = document.getElementById("projects")
-        if (section) {
-          section.scrollIntoView({ behavior: "smooth", block: "start" })
-        }
-      }
-    }, [hash])
-
-    const handleRotateClick = () => {
-      if (tapAudioRef.current) {
-        tapAudioRef.current.currentTime = 0
-        tapAudioRef.current.play().catch(() => {})
-      }
-      setIsInstantRotate(true)
-      requestAnimationFrame(() => {
-        textRotateRef.current?.next()
-        setIsInstantRotate(false)
-      })
-    }
-
-    return (
-
+  return (
     <>
-
-    <section className="relative w-full min-h-screen flex items-center justify-center font-overused-grotesk bg-white dark:text-muted text-foreground font-light overflow-hidden p-8 sm:py-64">
-    <HeaderBackground className="inset-0" variantOverride="svg" />
-
-    <div className="flex flex-col items-center text-center z-10">
-        <ScrollReveal>
-        <img
-        src="/images/photo-me.png"
-        alt="Hero Decoration"
-        className="w-32 h-32 sm:w-48 sm:h-48 mb-8 object-contain"
+      {/* ── Hero ───────────────────────────────────────────────── */}
+      <section
+        className="relative w-full min-h-screen flex items-center justify-center overflow-hidden pt-48 pb-24 px-6 sm:px-10 lg:px-16"
+        style={{ background: "var(--md-sys-color-background)" }}
+      >
+        <div
+          className="absolute inset-0 pointer-events-none"
+          aria-hidden="true"
+          style={{
+            background:
+              "radial-gradient(ellipse 80% 60% at 60% 40%, color-mix(in srgb, var(--md-sys-color-primary-container) 40%, transparent), transparent)",
+          }}
         />
-        </ScrollReveal>
-        <ScrollReveal
-          delay={.8}
-        >
-          <motion.div className="text-4xl leading-tight sm:text-5xl font-light text-black z-10" layout>
-            <div>
-              Hi, I'm <span className="">Saj</span> and<br />I help teams{" "}
-              <button
-                type="button"
-                onClick={handleRotateClick}
-                data-sound-click="custom"
-                className="inline-block align-baseline relative top-[0px] border-0 bg-transparent p-0 transition-transform duration-200 ease-out hover:scale-[1.03] cursor-pointer"
-                aria-label="Rotate highlighted word"
-              >
-                <TextRotate
-                  ref={textRotateRef}
-                  texts={["build", "connect", "create", "align", "inspire", "lead", "launch", "prototype", "imagine"]}
-                  mainClassName="inline-block text-black px-3 bg-lime-300 overflow-hidden py-1 rounded-lg relative top-[24px]"
-                  staggerFrom="last"
-                  initial={isInstantRotate ? { y: 0, opacity: 1 } : { y: "100%" }}
-                  animate={{ y: 0 }}
-                  exit={isInstantRotate ? { y: 0, opacity: 0 } : { y: "-120%" }}
-                  staggerDuration={0.025}
-                  splitLevelClassName="overflow-hidden pb-1"
-                  transition={isInstantRotate ? { duration: 0 } : { type: "spring", damping: 60, stiffness: 500 }}
-                  rotationInterval={2500}
-                />
-              </button>
+
+        <div className="relative z-10 max-w-4xl w-full mx-auto">
+          <ScrollReveal delay={0.05}>
+            <p
+              className="mb-5 uppercase tracking-widest text-xs font-semibold"
+              style={{ color: "var(--md-sys-color-secondary)", letterSpacing: "0.12em" }}
+            >
+              Double Mellow
+            </p>
+          </ScrollReveal>
+
+          <ScrollReveal delay={0.15}>
+            <motion.h1
+              className="leading-tight mb-6"
+              style={{
+                fontSize: "clamp(2.5rem, 6vw, 4rem)",
+                lineHeight: 1.1,
+                color: "var(--md-sys-color-on-surface)",
+                fontFamily: "'Poppins', sans-serif",
+                fontWeight: 700,
+                letterSpacing: "-0.02em",
+              }}
+            >
+              Most companies are building AI tools nobody uses.
+            </motion.h1>
+          </ScrollReveal>
+
+          <ScrollReveal delay={0.3}>
+            <p
+              className="mb-4 max-w-2xl"
+              style={{
+                fontSize: "var(--md-sys-typescale-title-large-size)",
+                lineHeight: 1.6,
+                color: "var(--md-sys-color-on-surface-variant)",
+                fontFamily: "var(--md-sys-typescale-body-font)",
+              }}
+            >
+              I find out what people actually need before your team commits six months to building it. Research, facilitation, and working prototypes, so the decision gets made with evidence instead of momentum.
+            </p>
+            <p
+              className="mb-10 max-w-2xl"
+              style={{
+                fontSize: "var(--md-sys-typescale-body-large-size)",
+                lineHeight: 1.6,
+                color: "var(--md-sys-color-on-surface-variant)",
+                fontFamily: "var(--md-sys-typescale-body-font)",
+              }}
+            >
+              Ten years designing AI products, including four at Google. Durham, NC.
+            </p>
+          </ScrollReveal>
+
+          <ScrollReveal delay={0.45}>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button asChild size="lg">
+                <Link to="/services">How I work</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <Link to="/work">Past work</Link>
+              </Button>
             </div>
-          </motion.div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ── Credibility line ───────────────────────────────────── */}
+      <section
+        className="py-16 px-6 sm:px-10 lg:px-16"
+        style={{
+          background: "var(--md-sys-color-surface-container)",
+          borderTop: "1px solid var(--md-sys-color-outline-variant)",
+          borderBottom: "1px solid var(--md-sys-color-outline-variant)",
+        }}
+      >
+        <ScrollReveal delay={0.1}>
+          <p
+            className="max-w-3xl mx-auto text-center"
+            style={{
+              fontSize: "var(--md-sys-typescale-title-large-size)",
+              lineHeight: 1.65,
+              color: "var(--md-sys-color-on-surface)",
+              fontFamily: "var(--md-sys-typescale-body-font)",
+            }}
+          >
+            At Google I co-designed the co-creation program behind Bard and Gemini and helped ship Relay. Twelve engagements across eighteen months, and the process other teams used to run their own.
+          </p>
         </ScrollReveal>
-        <LogoBar />
-    </div>
-  </section>
-        
-        <WhatIDo />
+      </section>
 
-        <section id="projects" className="scroll-mt-24">
-        
-            <ProjectCard 
-            title="InsightUX"
-            period="Google, 2018 - 2023" 
-            summary="At InsightUX, I co-designed our co-creation program to help teams across Google incorporate AI into their product architecture."
-            imageUrl="/images/preview-cocreation-alt.png"
-            logoUrl="images/logo-google-g.png"
-            href="/coCreation"
+      {/* ── The Approach (principles) ──────────────────────────── */}
+      <Approach />
+
+      {/* ── How engagements work ───────────────────────────────── */}
+      <ServicesListSection />
+
+      {/* ── Thinking in public ─────────────────────────────────── */}
+      <section
+        className="py-24 px-6 sm:px-10 lg:px-16"
+        style={{ background: "var(--md-sys-color-surface-container-low)" }}
+      >
+        <div className="max-w-6xl mx-auto">
+          <ScrollReveal delay={0.1}>
+            <p
+              className="mb-2 uppercase tracking-widest text-xs font-semibold"
+              style={{ color: "var(--md-sys-color-secondary)" }}
             >
-
-
-            </ProjectCard>
-            <ProjectCard 
-            title="Relay"
-            period="Google, 2018 - 2023" 
-            summary="While working on Relay, I helped transition a design-to-code research project into a user-facing product."
-            imageUrl="/images/preview-relay.png"
-            logoUrl="images/logo-google-g.png"
-            href="/relay"
+              Thinking in public
+            </p>
+            <h2
+              className="mb-4 font-sans font-semibold"
+              style={{
+                fontSize: "var(--md-sys-typescale-headline-medium-size)",
+                lineHeight: "var(--md-sys-typescale-headline-medium-line-height)",
+                color: "var(--md-sys-color-on-surface)",
+              }}
             >
-            </ProjectCard>
-            <ProjectCard 
-            title="Therachat"
-            period="2016 - 2018" 
-            summary="At Therachat, I guided our team through 6 months of design sprints, helped us find a new product direction, and lead the design of our mobile and webapps from the ground up."
-            imageUrl="/images/therachat-cover.png"
-            logoUrl="/images/logo-therachat.png"
-            href="/therachat"
-            accentColor='#222222'
+              Ideas I'm working through
+            </h2>
+            <p
+              className="mb-12 max-w-xl"
+              style={{
+                color: "var(--md-sys-color-on-surface-variant)",
+                fontSize: "var(--md-sys-typescale-body-large-size)",
+                lineHeight: 1.7,
+              }}
             >
+              Essays on design, AI, and the odd overlap between jazz improvisation and product strategy.
+            </p>
+          </ScrollReveal>
 
-            </ProjectCard>
-            <ProjectCard 
-            title="Jut Analytics"
-            period="2014 - 2015" 
-            summary="At Jut I launched apps and introduced a team to user centered design."
-            imageUrl="/images/preview-jut.png"
-            logoUrl="/images/logo-jut-j.png"
-            href="/jut"
-            
+          <div className="flex flex-col gap-4 max-w-2xl">
+            {thinkingPosts.map((post, i) => (
+              <ScrollReveal key={post.href} delay={0.2 + i * 0.1}>
+                <a
+                  href={post.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-start justify-between gap-4 p-5 group"
+                  style={{
+                    background: "var(--md-sys-color-surface)",
+                    borderRadius: "var(--md-sys-shape-corner-medium)",
+                    border: "1px solid var(--md-sys-color-outline-variant)",
+                    textDecoration: "none",
+                    transition: "box-shadow 200ms",
+                  }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLElement).style.boxShadow =
+                      "var(--md-sys-elevation-level1)"
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLElement).style.boxShadow = "none"
+                  }}
+                >
+                  <div>
+                    <span
+                      className="inline-block mb-2 px-2 py-0.5 rounded text-xs font-medium"
+                      style={{
+                        background: "var(--md-sys-color-tertiary-container)",
+                        color: "var(--md-sys-color-on-tertiary-container)",
+                      }}
+                    >
+                      {post.tag}
+                    </span>
+                    <p
+                      className="font-medium"
+                      style={{
+                        fontSize: "var(--md-sys-typescale-title-medium-size)",
+                        color: "var(--md-sys-color-on-surface)",
+                        lineHeight: 1.4,
+                      }}
+                    >
+                      {post.title}
+                    </p>
+                  </div>
+                  <span
+                    className="material-symbols-outlined shrink-0 mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
+                    style={{ fontSize: "20px", color: "var(--md-sys-color-primary)" }}
+                  >
+                    open_in_new
+                  </span>
+                </a>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          <ScrollReveal delay={0.5}>
+            <div className="mt-8 flex justify-start">
+              <Button asChild variant="ghost">
+                <Link to="/writing">All essays <ArrowRight className="ml-1 h-4 w-4" /></Link>
+              </Button>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ── CTA strip ──────────────────────────────────────────── */}
+      <section
+        className="py-20 px-6 sm:px-10 lg:px-16 text-center"
+        style={{
+          background: "var(--md-sys-color-primary)",
+          color: "var(--md-sys-color-on-primary)",
+        }}
+      >
+        <ScrollReveal delay={0.1}>
+          <p
+            className="mb-2 uppercase tracking-widest text-xs font-semibold opacity-70"
+          >
+            Let's talk
+          </p>
+          <h2
+            className="mb-4"
+            style={{
+              fontSize: "clamp(1.75rem, 4vw, 2.75rem)",
+              lineHeight: 1.2,
+              color: "var(--md-sys-color-on-primary)",
+              fontFamily: "'Poppins', sans-serif",
+              fontWeight: 700,
+              letterSpacing: "-0.02em",
+            }}
+          >
+            About to build something expensive?
+          </h2>
+          <p
+            className="mb-10 max-w-md mx-auto opacity-80"
+            style={{
+              fontSize: "var(--md-sys-typescale-body-large-size)",
+              lineHeight: 1.7,
+              fontFamily: "var(--md-sys-typescale-body-font)",
+            }}
+          >
+            Worth a conversation before you do. I take on a small number of engagements at a time: discovery, workshops, and design-led builds.
+          </p>
+          <Button asChild variant="secondary" size="lg">
+            <a
+              href="https://www.linkedin.com/in/sajidreshamwala"
+              target="_blank"
+              rel="noreferrer"
+              data-sound-external="linkedin"
             >
+              Start a conversation
+            </a>
+          </Button>
+        </ScrollReveal>
+      </section>
 
-            </ProjectCard>
-            <ProjectCard 
-            title="Yahoo Finance"
-            period="2013 - 2014" 
-            summary="With Yahoo Finance, I honed my user centered approach to design while developing web and mobile investing tools."
-            imageUrl="/images/preview-yahoo.png"
-            logoUrl="/images/logo-yahoo.png"
-            href="https://yahoo.com"
-            hideButton={true}
-            >
-
-            </ProjectCard>
-            <motion.div
-                className="relative bg-black
-                            bg-[url(/images/preview-bg-yahoo-research.png)]
-                            bg-cover bg-top
-                            p-4
-                            pt-6 pb-8
-                            border-none
-                            sm:px-44 sm:pt-40 sm:pb-56
-                            flex flex-col md:flex-row
-                            overflow-hidden
-                "
-            >   
-                <div className="p-0 sm:p-12
-                                md:w-2/6
-                                ">
-                    <img className="w-auto h-14 pb-2" src="/images/logo-yahoo-white.png"/>
-                    <h1 className="mb-2 text-5xl text-white font-regular leading-12">Yahoo Research</h1>
-                    <p className="mb-2 text-base text-white">2012 - 2013</p>
-                    <p className="mb-6 font-serif text-xl max-w-prose text-white">As a researcher, I led Yahoo! media teams through ethnographic research, prototyping of initial concepts, and evaluating of prototypes with rapid usability sessions.</p>
-                    <Link 
-                        to="/yahooResearch" 
-                        className={`px-6 py-2 border-2 border-white text-white text-lg rounded-md hover:bg-purple-600 hover:border-purple-600 hover:text-white transition`}>
-                        See Work
-                    </Link>
-                    
-                    
-
-                </div>
-                
-                 
-                
-                  
-                
-            </motion.div>
-          
-        </section>
-        <section>
-        <Footer></Footer>
-        </section>
-           
-        </>
-    )
+      <Footer />
+    </>
+  )
 }

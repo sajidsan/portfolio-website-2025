@@ -104,7 +104,7 @@ export default function RelayPage() {
 
         <TextAndTitle
             title="Drawing the Box, Then Filling It"
-            text="We had to make something real out of a fuzzy prototype. I scoped v1 by carving out a narrow but clear slice—just enough to test, just enough to teach. Constraints became our canvas."
+            text="We had to make something real out of a fuzzy prototype. I scoped v1 by carving out a narrow but clear slice, just enough to test, just enough to teach. Constraints became our canvas."
             >
 
         </TextAndTitle>

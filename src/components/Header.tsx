@@ -1,85 +1,187 @@
+import { Link, useLocation } from "react-router-dom"
+import { useState } from "react"
+import { ThemeSwitcher } from "@/components/ThemeSwitcher"
 
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useState, type MouseEvent } from "react";
+const navLinks = [
+  { label: "Services", to: "/services" },
+  { label: "Work", to: "/work" },
+  { label: "Writing", to: "/writing" },
+  { label: "About", to: "/about" },
+  ...(import.meta.env.DEV ? [{ label: "Inspo", to: "/inspo" }] : []),
+]
 
 export default function Header() {
-    const [isOpen, setIsOpen] = useState(false);
-    const location = useLocation();
-    const navigate = useNavigate();
+  const [isOpen, setIsOpen] = useState(false)
+  const location = useLocation()
 
-    const handleProjectsClick = (event: MouseEvent<HTMLAnchorElement>) => {
-        if (location.pathname === "/") {
-            event.preventDefault();
-            const section = document.getElementById("projects");
-            if (section) {
-                section.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
-            navigate("/#projects", { replace: true });
-            setIsOpen(false);
-            return;
-        }
-        setIsOpen(false);
-    };
+  const isActive = (to: string) => location.pathname === to
 
-    return (
-        <header className= "fixed top-0 w-full z-50 bg-white/40 backdrop-blur-sm text-neutral-900 overflow-visible">
-            <div className="relative flex items-center py-4 px-4 sm:px-10 md:px-14 lg:px-56 xl:px-56 w-full">
-                <Link 
-                    to="/" 
-                    className="text-lg font-semibold hover:text-blue-700"
-                    >
-                    Sajid <span className="hidden sm:inline">Reshamwala</span>
-                </Link>
-                <button
-                    aria-label="Toggle navigation"
-                    className="sm:hidden inline-flex items-center justify-center p-2 rounded-md hover:bg-black/5 transition focus:outline-none focus:ring-2 focus:ring-blue-500 ml-auto"
-                    onClick={() => setIsOpen((prev) => !prev)}
-                >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 96 960 960"
-                        fill="currentColor"
-                        className="text-neutral-900"
-                    >
-                        <path d="M120 816v-60h720v60H120Zm0-210v-60h720v60H120Zm0-210v-60h720v60H120Z" />
-                    </svg>
-                </button>
-                <nav className="hidden sm:flex items-center space-x-8 text-sm font-medium ml-auto">
-                    <Link to="/about" className="hover:text-blue-700">About</Link>
-                    <Link to="/writing" className="hover:text-blue-700">Writing</Link>
-                    <Link to="/#projects" className="hover:text-blue-700" onClick={handleProjectsClick}>Projects</Link>
-                    <a
-                        href="https://www.linkedin.com/in/sajidreshamwala"
-                        className="hover:text-blue-700"
-                        target="_blank"
-                        rel="noreferrer"
-                        data-sound-external="linkedin"
-                    >
-                        LinkedIn
-                    </a>
-                </nav>
-                {isOpen && (
-                    <div className="absolute left-0 right-0 top-full mt-2 bg-white/95 backdrop-blur-md border border-neutral-200 rounded-lg shadow-lg sm:hidden">
-                        <nav className="flex flex-col divide-y divide-neutral-200 text-sm font-medium">
-                            <Link to="/about" className="px-4 py-3 hover:bg-neutral-50" onClick={() => setIsOpen(false)}>About</Link>
-                            <Link to="/writing" className="px-4 py-3 hover:bg-neutral-50" onClick={() => setIsOpen(false)}>Writing</Link>
-                            <Link to="/#projects" className="px-4 py-3 hover:bg-neutral-50" onClick={handleProjectsClick}>Projects</Link>
-                            <a
-                                href="https://www.linkedin.com/in/sajidreshamwala"
-                                className="px-4 py-3 hover:bg-neutral-50"
-                                target="_blank"
-                                rel="noreferrer"
-                                data-sound-external="linkedin"
-                                onClick={() => setIsOpen(false)}
-                            >
-                                LinkedIn
-                            </a>
-                        </nav>
-                    </div>
-                )}
-            </div>
-        </header>
-    );
+  return (
+    <header
+      className="fixed top-0 w-full z-50 overflow-visible"
+      style={{
+        background: "color-mix(in srgb, var(--md-sys-color-surface) 88%, transparent)",
+        backdropFilter: "blur(14px)",
+        WebkitBackdropFilter: "blur(14px)",
+        borderBottom: "1px solid var(--md-sys-color-outline-variant)",
+      }}
+    >
+      <div className="relative flex items-center h-14 px-6 sm:px-10 lg:px-16 w-full max-w-screen-2xl mx-auto">
+
+        {/* Wordmark */}
+        <Link
+          to="/"
+          className="flex items-center gap-2 shrink-0 mr-6"
+          style={{ textDecoration: "none" }}
+          onClick={() => setIsOpen(false)}
+        >
+          <span
+            className="text-sm font-semibold tracking-wide uppercase"
+            style={{
+              color: "var(--md-sys-color-primary)",
+              letterSpacing: "0.08em",
+              fontFamily: "var(--md-sys-typescale-label-large-font)",
+            }}
+          >
+            Double Mellow
+          </span>
+        </Link>
+
+        {/* Desktop Nav */}
+        <nav className="hidden sm:flex items-center gap-1">
+          {navLinks.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className="relative px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-150"
+              style={{
+                color: isActive(link.to)
+                  ? "var(--md-sys-color-primary)"
+                  : "var(--md-sys-color-on-surface-variant)",
+                background: isActive(link.to)
+                  ? "var(--md-sys-color-secondary-container)"
+                  : "transparent",
+                fontFamily: "var(--md-sys-typescale-label-large-font)",
+                letterSpacing: "var(--md-sys-typescale-label-large-tracking)",
+              }}
+              onMouseEnter={(e) => {
+                if (!isActive(link.to))
+                  (e.currentTarget as HTMLElement).style.background =
+                    "var(--md-sys-color-surface-container)"
+              }}
+              onMouseLeave={(e) => {
+                if (!isActive(link.to))
+                  (e.currentTarget as HTMLElement).style.background = "transparent"
+              }}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Right side — theme switcher + LinkedIn */}
+        <div className="hidden sm:flex items-center gap-3 ml-auto">
+          <ThemeSwitcher />
+
+          <a
+            href="https://www.linkedin.com/in/sajidreshamwala"
+            target="_blank"
+            rel="noreferrer"
+            data-sound-external="linkedin"
+            className="px-4 py-1.5 rounded-full text-sm font-medium border transition-colors duration-150"
+            style={{
+              color: "var(--md-sys-color-primary)",
+              borderColor: "var(--md-sys-color-outline)",
+              fontFamily: "var(--md-sys-typescale-label-large-font)",
+            }}
+            onMouseEnter={(e) => {
+              const el = e.currentTarget as HTMLElement
+              el.style.background = "var(--md-sys-color-primary-container)"
+              el.style.borderColor = "var(--md-sys-color-primary)"
+            }}
+            onMouseLeave={(e) => {
+              const el = e.currentTarget as HTMLElement
+              el.style.background = "transparent"
+              el.style.borderColor = "var(--md-sys-color-outline)"
+            }}
+          >
+            LinkedIn
+          </a>
+        </div>
+
+        {/* Mobile — theme switcher + hamburger */}
+        <div className="sm:hidden ml-auto flex items-center gap-2">
+          <ThemeSwitcher />
+          <button
+            aria-label="Toggle navigation"
+            className="flex items-center justify-center w-9 h-9 rounded-full transition-colors"
+            onClick={() => setIsOpen((prev) => !prev)}
+            style={{ color: "var(--md-sys-color-on-surface)" }}
+          >
+            <span
+              className="material-symbols-outlined"
+              style={{
+                fontSize: "22px",
+                fontVariationSettings: "'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 22",
+              }}
+            >
+              {isOpen ? "close" : "menu"}
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile drawer */}
+      {isOpen && (
+        <div
+          className="sm:hidden mx-3 mb-3 overflow-hidden"
+          style={{
+            background: "var(--md-sys-color-surface-container-low)",
+            boxShadow: "var(--md-sys-elevation-level2)",
+            borderRadius: "var(--md-sys-shape-corner-large)",
+          }}
+        >
+          <nav className="flex flex-col py-2">
+            {navLinks.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className="flex items-center gap-3 px-6 py-3 text-sm font-medium"
+                style={{
+                  color: isActive(link.to)
+                    ? "var(--md-sys-color-primary)"
+                    : "var(--md-sys-color-on-surface)",
+                  background: isActive(link.to)
+                    ? "var(--md-sys-color-secondary-container)"
+                    : "transparent",
+                  fontFamily: "var(--md-sys-typescale-label-large-font)",
+                }}
+                onClick={() => setIsOpen(false)}
+              >
+                {link.label}
+              </Link>
+            ))}
+            <div
+              className="mx-4 my-1"
+              style={{ height: "1px", background: "var(--md-sys-color-outline-variant)" }}
+            />
+            <a
+              href="https://www.linkedin.com/in/sajidreshamwala"
+              target="_blank"
+              rel="noreferrer"
+              data-sound-external="linkedin"
+              className="flex items-center gap-3 px-6 py-3 text-sm font-medium"
+              style={{
+                color: "var(--md-sys-color-on-surface-variant)",
+                fontFamily: "var(--md-sys-typescale-label-large-font)",
+              }}
+              onClick={() => setIsOpen(false)}
+            >
+              LinkedIn
+            </a>
+          </nav>
+        </div>
+      )}
+    </header>
+  )
 }

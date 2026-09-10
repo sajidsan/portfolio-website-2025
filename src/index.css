@@ -1,147 +1,978 @@
+/* ─── Google Fonts ───────────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap");
 
 @import "tailwindcss";
 @import "tw-animate-css";
 
 
-@theme { 
-  --font-primary: "Poppins", "sans-serif";
-  --font-serif: "Newsreader", "serif"; 
-  --font-news: "Newsreader", "serif"; 
-  --font-sans: "Poppins", "sans-serif";
-  --font-poppins: "Poppins", "sans-serif";
+/* ─── Tailwind font theme ────────────────────────────────────── */
+@theme {
+  --font-primary: "Poppins", sans-serif;
+  --font-serif:   "Newsreader", serif;
+  --font-sans:    "Poppins", sans-serif;
+  --font-condensed: "Barlow Condensed", sans-serif;
+  --font-syne:    "Newsreader", serif;
+  --font-mono:    "Space Mono", monospace;
 }
 
 
+/* ══════════════════════════════════════════════════════════════
+   DEFAULT THEME — Quiet Authority (MD3 navy / amber / sage)
+   Applied to :root; overridden by [data-theme] blocks below.
+══════════════════════════════════════════════════════════════ */
 :root {
-  --font-primary: "Poppins", "sans-serif";
-  --font-sans: "Poppins", "sans-serif";
-  --font-serif: "NewsReader", "serif";
+  color-scheme: light;
 
-  /* ... */
+  /* ── Primary ─── */
+  --md-sys-color-primary:                #1E3A5F;
+  --md-sys-color-on-primary:             #FFFFFF;
+  --md-sys-color-primary-container:      #D5E3FF;
+  --md-sys-color-on-primary-container:   #001B3E;
+
+  /* ── Secondary ─── */
+  --md-sys-color-secondary:              #8C5000;
+  --md-sys-color-on-secondary:           #FFFFFF;
+  --md-sys-color-secondary-container:    #FFDCBE;
+  --md-sys-color-on-secondary-container: #2D1600;
+
+  /* ── Tertiary ─── */
+  --md-sys-color-tertiary:               #006B5D;
+  --md-sys-color-on-tertiary:            #FFFFFF;
+  --md-sys-color-tertiary-container:     #7FF8E6;
+  --md-sys-color-on-tertiary-container:  #00201B;
+
+  /* ── Error ─── */
+  --md-sys-color-error:                  #BA1A1A;
+  --md-sys-color-on-error:               #FFFFFF;
+  --md-sys-color-error-container:        #FFDAD6;
+  --md-sys-color-on-error-container:     #410002;
+
+  /* ── Surface & Background ─── */
+  --md-sys-color-background:             #FAFCFF;
+  --md-sys-color-on-background:          #191C20;
+  --md-sys-color-surface:                #FAFCFF;
+  --md-sys-color-on-surface:             #191C20;
+  --md-sys-color-surface-variant:        #E0E2EC;
+  --md-sys-color-on-surface-variant:     #43474E;
+  --md-sys-color-surface-container-low:  #F3F4FE;
+  --md-sys-color-surface-container:      #EDEEF8;
+  --md-sys-color-surface-container-high: #E7E8F2;
+  --md-sys-color-surface-bright:         #FAFCFF;
+  --md-sys-color-surface-dim:            #D9DAE4;
+  --md-sys-color-inverse-surface:        #2D3038;
+  --md-sys-color-inverse-on-surface:     #F0F0FA;
+  --md-sys-color-inverse-primary:        #A8C8FF;
+
+  /* ── Outline ─── */
+  --md-sys-color-outline:                #73777F;
+  --md-sys-color-outline-variant:        #C3C7CF;
+  --md-sys-color-scrim:                  #000000;
+
+  /* ── Shape ─── */
+  --md-sys-shape-corner-none:            0px;
+  --md-sys-shape-corner-extra-small:     4px;
+  --md-sys-shape-corner-small:           8px;
+  --md-sys-shape-corner-medium:          12px;
+  --md-sys-shape-corner-large:           16px;
+  --md-sys-shape-corner-extra-large:     28px;
+  --md-sys-shape-corner-full:            9999px;
+
+  /* ── Elevation ─── */
+  --md-sys-elevation-level0: none;
+  --md-sys-elevation-level1: 0px 1px 2px rgba(0,0,0,0.30), 0px 1px 3px 1px rgba(0,0,0,0.15);
+  --md-sys-elevation-level2: 0px 1px 2px rgba(0,0,0,0.30), 0px 2px 6px 2px rgba(0,0,0,0.15);
+  --md-sys-elevation-level3: 0px 4px 8px 3px rgba(0,0,0,0.15), 0px 1px 3px rgba(0,0,0,0.30);
+  --md-sys-elevation-level4: 0px 6px 10px 4px rgba(0,0,0,0.15), 0px 2px 3px rgba(0,0,0,0.30);
+  --md-sys-elevation-level5: 0px 8px 12px 6px rgba(0,0,0,0.15), 0px 4px 4px rgba(0,0,0,0.30);
+
+  /* ── Type Scale ─── */
+  --md-sys-typescale-display-font:        "Poppins", sans-serif;
+  --md-sys-typescale-display-weight:      700;
+  --md-sys-typescale-display-style:       normal;
+  --md-sys-typescale-display-tracking:    -0.02em;
+  --md-sys-typescale-display-size-lg:     57px;
+  --md-sys-typescale-display-size-md:     45px;
+  --md-sys-typescale-display-size-sm:     36px;
+  --md-sys-typescale-headline-font:       "Poppins", sans-serif;
+  --md-sys-typescale-headline-weight:     600;
+  --md-sys-typescale-headline-tracking:   -0.01em;
+  --md-sys-typescale-title-font:          "Poppins", sans-serif;
+  --md-sys-typescale-title-weight:        500;
+  --md-sys-typescale-body-font:           "Newsreader", serif;
+  --md-sys-typescale-body-weight:         400;
+
+  /* Individual typescale slots (still referenced by some components) */
+  --md-sys-typescale-display-large-font:        var(--md-sys-typescale-display-font);
+  --md-sys-typescale-display-large-size:        57px;
+  --md-sys-typescale-display-large-weight:      var(--md-sys-typescale-display-weight);
+  --md-sys-typescale-display-large-line-height: 64px;
+  --md-sys-typescale-display-large-tracking:    var(--md-sys-typescale-display-tracking);
+  --md-sys-typescale-display-medium-font:       var(--md-sys-typescale-display-font);
+  --md-sys-typescale-display-medium-size:       45px;
+  --md-sys-typescale-display-medium-weight:     var(--md-sys-typescale-display-weight);
+  --md-sys-typescale-display-medium-line-height:52px;
+  --md-sys-typescale-display-small-font:        var(--md-sys-typescale-display-font);
+  --md-sys-typescale-display-small-size:        36px;
+  --md-sys-typescale-display-small-weight:      var(--md-sys-typescale-display-weight);
+  --md-sys-typescale-display-small-line-height: 44px;
+  --md-sys-typescale-headline-large-font:       var(--md-sys-typescale-headline-font);
+  --md-sys-typescale-headline-large-size:       32px;
+  --md-sys-typescale-headline-large-weight:     var(--md-sys-typescale-headline-weight);
+  --md-sys-typescale-headline-large-line-height:40px;
+  --md-sys-typescale-headline-medium-font:      var(--md-sys-typescale-headline-font);
+  --md-sys-typescale-headline-medium-size:      28px;
+  --md-sys-typescale-headline-medium-weight:    var(--md-sys-typescale-headline-weight);
+  --md-sys-typescale-headline-medium-line-height:36px;
+  --md-sys-typescale-headline-small-font:       var(--md-sys-typescale-headline-font);
+  --md-sys-typescale-headline-small-size:       24px;
+  --md-sys-typescale-headline-small-weight:     var(--md-sys-typescale-headline-weight);
+  --md-sys-typescale-headline-small-line-height:32px;
+  --md-sys-typescale-title-large-font:          var(--md-sys-typescale-title-font);
+  --md-sys-typescale-title-large-size:          22px;
+  --md-sys-typescale-title-large-weight:        var(--md-sys-typescale-title-weight);
+  --md-sys-typescale-title-large-line-height:   28px;
+  --md-sys-typescale-title-medium-font:         var(--md-sys-typescale-title-font);
+  --md-sys-typescale-title-medium-size:         16px;
+  --md-sys-typescale-title-medium-weight:       500;
+  --md-sys-typescale-title-medium-line-height:  24px;
+  --md-sys-typescale-title-medium-tracking:     0.15px;
+  --md-sys-typescale-title-small-font:          var(--md-sys-typescale-title-font);
+  --md-sys-typescale-title-small-size:          14px;
+  --md-sys-typescale-title-small-weight:        500;
+  --md-sys-typescale-title-small-line-height:   20px;
+  --md-sys-typescale-title-small-tracking:      0.1px;
+  --md-sys-typescale-body-large-font:           var(--md-sys-typescale-body-font);
+  --md-sys-typescale-body-large-size:           16px;
+  --md-sys-typescale-body-large-weight:         var(--md-sys-typescale-body-weight);
+  --md-sys-typescale-body-large-line-height:    24px;
+  --md-sys-typescale-body-large-tracking:       0.15px;
+  --md-sys-typescale-body-medium-font:          var(--md-sys-typescale-body-font);
+  --md-sys-typescale-body-medium-size:          14px;
+  --md-sys-typescale-body-medium-weight:        var(--md-sys-typescale-body-weight);
+  --md-sys-typescale-body-medium-line-height:   20px;
+  --md-sys-typescale-body-medium-tracking:      0.25px;
+  --md-sys-typescale-label-large-font:          var(--md-sys-typescale-body-font);
+  --md-sys-typescale-label-large-size:          14px;
+  --md-sys-typescale-label-large-weight:        500;
+  --md-sys-typescale-label-large-line-height:   20px;
+  --md-sys-typescale-label-large-tracking:      0.1px;
+  --md-sys-typescale-label-medium-font:         var(--md-sys-typescale-body-font);
+  --md-sys-typescale-label-medium-size:         12px;
+  --md-sys-typescale-label-medium-weight:       500;
+  --md-sys-typescale-label-medium-line-height:  16px;
+  --md-sys-typescale-label-medium-tracking:     0.5px;
+
+  /* ── MD3 component token defaults ─── */
+  --md-filled-button-container-color:         var(--md-sys-color-primary);
+  --md-filled-button-label-text-color:        var(--md-sys-color-on-primary);
+  --md-filled-button-container-shape:         var(--md-sys-shape-corner-full);
+  --md-outlined-button-outline-color:         var(--md-sys-color-primary);
+  --md-outlined-button-label-text-color:      var(--md-sys-color-primary);
+  --md-outlined-button-container-shape:       var(--md-sys-shape-corner-full);
+  --md-text-button-label-text-color:          var(--md-sys-color-primary);
+  --md-filled-tonal-button-container-color:   var(--md-sys-color-secondary-container);
+  --md-filled-tonal-button-label-text-color:  var(--md-sys-color-on-secondary-container);
+  --md-filled-tonal-button-container-shape:   var(--md-sys-shape-corner-full);
+
+  /* ── Legacy shadcn bridge ─── */
+  --radius:               0.75rem;
+  --background:           var(--md-sys-color-background);
+  --foreground:           var(--md-sys-color-on-background);
+  --card:                 var(--md-sys-color-surface-container-low);
+  --card-foreground:      var(--md-sys-color-on-surface);
+  --primary:              var(--md-sys-color-primary);
+  --primary-foreground:   var(--md-sys-color-on-primary);
+  --secondary:            var(--md-sys-color-secondary-container);
+  --secondary-foreground: var(--md-sys-color-on-secondary-container);
+  --muted:                var(--md-sys-color-surface-container);
+  --muted-foreground:     var(--md-sys-color-on-surface-variant);
+  --accent:               var(--md-sys-color-tertiary-container);
+  --accent-foreground:    var(--md-sys-color-on-tertiary-container);
+  --border:               var(--md-sys-color-outline-variant);
+  --input:                var(--md-sys-color-surface-variant);
+  --ring:                 var(--md-sys-color-primary);
+  --destructive:          var(--md-sys-color-error);
+  --destructive-foreground: var(--md-sys-color-on-error);
 }
 
-:root {
-    --radius: 0.625rem;
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.6 0.118 184.704);
-    --chart-3: oklch(0.398 0.07 227.392);
-    --chart-4: oklch(0.828 0.189 84.429);
-    --chart-5: oklch(0.769 0.188 70.08);
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+
+/* ══════════════════════════════════════════════════════════════
+   THEME A — ELECTRIC PRESS
+   Dark / near-black + electric lime + sharp corners
+   Inspired by Razz × Velvele Studio
+══════════════════════════════════════════════════════════════ */
+html[data-theme="electric"] {
+  color-scheme: dark;
+
+  /* Primary — electric lime */
+  --md-sys-color-primary:                #AAFB3E;
+  --md-sys-color-on-primary:             #0C1A00;
+  --md-sys-color-primary-container:      #1F3A00;
+  --md-sys-color-on-primary-container:   #C5F860;
+
+  /* Secondary — muted sage */
+  --md-sys-color-secondary:              #B4C89A;
+  --md-sys-color-on-secondary:           #212E0E;
+  --md-sys-color-secondary-container:    #374521;
+  --md-sys-color-on-secondary-container: #D0E4B5;
+
+  /* Tertiary — hot orange */
+  --md-sys-color-tertiary:               #FF6B35;
+  --md-sys-color-on-tertiary:            #200B00;
+  --md-sys-color-tertiary-container:     #5C1D00;
+  --md-sys-color-on-tertiary-container:  #FFB99A;
+
+  /* Error */
+  --md-sys-color-error:                  #FFB4AB;
+  --md-sys-color-on-error:               #690005;
+  --md-sys-color-error-container:        #93000A;
+  --md-sys-color-on-error-container:     #FFDAD6;
+
+  /* Surface & Background */
+  --md-sys-color-background:             #0A0A0A;
+  --md-sys-color-on-background:          #E4E4E4;
+  --md-sys-color-surface:                #111111;
+  --md-sys-color-on-surface:             #E4E4E4;
+  --md-sys-color-surface-variant:        #2A2A2A;
+  --md-sys-color-on-surface-variant:     #A0A0A0;
+  --md-sys-color-surface-container-low:  #161616;
+  --md-sys-color-surface-container:      #1E1E1E;
+  --md-sys-color-surface-container-high: #282828;
+  --md-sys-color-surface-bright:         #333333;
+  --md-sys-color-surface-dim:            #0A0A0A;
+  --md-sys-color-inverse-surface:        #E4E4E4;
+  --md-sys-color-inverse-on-surface:     #0A0A0A;
+  --md-sys-color-inverse-primary:        #2A5200;
+
+  /* Outline */
+  --md-sys-color-outline:                #505050;
+  --md-sys-color-outline-variant:        #303030;
+  --md-sys-color-scrim:                  #000000;
+
+  /* Shape — sharp (architectural) */
+  --md-sys-shape-corner-none:            0px;
+  --md-sys-shape-corner-extra-small:     0px;
+  --md-sys-shape-corner-small:           2px;
+  --md-sys-shape-corner-medium:          4px;
+  --md-sys-shape-corner-large:           4px;
+  --md-sys-shape-corner-extra-large:     8px;
+  --md-sys-shape-corner-full:            4px;
+
+  /* Elevation — lime glow instead of grey shadow */
+  --md-sys-elevation-level0: none;
+  --md-sys-elevation-level1: 0 0 0 1px #AAFB3E22, 0 0 16px rgba(170,251,62,0.08);
+  --md-sys-elevation-level2: 0 0 0 1px #AAFB3E33, 0 0 28px rgba(170,251,62,0.14);
+  --md-sys-elevation-level3: 0 0 0 1px #AAFB3E44, 0 0 40px rgba(170,251,62,0.20);
+  --md-sys-elevation-level4: 0 0 0 1px #AAFB3E55, 0 0 52px rgba(170,251,62,0.26);
+  --md-sys-elevation-level5: 0 0 0 1px #AAFB3E66, 0 0 64px rgba(170,251,62,0.32);
+
+  /* Typography — Barlow Condensed, heavy & compressed */
+  --md-sys-typescale-display-font:    "Barlow Condensed", sans-serif;
+  --md-sys-typescale-display-weight:  800;
+  --md-sys-typescale-display-style:   normal;
+  --md-sys-typescale-display-tracking:-0.02em;
+  --md-sys-typescale-headline-font:   "Barlow Condensed", sans-serif;
+  --md-sys-typescale-headline-weight: 700;
+  --md-sys-typescale-headline-tracking: -0.01em;
+  --md-sys-typescale-display-large-font:   "Barlow Condensed", sans-serif;
+  --md-sys-typescale-display-large-weight: 800;
+  --md-sys-typescale-display-large-tracking: -0.02em;
+  --md-sys-typescale-display-medium-font:  "Barlow Condensed", sans-serif;
+  --md-sys-typescale-display-medium-weight:800;
+  --md-sys-typescale-display-small-font:   "Barlow Condensed", sans-serif;
+  --md-sys-typescale-display-small-weight: 700;
+  --md-sys-typescale-headline-large-font:  "Barlow Condensed", sans-serif;
+  --md-sys-typescale-headline-large-weight:700;
+  --md-sys-typescale-headline-medium-font: "Barlow Condensed", sans-serif;
+  --md-sys-typescale-headline-medium-weight:700;
+  --md-sys-typescale-headline-small-font:  "Barlow Condensed", sans-serif;
+  --md-sys-typescale-headline-small-weight:600;
+
+  /* Button tokens */
+  --md-filled-button-container-color:   var(--md-sys-color-primary);
+  --md-filled-button-label-text-color:  var(--md-sys-color-on-primary);
+  --md-filled-button-container-shape:   var(--md-sys-shape-corner-full);
+  --md-outlined-button-outline-color:   var(--md-sys-color-primary);
+  --md-outlined-button-label-text-color:var(--md-sys-color-primary);
+  --md-outlined-button-container-shape: var(--md-sys-shape-corner-full);
+  --md-text-button-label-text-color:    var(--md-sys-color-primary);
+  --md-filled-tonal-button-container-color:  var(--md-sys-color-surface-container-high);
+  --md-filled-tonal-button-label-text-color: var(--md-sys-color-primary);
+  --md-filled-tonal-button-container-shape:  var(--md-sys-shape-corner-full);
+
+  /* Bridge */
+  --background:  var(--md-sys-color-background);
+  --foreground:  var(--md-sys-color-on-background);
+  --border:      var(--md-sys-color-outline-variant);
 }
 
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.488 0.243 264.376);
-    --chart-2: oklch(0.696 0.17 162.48);
-    --chart-3: oklch(0.769 0.188 70.08);
-    --chart-4: oklch(0.627 0.265 303.9);
-    --chart-5: oklch(0.645 0.246 16.439);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+
+/* ══════════════════════════════════════════════════════════════
+   THEME B — SUN-BAKED
+   Warm cream + deep navy + terracotta + generous rounding
+   Inspired by Medly Wine Co.
+══════════════════════════════════════════════════════════════ */
+html[data-theme="sunbaked"] {
+  color-scheme: light;
+
+  /* Primary — deep navy */
+  --md-sys-color-primary:                #1B3A6B;
+  --md-sys-color-on-primary:             #FFFFFF;
+  --md-sys-color-primary-container:      #D4E3FF;
+  --md-sys-color-on-primary-container:   #001A41;
+
+  /* Secondary — terracotta */
+  --md-sys-color-secondary:              #C4522A;
+  --md-sys-color-on-secondary:           #FFFFFF;
+  --md-sys-color-secondary-container:    #FFDED4;
+  --md-sys-color-on-secondary-container: #3E0D00;
+
+  /* Tertiary — sage */
+  --md-sys-color-tertiary:               #3A6B50;
+  --md-sys-color-on-tertiary:            #FFFFFF;
+  --md-sys-color-tertiary-container:     #BEECD2;
+  --md-sys-color-on-tertiary-container:  #002115;
+
+  /* Error */
+  --md-sys-color-error:                  #BA1A1A;
+  --md-sys-color-on-error:               #FFFFFF;
+  --md-sys-color-error-container:        #FFDAD6;
+  --md-sys-color-on-error-container:     #410002;
+
+  /* Surface & Background — warm off-white */
+  --md-sys-color-background:             #F5F0E8;
+  --md-sys-color-on-background:          #1C1208;
+  --md-sys-color-surface:                #FAF6EE;
+  --md-sys-color-on-surface:             #1C1208;
+  --md-sys-color-surface-variant:        #E8E0D0;
+  --md-sys-color-on-surface-variant:     #4A3F2E;
+  --md-sys-color-surface-container-low:  #F2EDE4;
+  --md-sys-color-surface-container:      #EAE4DB;
+  --md-sys-color-surface-container-high: #E1DBD1;
+  --md-sys-color-surface-bright:         #FDF8F0;
+  --md-sys-color-surface-dim:            #DDD8D0;
+  --md-sys-color-inverse-surface:        #302818;
+  --md-sys-color-inverse-on-surface:     #F5EDE0;
+  --md-sys-color-inverse-primary:        #A8C5FF;
+
+  /* Outline */
+  --md-sys-color-outline:                #9A8E7A;
+  --md-sys-color-outline-variant:        #D4CCC0;
+  --md-sys-color-scrim:                  #000000;
+
+  /* Shape — generous rounding (friendly, tactile) */
+  --md-sys-shape-corner-none:            0px;
+  --md-sys-shape-corner-extra-small:     8px;
+  --md-sys-shape-corner-small:           12px;
+  --md-sys-shape-corner-medium:          20px;
+  --md-sys-shape-corner-large:           28px;
+  --md-sys-shape-corner-extra-large:     36px;
+  --md-sys-shape-corner-full:            9999px;
+
+  /* Elevation — warm amber-tinted shadows */
+  --md-sys-elevation-level0: none;
+  --md-sys-elevation-level1: 0px 2px 6px rgba(80,45,10,0.10), 0px 1px 2px rgba(80,45,10,0.08);
+  --md-sys-elevation-level2: 0px 4px 12px rgba(80,45,10,0.12), 0px 2px 4px rgba(80,45,10,0.08);
+  --md-sys-elevation-level3: 0px 8px 20px rgba(80,45,10,0.14), 0px 3px 6px rgba(80,45,10,0.10);
+  --md-sys-elevation-level4: 0px 12px 28px rgba(80,45,10,0.16), 0px 4px 8px rgba(80,45,10,0.10);
+  --md-sys-elevation-level5: 0px 16px 36px rgba(80,45,10,0.18), 0px 6px 10px rgba(80,45,10,0.12);
+
+  /* Typography — Poppins display, warm and editorial */
+  --md-sys-typescale-display-font:    "Poppins", sans-serif;
+  --md-sys-typescale-display-weight:  300;
+  --md-sys-typescale-display-style:   italic;
+  --md-sys-typescale-display-tracking:0em;
+  --md-sys-typescale-headline-font:   "Poppins", sans-serif;
+  --md-sys-typescale-headline-weight: 400;
+  --md-sys-typescale-headline-tracking:0em;
+  --md-sys-typescale-display-large-font:   "Poppins", sans-serif;
+  --md-sys-typescale-display-large-weight: 300;
+  --md-sys-typescale-display-large-tracking: 0em;
+  --md-sys-typescale-display-medium-font:  "Poppins", sans-serif;
+  --md-sys-typescale-display-medium-weight:300;
+  --md-sys-typescale-display-small-font:   "Poppins", sans-serif;
+  --md-sys-typescale-display-small-weight: 300;
+  --md-sys-typescale-headline-large-font:  "Poppins", sans-serif;
+  --md-sys-typescale-headline-large-weight:400;
+  --md-sys-typescale-headline-medium-font: "Poppins", sans-serif;
+  --md-sys-typescale-headline-medium-weight:400;
+  --md-sys-typescale-headline-small-font:  "Poppins", sans-serif;
+  --md-sys-typescale-headline-small-weight:400;
+
+  /* Button tokens */
+  --md-filled-button-container-color:   var(--md-sys-color-primary);
+  --md-filled-button-label-text-color:  var(--md-sys-color-on-primary);
+  --md-filled-button-container-shape:   var(--md-sys-shape-corner-full);
+  --md-outlined-button-outline-color:   var(--md-sys-color-primary);
+  --md-outlined-button-label-text-color:var(--md-sys-color-primary);
+  --md-outlined-button-container-shape: var(--md-sys-shape-corner-full);
+  --md-text-button-label-text-color:    var(--md-sys-color-primary);
+  --md-filled-tonal-button-container-color:  var(--md-sys-color-secondary-container);
+  --md-filled-tonal-button-label-text-color: var(--md-sys-color-on-secondary-container);
+  --md-filled-tonal-button-container-shape:  var(--md-sys-shape-corner-full);
+
+  /* Bridge */
+  --background:  var(--md-sys-color-background);
+  --foreground:  var(--md-sys-color-on-background);
+  --border:      var(--md-sys-color-outline-variant);
 }
 
+
+/* ══════════════════════════════════════════════════════════════
+   THEME C — CRAFT EDITORIAL
+   White + olive + near-black + zero rounding + serif-heavy
+   Inspired by Petit Kouign & editorial print design
+══════════════════════════════════════════════════════════════ */
+html[data-theme="craft"] {
+  color-scheme: light;
+
+  /* Primary — olive */
+  --md-sys-color-primary:                #3C4B1E;
+  --md-sys-color-on-primary:             #FFFFFF;
+  --md-sys-color-primary-container:      #BEDA90;
+  --md-sys-color-on-primary-container:   #101B00;
+
+  /* Secondary — near-black */
+  --md-sys-color-secondary:              #0F0F0F;
+  --md-sys-color-on-secondary:           #FFFFFF;
+  --md-sys-color-secondary-container:    #F0F0F0;
+  --md-sys-color-on-secondary-container: #0F0F0F;
+
+  /* Tertiary — brick red */
+  --md-sys-color-tertiary:               #892F20;
+  --md-sys-color-on-tertiary:            #FFFFFF;
+  --md-sys-color-tertiary-container:     #FFDAD3;
+  --md-sys-color-on-tertiary-container:  #3B0600;
+
+  /* Error */
+  --md-sys-color-error:                  #BA1A1A;
+  --md-sys-color-on-error:               #FFFFFF;
+  --md-sys-color-error-container:        #FFDAD6;
+  --md-sys-color-on-error-container:     #410002;
+
+  /* Surface & Background — clean white */
+  --md-sys-color-background:             #FAFAFA;
+  --md-sys-color-on-background:          #0A0A0A;
+  --md-sys-color-surface:                #FFFFFF;
+  --md-sys-color-on-surface:             #0A0A0A;
+  --md-sys-color-surface-variant:        #F0EDE8;
+  --md-sys-color-on-surface-variant:     #3A3830;
+  --md-sys-color-surface-container-low:  #F6F5F2;
+  --md-sys-color-surface-container:      #EEECEA;
+  --md-sys-color-surface-container-high: #E7E5E2;
+  --md-sys-color-surface-bright:         #FFFFFF;
+  --md-sys-color-surface-dim:            #DEDAD7;
+  --md-sys-color-inverse-surface:        #0A0A0A;
+  --md-sys-color-inverse-on-surface:     #F6F5F2;
+  --md-sys-color-inverse-primary:        #D4EEA0;
+
+  /* Outline */
+  --md-sys-color-outline:                #888078;
+  --md-sys-color-outline-variant:        #D8D4CC;
+  --md-sys-color-scrim:                  #000000;
+
+  /* Shape — zero rounding (pure editorial rectangles) */
+  --md-sys-shape-corner-none:            0px;
+  --md-sys-shape-corner-extra-small:     0px;
+  --md-sys-shape-corner-small:           0px;
+  --md-sys-shape-corner-medium:          0px;
+  --md-sys-shape-corner-large:           0px;
+  --md-sys-shape-corner-extra-large:     0px;
+  --md-sys-shape-corner-full:            0px;
+
+  /* Elevation — flat / no shadows (borders do the work) */
+  --md-sys-elevation-level0: none;
+  --md-sys-elevation-level1: none;
+  --md-sys-elevation-level2: none;
+  --md-sys-elevation-level3: none;
+  --md-sys-elevation-level4: none;
+  --md-sys-elevation-level5: none;
+
+  /* Typography — Poppins bold display, heavy & tight */
+  --md-sys-typescale-display-font:    "Poppins", sans-serif;
+  --md-sys-typescale-display-weight:  700;
+  --md-sys-typescale-display-style:   normal;
+  --md-sys-typescale-display-tracking:-0.03em;
+  --md-sys-typescale-headline-font:   "Poppins", sans-serif;
+  --md-sys-typescale-headline-weight: 700;
+  --md-sys-typescale-headline-tracking:-0.02em;
+  --md-sys-typescale-display-large-font:   "Poppins", sans-serif;
+  --md-sys-typescale-display-large-weight: 700;
+  --md-sys-typescale-display-large-tracking: -0.03em;
+  --md-sys-typescale-display-medium-font:  "Poppins", sans-serif;
+  --md-sys-typescale-display-medium-weight:700;
+  --md-sys-typescale-display-small-font:   "Poppins", sans-serif;
+  --md-sys-typescale-display-small-weight: 600;
+  --md-sys-typescale-headline-large-font:  "Poppins", sans-serif;
+  --md-sys-typescale-headline-large-weight:700;
+  --md-sys-typescale-headline-medium-font: "Poppins", sans-serif;
+  --md-sys-typescale-headline-medium-weight:700;
+  --md-sys-typescale-headline-small-font:  "Poppins", sans-serif;
+  --md-sys-typescale-headline-small-weight:600;
+
+  /* Button tokens */
+  --md-filled-button-container-color:   var(--md-sys-color-primary);
+  --md-filled-button-label-text-color:  var(--md-sys-color-on-primary);
+  --md-filled-button-container-shape:   var(--md-sys-shape-corner-full);
+  --md-outlined-button-outline-color:   var(--md-sys-color-on-surface);
+  --md-outlined-button-label-text-color:var(--md-sys-color-on-surface);
+  --md-outlined-button-container-shape: var(--md-sys-shape-corner-full);
+  --md-text-button-label-text-color:    var(--md-sys-color-primary);
+  --md-filled-tonal-button-container-color:  var(--md-sys-color-surface-container-high);
+  --md-filled-tonal-button-label-text-color: var(--md-sys-color-on-surface);
+  --md-filled-tonal-button-container-shape:  var(--md-sys-shape-corner-full);
+
+  /* Bridge */
+  --background:  var(--md-sys-color-background);
+  --foreground:  var(--md-sys-color-on-background);
+  --border:      var(--md-sys-color-outline-variant);
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   THEME D — EMBER
+   Very dark warm brown + amber + terracotta + sharp corners
+   Warm Electric — the Vercel Ship vibe, heated up
+══════════════════════════════════════════════════════════════ */
+html[data-theme="ember"] {
+  color-scheme: dark;
+
+  /* Primary — amber */
+  --md-sys-color-primary:                #E8A73F;
+  --md-sys-color-on-primary:             #1A0800;
+  --md-sys-color-primary-container:      #4A2D00;
+  --md-sys-color-on-primary-container:   #FFDDB4;
+
+  /* Secondary — terracotta */
+  --md-sys-color-secondary:              #C4844A;
+  --md-sys-color-on-secondary:           #1A0800;
+  --md-sys-color-secondary-container:    #3D1A00;
+  --md-sys-color-on-secondary-container: #FFCCAA;
+
+  /* Tertiary — warm sage */
+  --md-sys-color-tertiary:               #8FBD7A;
+  --md-sys-color-on-tertiary:            #0C1E06;
+  --md-sys-color-tertiary-container:     #1E3A18;
+  --md-sys-color-on-tertiary-container:  #B4DA9E;
+
+  /* Error */
+  --md-sys-color-error:                  #FFB4AB;
+  --md-sys-color-on-error:               #690005;
+  --md-sys-color-error-container:        #93000A;
+  --md-sys-color-on-error-container:     #FFDAD6;
+
+  /* Surface & Background — very dark warm */
+  --md-sys-color-background:             #12100D;
+  --md-sys-color-on-background:          #F0E8DC;
+  --md-sys-color-surface:                #1A1510;
+  --md-sys-color-on-surface:             #F0E8DC;
+  --md-sys-color-surface-variant:        #2E2620;
+  --md-sys-color-on-surface-variant:     #A89070;
+  --md-sys-color-surface-container-low:  #1E1A14;
+  --md-sys-color-surface-container:      #261E17;
+  --md-sys-color-surface-container-high: #2E2620;
+  --md-sys-color-surface-bright:         #3A3028;
+  --md-sys-color-surface-dim:            #12100D;
+  --md-sys-color-inverse-surface:        #F0E8DC;
+  --md-sys-color-inverse-on-surface:     #12100D;
+  --md-sys-color-inverse-primary:        #6B3800;
+
+  /* Outline */
+  --md-sys-color-outline:                #5A4838;
+  --md-sys-color-outline-variant:        #3A2E22;
+  --md-sys-color-scrim:                  #000000;
+
+  /* Shape — sharp like electric */
+  --md-sys-shape-corner-none:            0px;
+  --md-sys-shape-corner-extra-small:     0px;
+  --md-sys-shape-corner-small:           2px;
+  --md-sys-shape-corner-medium:          4px;
+  --md-sys-shape-corner-large:           4px;
+  --md-sys-shape-corner-extra-large:     8px;
+  --md-sys-shape-corner-full:            4px;
+
+  /* Elevation — warm amber glow */
+  --md-sys-elevation-level0: none;
+  --md-sys-elevation-level1: 0 0 0 1px #E8A73F22, 0 0 16px rgba(232,167,63,0.08);
+  --md-sys-elevation-level2: 0 0 0 1px #E8A73F33, 0 0 28px rgba(232,167,63,0.14);
+  --md-sys-elevation-level3: 0 0 0 1px #E8A73F44, 0 0 40px rgba(232,167,63,0.20);
+  --md-sys-elevation-level4: 0 0 0 1px #E8A73F55, 0 0 52px rgba(232,167,63,0.26);
+  --md-sys-elevation-level5: 0 0 0 1px #E8A73F66, 0 0 64px rgba(232,167,63,0.32);
+
+  /* Typography — Poppins bold display, warm and sharp */
+  --md-sys-typescale-display-font:     "Poppins", sans-serif;
+  --md-sys-typescale-display-weight:   800;
+  --md-sys-typescale-display-style:    normal;
+  --md-sys-typescale-display-tracking: -0.02em;
+  --md-sys-typescale-headline-font:    "Poppins", sans-serif;
+  --md-sys-typescale-headline-weight:  700;
+  --md-sys-typescale-headline-tracking:-0.01em;
+  --md-sys-typescale-display-large-font:    "Poppins", sans-serif;
+  --md-sys-typescale-display-large-weight:  800;
+  --md-sys-typescale-display-large-tracking:-0.02em;
+  --md-sys-typescale-display-medium-font:   "Poppins", sans-serif;
+  --md-sys-typescale-display-medium-weight: 800;
+  --md-sys-typescale-display-small-font:    "Poppins", sans-serif;
+  --md-sys-typescale-display-small-weight:  700;
+  --md-sys-typescale-headline-large-font:   "Poppins", sans-serif;
+  --md-sys-typescale-headline-large-weight: 700;
+  --md-sys-typescale-headline-medium-font:  "Poppins", sans-serif;
+  --md-sys-typescale-headline-medium-weight:700;
+  --md-sys-typescale-headline-small-font:   "Poppins", sans-serif;
+  --md-sys-typescale-headline-small-weight: 600;
+
+  /* Button tokens */
+  --md-filled-button-container-color:   var(--md-sys-color-primary);
+  --md-filled-button-label-text-color:  var(--md-sys-color-on-primary);
+  --md-filled-button-container-shape:   var(--md-sys-shape-corner-full);
+  --md-outlined-button-outline-color:   var(--md-sys-color-primary);
+  --md-outlined-button-label-text-color:var(--md-sys-color-primary);
+  --md-outlined-button-container-shape: var(--md-sys-shape-corner-full);
+  --md-text-button-label-text-color:    var(--md-sys-color-primary);
+  --md-filled-tonal-button-container-color:  var(--md-sys-color-surface-container-high);
+  --md-filled-tonal-button-label-text-color: var(--md-sys-color-primary);
+  --md-filled-tonal-button-container-shape:  var(--md-sys-shape-corner-full);
+
+  /* Bridge */
+  --background:  var(--md-sys-color-background);
+  --foreground:  var(--md-sys-color-on-background);
+  --border:      var(--md-sys-color-outline-variant);
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   THEME E — CREEK
+   Very dark warm green-black + sky blue accent + cream text
+   Inspired by Durham Waterways — map console, organic data viz
+══════════════════════════════════════════════════════════════ */
+html[data-theme="creek"] {
+  color-scheme: dark;
+
+  /* Primary — sky blue (water) */
+  --md-sys-color-primary:                #4fc3f7;
+  --md-sys-color-on-primary:             #0a0a0f;
+  --md-sys-color-primary-container:      #1a3a4f;
+  --md-sys-color-on-primary-container:   #a0d8f0;
+
+  /* Secondary — warm sage */
+  --md-sys-color-secondary:              #c1c1a9;
+  --md-sys-color-on-secondary:           #141413;
+  --md-sys-color-secondary-container:    #2a2a28;
+  --md-sys-color-on-secondary-container: #e3e2c3;
+
+  /* Tertiary — amber (culvert data viz) */
+  --md-sys-color-tertiary:               #ffb300;
+  --md-sys-color-on-tertiary:            #1a1400;
+  --md-sys-color-tertiary-container:     #3a2800;
+  --md-sys-color-on-tertiary-container:  #ffd880;
+
+  /* Error */
+  --md-sys-color-error:                  #ff5555;
+  --md-sys-color-on-error:               #200000;
+  --md-sys-color-error-container:        #5a0000;
+  --md-sys-color-on-error-container:     #ffb4ab;
+
+  /* Surface & Background — very dark warm green-black */
+  --md-sys-color-background:             #141413;
+  --md-sys-color-on-background:          #e3e2c3;
+  --md-sys-color-surface:                #1e1e1c;
+  --md-sys-color-on-surface:             #e3e2c3;
+  --md-sys-color-surface-variant:        #2e2e2c;
+  --md-sys-color-on-surface-variant:     #8a8870;
+  --md-sys-color-surface-container-low:  #1a1a18;
+  --md-sys-color-surface-container:      #242422;
+  --md-sys-color-surface-container-high: #2e2e2c;
+  --md-sys-color-surface-bright:         #3a3a38;
+  --md-sys-color-surface-dim:            #0f0f0e;
+  --md-sys-color-inverse-surface:        #e3e2c3;
+  --md-sys-color-inverse-on-surface:     #141413;
+  --md-sys-color-inverse-primary:        #0a6090;
+
+  /* Outline */
+  --md-sys-color-outline:                #454542;
+  --md-sys-color-outline-variant:        #323230;
+  --md-sys-color-scrim:                  #000000;
+
+  /* Shape — organic, minimal radius */
+  --md-sys-shape-corner-none:            0px;
+  --md-sys-shape-corner-extra-small:     3px;
+  --md-sys-shape-corner-small:           5px;
+  --md-sys-shape-corner-medium:          8px;
+  --md-sys-shape-corner-large:           12px;
+  --md-sys-shape-corner-extra-large:     16px;
+  --md-sys-shape-corner-full:            9999px;
+
+  /* Elevation — soft blue glow */
+  --md-sys-elevation-level0: none;
+  --md-sys-elevation-level1: 0 0 0 1px rgba(79,195,247,0.10), 0 0 12px rgba(79,195,247,0.06);
+  --md-sys-elevation-level2: 0 0 0 1px rgba(79,195,247,0.16), 0 0 20px rgba(79,195,247,0.10);
+  --md-sys-elevation-level3: 0 0 0 1px rgba(79,195,247,0.22), 0 0 32px rgba(79,195,247,0.14);
+  --md-sys-elevation-level4: 0 0 0 1px rgba(79,195,247,0.28), 0 0 44px rgba(79,195,247,0.18);
+  --md-sys-elevation-level5: 0 0 0 1px rgba(79,195,247,0.34), 0 0 56px rgba(79,195,247,0.22);
+
+  /* Typography — Poppins headlines, Newsreader body (matching DW) */
+  --md-sys-typescale-display-font:     "Poppins", sans-serif;
+  --md-sys-typescale-display-weight:   700;
+  --md-sys-typescale-display-style:    normal;
+  --md-sys-typescale-display-tracking: -0.02em;
+  --md-sys-typescale-headline-font:    "Poppins", sans-serif;
+  --md-sys-typescale-headline-weight:  700;
+  --md-sys-typescale-headline-tracking:-0.01em;
+  --md-sys-typescale-display-large-font:    "Poppins", sans-serif;
+  --md-sys-typescale-display-large-weight:  700;
+  --md-sys-typescale-display-large-tracking:-0.02em;
+  --md-sys-typescale-display-medium-font:   "Poppins", sans-serif;
+  --md-sys-typescale-display-medium-weight: 700;
+  --md-sys-typescale-display-small-font:    "Poppins", sans-serif;
+  --md-sys-typescale-display-small-weight:  600;
+  --md-sys-typescale-headline-large-font:   "Poppins", sans-serif;
+  --md-sys-typescale-headline-large-weight: 700;
+  --md-sys-typescale-headline-medium-font:  "Poppins", sans-serif;
+  --md-sys-typescale-headline-medium-weight:600;
+  --md-sys-typescale-headline-small-font:   "Poppins", sans-serif;
+  --md-sys-typescale-headline-small-weight: 600;
+
+  /* Bridge */
+  --background:  var(--md-sys-color-background);
+  --foreground:  var(--md-sys-color-on-background);
+  --border:      var(--md-sys-color-outline-variant);
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   THEME F — PAPER
+   Warm cream + red accent + near-black text + utilitarian shapes
+   Inspired by Folk LLM — printed stationery, quiz-card editorial
+══════════════════════════════════════════════════════════════ */
+html[data-theme="paper"] {
+  color-scheme: light;
+
+  /* Primary — oxblood magenta */
+  --md-sys-color-primary:                #c83260;
+  --md-sys-color-on-primary:             #ffffff;
+  --md-sys-color-primary-container:      #fcd4e4;
+  --md-sys-color-on-primary-container:   #3a0820;
+
+  /* Secondary — near-black */
+  --md-sys-color-secondary:              #1a1810;
+  --md-sys-color-on-secondary:           #ffffff;
+  --md-sys-color-secondary-container:    #e4ddd0;
+  --md-sys-color-on-secondary-container: #1a1810;
+
+  /* Tertiary — amber */
+  --md-sys-color-tertiary:               #8a5810;
+  --md-sys-color-on-tertiary:            #ffffff;
+  --md-sys-color-tertiary-container:     #f0e0c8;
+  --md-sys-color-on-tertiary-container:  #3a2200;
+
+  /* Error */
+  --md-sys-color-error:                  #c83018;
+  --md-sys-color-on-error:               #ffffff;
+  --md-sys-color-error-container:        #fdd8d4;
+  --md-sys-color-on-error-container:     #3e0800;
+
+  /* Surface & Background — warm cream paper */
+  --md-sys-color-background:             #f0ebe0;
+  --md-sys-color-on-background:          #1a1810;
+  --md-sys-color-surface:                #faf7f2;
+  --md-sys-color-on-surface:             #1a1810;
+  --md-sys-color-surface-variant:        #e8e0d0;
+  --md-sys-color-on-surface-variant:     #4a4038;
+  --md-sys-color-surface-container-low:  #ece5d8;
+  --md-sys-color-surface-container:      #e4ddd0;
+  --md-sys-color-surface-container-high: #ddd6c8;
+  --md-sys-color-surface-bright:         #faf7f2;
+  --md-sys-color-surface-dim:            #d8d0c0;
+  --md-sys-color-inverse-surface:        #1a1810;
+  --md-sys-color-inverse-on-surface:     #f0ebe0;
+  --md-sys-color-inverse-primary:        #ff85b0;
+
+  /* Outline */
+  --md-sys-color-outline:                #a09888;
+  --md-sys-color-outline-variant:        #d8d0c0;
+  --md-sys-color-scrim:                  #000000;
+
+  /* Shape — utilitarian, minimal radius */
+  --md-sys-shape-corner-none:            0px;
+  --md-sys-shape-corner-extra-small:     3px;
+  --md-sys-shape-corner-small:           5px;
+  --md-sys-shape-corner-medium:          8px;
+  --md-sys-shape-corner-large:           12px;
+  --md-sys-shape-corner-extra-large:     16px;
+  --md-sys-shape-corner-full:            9999px;
+
+  /* Elevation — warm, muted shadows */
+  --md-sys-elevation-level0: none;
+  --md-sys-elevation-level1: 0px 1px 4px rgba(60,40,20,0.08);
+  --md-sys-elevation-level2: 0px 2px 8px rgba(60,40,20,0.10);
+  --md-sys-elevation-level3: 0px 4px 14px rgba(60,40,20,0.12);
+  --md-sys-elevation-level4: 0px 6px 20px rgba(60,40,20,0.14);
+  --md-sys-elevation-level5: 0px 8px 28px rgba(60,40,20,0.16);
+
+  /* Typography — Poppins headlines, Newsreader body (matching Folk LLM) */
+  --md-sys-typescale-display-font:     "Poppins", sans-serif;
+  --md-sys-typescale-display-weight:   700;
+  --md-sys-typescale-display-style:    normal;
+  --md-sys-typescale-display-tracking: -0.02em;
+  --md-sys-typescale-headline-font:    "Poppins", sans-serif;
+  --md-sys-typescale-headline-weight:  700;
+  --md-sys-typescale-headline-tracking:-0.01em;
+  --md-sys-typescale-display-large-font:    "Poppins", sans-serif;
+  --md-sys-typescale-display-large-weight:  700;
+  --md-sys-typescale-display-large-tracking:-0.02em;
+  --md-sys-typescale-display-medium-font:   "Poppins", sans-serif;
+  --md-sys-typescale-display-medium-weight: 700;
+  --md-sys-typescale-display-small-font:    "Poppins", sans-serif;
+  --md-sys-typescale-display-small-weight:  600;
+  --md-sys-typescale-headline-large-font:   "Poppins", sans-serif;
+  --md-sys-typescale-headline-large-weight: 700;
+  --md-sys-typescale-headline-medium-font:  "Poppins", sans-serif;
+  --md-sys-typescale-headline-medium-weight:600;
+  --md-sys-typescale-headline-small-font:   "Poppins", sans-serif;
+  --md-sys-typescale-headline-small-weight: 600;
+
+  /* Bridge */
+  --background:  var(--md-sys-color-background);
+  --foreground:  var(--md-sys-color-on-background);
+  --border:      var(--md-sys-color-outline-variant);
+}
+
+
+/* ─── Tailwind Color + Radius Bridge ─────────────────────────── */
 @theme inline {
-    --radius-sm: calc(var(--radius) - 4px);
-    --radius-md: calc(var(--radius) - 2px);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) + 4px);
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --color-card: var(--card);
-    --color-card-foreground: var(--card-foreground);
-    --color-popover: var(--popover);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-primary: var(--primary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-secondary: var(--secondary);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-muted: var(--muted);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-accent: var(--accent);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-destructive: var(--destructive);
-    --color-border: var(--border);
-    --color-input: var(--input);
-    --color-ring: var(--ring);
-    --color-chart-1: var(--chart-1);
-    --color-chart-2: var(--chart-2);
-    --color-chart-3: var(--chart-3);
-    --color-chart-4: var(--chart-4);
-    --color-chart-5: var(--chart-5);
-    --color-sidebar: var(--sidebar);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-ring: var(--sidebar-ring);
-}
-
-p {
-    @apply leading-snug;
+  --radius-sm: calc(var(--radius, 0.75rem) - 4px);
+  --radius-md: calc(var(--radius, 0.75rem) - 2px);
+  --radius-lg: var(--radius, 0.75rem);
+  --radius-xl: calc(var(--radius, 0.75rem) + 4px);
+  --color-background:          var(--background);
+  --color-foreground:          var(--foreground);
+  --color-primary:             var(--primary);
+  --color-primary-foreground:  var(--primary-foreground);
+  --color-secondary:           var(--secondary);
+  --color-secondary-foreground:var(--secondary-foreground);
+  --color-muted:               var(--muted);
+  --color-muted-foreground:    var(--muted-foreground);
+  --color-accent:              var(--accent);
+  --color-accent-foreground:   var(--accent-foreground);
+  --color-border:              var(--border);
+  --color-input:               var(--input);
+  --color-ring:                var(--ring);
+  --color-card:                var(--card);
+  --color-card-foreground:     var(--card-foreground);
+  --color-destructive:         var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
 }
 
 
+/* ─── Material Symbol Icon utility ───────────────────────────── */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+
+/* ─── Button / component tokens (shadcn bridge) ─────────────── */
+
+
+/* ─── Smooth theme transition ─────────────────────────────────── */
+html {
+  transition:
+    background-color 350ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body, header, main, footer, section, article, aside, nav {
+  transition:
+    background-color 350ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 350ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 350ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ─── MD3 Surface Helper Classes ─────────────────────────────── */
+.md3-surface               { background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); }
+.md3-surface-container     { background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface); }
+.md3-surface-container-low { background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface); }
+
+.md3-elevated-card {
+  background:    var(--md-sys-color-surface-container-low);
+  border-radius: var(--md-sys-shape-corner-medium);
+  box-shadow:    var(--md-sys-elevation-level1);
+}
+.md3-outlined-card {
+  background:    var(--md-sys-color-surface);
+  border-radius: var(--md-sys-shape-corner-medium);
+  border:        1px solid var(--md-sys-color-outline-variant);
+}
+html[data-theme="craft"] .md3-outlined-card {
+  border-width: 2px;
+}
+
+/* MD3 state layer */
+.md3-state-layer { position: relative; }
+.md3-state-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--md-sys-color-on-surface);
+  opacity: 0;
+  transition: opacity 200ms;
+  pointer-events: none;
+}
+.md3-state-layer:hover::after  { opacity: 0.08; }
+.md3-state-layer:active::after { opacity: 0.12; }
+
+
+/* ─── Base Styles ─────────────────────────────────────────────── */
 @layer base {
   html {
-    @apply font-sans;
-    background: #fff;
+    @apply font-serif;
+    background: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-background);
   }
-
   body {
-    background: #fff;
+    background: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-background);
     overflow-x: hidden;
   }
+  p {
+    @apply leading-relaxed;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--md-sys-color-on-surface);
+  }
+}
+
+
+/* ─── Theme-specific display italic helper ────────────────────── */
+.md-display {
+  font-family:    var(--md-sys-typescale-display-font);
+  font-weight:    var(--md-sys-typescale-display-weight);
+  font-style:     var(--md-sys-typescale-display-style);
+  letter-spacing: var(--md-sys-typescale-display-tracking);
+}
+.md-headline {
+  font-family:    var(--md-sys-typescale-headline-font);
+  font-weight:    var(--md-sys-typescale-headline-weight);
+  letter-spacing: var(--md-sys-typescale-headline-tracking);
 }
