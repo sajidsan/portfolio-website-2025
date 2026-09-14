@@ -1,6 +1,5 @@
 import { Link, useLocation } from "react-router-dom"
 import { useState } from "react"
-import { ThemeSwitcher } from "@/components/ThemeSwitcher"
 
 const navLinks = [
   { label: "Services", to: "/services" },
@@ -79,10 +78,8 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* Right side — theme switcher + LinkedIn */}
+        {/* Right side — LinkedIn */}
         <div className="hidden sm:flex items-center gap-3 ml-auto">
-          <ThemeSwitcher />
-
           <a
             href="https://www.linkedin.com/in/sajidreshamwala"
             target="_blank"
@@ -109,9 +106,8 @@ export default function Header() {
           </a>
         </div>
 
-        {/* Mobile — theme switcher + hamburger */}
+        {/* Mobile hamburger */}
         <div className="sm:hidden ml-auto flex items-center gap-2">
-          <ThemeSwitcher />
           <button
             aria-label="Toggle navigation"
             className="flex items-center justify-center w-9 h-9 rounded-full transition-colors"

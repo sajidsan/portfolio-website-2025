@@ -1,7 +1,6 @@
 import '@/index.css'
 import { useEffect } from "react"
 import { BrowserRouter, Routes, Route } from "react-router-dom"
-import { ThemeProvider } from '@/contexts/ThemeContext'
 import Header from '@/components/Header'
 import TherachatPage from './pages/Therachat'
 import JutPage from './pages/Jut'
@@ -21,29 +20,27 @@ function App() {
   useEffect(() => initSoundEffects(), [])
 
   return (
-    <ThemeProvider>
-      <BrowserRouter>
-        <ScrollToTop />
-        <Header />
-        <main className="mt-0">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/services" element={<ServicesPage />} />
-            <Route path="/work" element={<WorkPage />} />
-            <Route path="/therachat" element={<TherachatPage />} />
-            <Route path="/jut" element={<JutPage />} />
-            <Route path="/yahooResearch" element={<YahooResearchPage />} />
-            <Route path="/relay" element={<RelayPage />} />
-            <Route path="/coCreation" element={<CoCreationPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/writing" element={<WritingPage />} />
-            {import.meta.env.DEV && (
-              <Route path="/inspo" element={<InspoPage />} />
-            )}
-          </Routes>
-        </main>
-      </BrowserRouter>
-    </ThemeProvider>
+    <BrowserRouter>
+      <ScrollToTop />
+      <Header />
+      <main className="mt-0">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/work" element={<WorkPage />} />
+          <Route path="/therachat" element={<TherachatPage />} />
+          <Route path="/jut" element={<JutPage />} />
+          <Route path="/yahooResearch" element={<YahooResearchPage />} />
+          <Route path="/relay" element={<RelayPage />} />
+          <Route path="/coCreation" element={<CoCreationPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/writing" element={<WritingPage />} />
+          {import.meta.env.DEV && (
+            <Route path="/inspo" element={<InspoPage />} />
+          )}
+        </Routes>
+      </main>
+    </BrowserRouter>
   )
 }
 
