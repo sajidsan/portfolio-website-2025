@@ -21,11 +21,6 @@ const items = [
     description:
       "AI changes what's buildable. Why people need things stays the same. The teams that win move fast and know where they're going. That's a design problem.",
   },
-  {
-    title: "Structure creates freedom",
-    description:
-      "Jazz improvisation taught me this. Deep constraints are where the interesting solutions live. I don't avoid the messy parts of a problem. I work through them.",
-  },
 ]
 
 export default function Approach() {

@@ -97,7 +97,7 @@ export default function HomePage() {
             <div className="lg:col-start-3 lg:col-span-2 flex flex-col justify-end gap-4 px-4 sm:px-5 pb-10 sm:pb-14 lg:pt-14">
               <ScrollReveal delay={0.45}>
                 <p className="mono-label mb-4" style={{ color: "var(--md-sys-color-on-surface-variant)" }}>
-                  10 yrs designing AI products · 4 at Google
+                  10 yrs designing digital products · 6 at Google
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
                   <Button asChild size="lg">

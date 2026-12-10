@@ -15,8 +15,8 @@ const credentials = [
 
 const values = [
   {
-    title: "Structure creates freedom",
-    body: "Jazz improvisation taught me this. The best riffs come from deeply understanding the rules you're bending. Same with product strategy: deep constraints are where interesting solutions live.",
+    title: "Design together",
+    body: "I work in the room with the team that will build the thing. I bring the design craft, you bring the context, and we make it real together, checking with the people it's for along the way.",
   },
   {
     title: "See the problem clearly first",
@@ -142,10 +142,9 @@ export default function AboutPage() {
           </ScrollReveal>
 
           {[
-            "I spent a decade in product design at Google, Yahoo, Jut, and Therachat. At Google, I helped ship Relay (a generative UI research project turned product) and co-designed a co-creation program for Bard and Gemini that grew into twelve engagements across the company. At Therachat, I led six months of design sprints and guided a successful product pivot. At Yahoo, I started in user research, conducting ethnographic studies before moving into product design.",
+            "I spent a decade in product design, six years of it at Google, plus Yahoo, Jut, and Therachat. At Google, I helped ship Relay (a generative UI research project turned product) and co-designed a co-creation program for Bard and Gemini that grew into twelve engagements across the company. At Therachat, I led six months of design sprints and guided a successful product pivot. At Yahoo, I started in user research, conducting ethnographic studies before moving into product design.",
             "These days I work as an independent advisor. I help founders, product leaders, and operations teams figure out what to build and why, starting with what will actually work for the people using it.",
             "What I bring to this work is an unusual combination: deep product design experience, Google-scale systems thinking, a background in ethnographic research, and a genuine interest in philosophy, humanities, and jazz improvisation.",
-            "That last one matters. Jazz taught me that structure creates freedom: the best improvisation comes from deeply understanding the rules you're bending. I think about design and AI strategy the same way. You don't get to the interesting solution by ignoring constraints. You get there by understanding them completely.",
             "I work with a small number of organizations I believe in, and I stay engaged long enough to see things through. If you're working on something that needs that kind of thinking, I'd be glad to have a conversation.",
           ].map((para, i) => (
             <ScrollReveal key={i} delay={0.1 + i * 0.08}>
