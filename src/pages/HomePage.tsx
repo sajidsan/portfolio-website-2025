@@ -60,9 +60,9 @@ export default function HomePage() {
                   color: "var(--ink)",
                 }}
               >
-                Most companies are building AI tools{" "}
+                With AI, we can build tools nobody uses{" "}
                 <span style={{ color: "var(--fuchsia)" }}>
-                  <Underline weight={4} delay={0.9}>nobody uses.</Underline>
+                  <Underline weight={4} delay={0.9}>faster than ever.</Underline>
                 </span>
               </h1>
             </ScrollReveal>
