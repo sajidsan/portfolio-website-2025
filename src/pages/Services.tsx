@@ -13,7 +13,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mb-3 uppercase tracking-widest text-xs font-semibold"
-      style={{ color: "var(--md-sys-color-secondary)" }}
+      style={{ color: "var(--md-sys-color-primary)" }}
     >
       {children}
     </p>
@@ -137,13 +137,6 @@ export default function ServicesPage() {
         className="relative pt-48 pb-20 px-6 sm:px-10 lg:px-16 overflow-hidden"
         style={{ background: "var(--md-sys-color-background)" }}
       >
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 70% 50% at 30% 60%, color-mix(in srgb, var(--md-sys-color-primary-container) 35%, transparent), transparent)",
-          }}
-        />
         <div className="relative z-10 max-w-5xl mx-auto">
           <motion.div {...fadeUp}>
             <SectionLabel>Services</SectionLabel>
@@ -160,7 +153,7 @@ export default function ServicesPage() {
               }}
             >
               The gap between "we have a problem" and "we know what to build" is
-              usually a research and strategy problem.
+              usually a research and design problem.
             </h1>
             <p
               className="max-w-2xl"
@@ -181,13 +174,13 @@ export default function ServicesPage() {
       <ServiceDetail
         id="advisory"
         icon="psychology"
-        title="Strategy & Advisory"
-        tagline="A thinking partner who sees the problem clearly from the outside."
+        title="Design & Strategy Advisory"
+        tagline="A design partner who sees the problem clearly from the outside."
         pricing="Advisory retainers $3k–$10k/mo · Project engagements $20k–$50k"
         accent="var(--md-sys-color-surface)"
         body="Most organizations have no shortage of smart, capable people. What they often lack is someone who can see the whole picture from outside the building, name what's not working, and say clearly what needs to change. I work with founders, product leaders, and design teams as that person."
         bullets={[
-          "Weekly or biweekly strategy calls and async support",
+          "Weekly or biweekly design and strategy calls, plus async support",
           "Design and AI strategy for product direction",
           "Feedback on roadmaps, positioning, and team structure",
           "Design leadership coaching and org design",
@@ -209,7 +202,7 @@ export default function ServicesPage() {
         bullets={[
           "Half-day, full-day, or multi-day formats",
           "Discovery and problem definition workshops",
-          "AI strategy and product direction sessions",
+          "AI product design and direction sessions",
           "Design sprint facilitation",
           "Team alignment and decision-making workshops",
         ]}

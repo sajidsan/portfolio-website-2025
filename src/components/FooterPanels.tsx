@@ -14,7 +14,7 @@ interface FooterPanelsProps {
 export default function FooterPanels({ panels }: FooterPanelsProps) {
   return (
     <footer className="w-full mt-16">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 py-12 px-4 sm:px-56 bg-black">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 py-12 case-wrap bg-black">
         {panels.map((panel, index) => {
           const isExternal =
             panel.link.startsWith("http") ||

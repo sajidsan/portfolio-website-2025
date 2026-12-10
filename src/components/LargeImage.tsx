@@ -4,6 +4,8 @@ import ScrollReveal from './ScrollReveal'
 import { clsx } from 'clsx'
 
 interface LargeImageProps {
+    /** Describe what the image shows; empty marks it decorative. */
+    alt?: string
     imageUrl: string
     variant?: 'default' | 'rounded'
 
@@ -11,10 +13,11 @@ interface LargeImageProps {
 
 const variantStyles = {
     default: 'rounded-none',
-    rounded: 'rounded-4xl border-2',
+    rounded: 'rounded-none',
 }
 
 export default function LargeImage({
+    alt = "",
     imageUrl,
     variant= 'default'
 
@@ -23,11 +26,11 @@ export default function LargeImage({
 }: LargeImageProps) {
     return (
         <ScrollReveal>
-        <div className="px-4 sm:px-56 pb-4 overflow-hidden">
+        <div className="case-wrap pb-4 overflow-hidden">
             <img   
                 className={clsx(" block w-full h-full object-cover border-neutral-200", variantStyles[variant])}
                 src={imageUrl}
-                alt={'Screenshot of ${title}'}
+                alt={alt}
                 
             />  
         </div>

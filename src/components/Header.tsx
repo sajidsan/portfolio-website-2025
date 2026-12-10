@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 const navLinks = [
   { label: "Services", to: "/services" },
@@ -9,68 +9,67 @@ const navLinks = [
   ...(import.meta.env.DEV ? [{ label: "Inspo", to: "/inspo" }] : []),
 ]
 
+const LINKEDIN = "https://www.linkedin.com/in/sajidreshamwala"
+
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const location = useLocation()
 
   const isActive = (to: string) => location.pathname === to
 
+  // Escape closes the mobile menu
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false)
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [isOpen])
+
   return (
     <header
-      className="fixed top-0 w-full z-50 overflow-visible"
-      style={{
-        background: "color-mix(in srgb, var(--md-sys-color-surface) 88%, transparent)",
-        backdropFilter: "blur(14px)",
-        WebkitBackdropFilter: "blur(14px)",
-        borderBottom: "1px solid var(--md-sys-color-outline-variant)",
-      }}
+      className="fixed top-0 w-full z-50 bg-white px-6 sm:px-10 lg:px-16"
+      style={{ borderBottom: "1px solid var(--grid)" }}
     >
-      <div className="relative flex items-center h-14 px-6 sm:px-10 lg:px-16 w-full max-w-screen-2xl mx-auto">
+      {/* Cells sit on the same 4-column grid as the hero below:
+          wordmark = col 1, nav = cols 2–3, action = col 4. */}
+      <div className="grid-frame flex lg:grid lg:grid-cols-4 items-stretch h-16 w-full max-w-screen-2xl mx-auto">
 
         {/* Wordmark */}
         <Link
           to="/"
-          className="flex items-center gap-2 shrink-0 mr-6"
-          style={{ textDecoration: "none" }}
+          className="flex items-center shrink-0 pl-4 sm:pl-5 pr-6 leading-none lg:border-r"
+          style={{ textDecoration: "none", borderColor: "var(--grid)" }}
           onClick={() => setIsOpen(false)}
         >
           <span
-            className="text-sm font-semibold tracking-wide uppercase"
+            className="uppercase"
             style={{
-              color: "var(--md-sys-color-primary)",
-              letterSpacing: "0.08em",
-              fontFamily: "var(--md-sys-typescale-label-large-font)",
+              fontFamily: "var(--font-display)",
+              fontWeight: 800,
+              fontSize: "1.65rem",
+              letterSpacing: "0.005em",
+              color: "var(--ink)",
             }}
           >
-            Double Mellow
+            Double <span style={{ color: "var(--terra)" }}>Mellow</span>
           </span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden sm:flex items-center gap-1">
+        <nav
+          className="hidden sm:flex items-center gap-7 lg:col-span-2 lg:justify-center lg:border-r"
+          style={{ borderColor: "var(--grid)" }}
+        >
           {navLinks.map((link) => (
             <Link
               key={link.to}
               to={link.to}
-              className="relative px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-150"
+              aria-current={isActive(link.to) ? "page" : undefined}
+              className="relative py-1 text-[17px] font-medium transition-colors duration-150 hover:text-[var(--terra)]"
               style={{
-                color: isActive(link.to)
-                  ? "var(--md-sys-color-primary)"
-                  : "var(--md-sys-color-on-surface-variant)",
-                background: isActive(link.to)
-                  ? "var(--md-sys-color-secondary-container)"
-                  : "transparent",
-                fontFamily: "var(--md-sys-typescale-label-large-font)",
-                letterSpacing: "var(--md-sys-typescale-label-large-tracking)",
-              }}
-              onMouseEnter={(e) => {
-                if (!isActive(link.to))
-                  (e.currentTarget as HTMLElement).style.background =
-                    "var(--md-sys-color-surface-container)"
-              }}
-              onMouseLeave={(e) => {
-                if (!isActive(link.to))
-                  (e.currentTarget as HTMLElement).style.background = "transparent"
+                color: isActive(link.to) ? "var(--terra)" : "var(--ink)",
+                textDecoration: "none",
+                boxShadow: isActive(link.to) ? "inset 0 -2px 0 var(--terra)" : "none",
               }}
             >
               {link.label}
@@ -79,48 +78,33 @@ export default function Header() {
         </nav>
 
         {/* Right side — LinkedIn */}
-        <div className="hidden sm:flex items-center gap-3 ml-auto">
+        <div className="hidden sm:flex items-center justify-end gap-4 ml-auto lg:ml-0 pr-3">
+          <span className="mono-label hidden xl:inline" style={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+            Durham, NC
+          </span>
           <a
-            href="https://www.linkedin.com/in/sajidreshamwala"
+            href={LINKEDIN}
             target="_blank"
             rel="noreferrer"
             data-sound-external="linkedin"
-            className="px-4 py-1.5 rounded-full text-sm font-medium border transition-colors duration-150"
-            style={{
-              color: "var(--md-sys-color-primary)",
-              borderColor: "var(--md-sys-color-outline)",
-              fontFamily: "var(--md-sys-typescale-label-large-font)",
-            }}
-            onMouseEnter={(e) => {
-              const el = e.currentTarget as HTMLElement
-              el.style.background = "var(--md-sys-color-primary-container)"
-              el.style.borderColor = "var(--md-sys-color-primary)"
-            }}
-            onMouseLeave={(e) => {
-              const el = e.currentTarget as HTMLElement
-              el.style.background = "transparent"
-              el.style.borderColor = "var(--md-sys-color-outline)"
-            }}
+            className="btn-label-trim inline-flex items-center h-10 px-4 text-[15px] font-semibold bg-[var(--ink)] text-white hover:bg-[var(--terra)] transition-colors duration-150"
+            style={{ textDecoration: "none" }}
           >
-            LinkedIn
+            LinkedIn <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
 
         {/* Mobile hamburger */}
-        <div className="sm:hidden ml-auto flex items-center gap-2">
+        <div className="sm:hidden ml-auto flex items-center pr-2">
           <button
-            aria-label="Toggle navigation"
-            className="flex items-center justify-center w-9 h-9 rounded-full transition-colors"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-nav"
+            className="flex items-center justify-center w-11 h-11"
             onClick={() => setIsOpen((prev) => !prev)}
-            style={{ color: "var(--md-sys-color-on-surface)" }}
+            style={{ color: "var(--ink)" }}
           >
-            <span
-              className="material-symbols-outlined"
-              style={{
-                fontSize: "22px",
-                fontVariationSettings: "'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 22",
-              }}
-            >
+            <span className="material-symbols-outlined" aria-hidden="true" style={{ fontSize: "26px" }}>
               {isOpen ? "close" : "menu"}
             </span>
           </button>
@@ -129,54 +113,44 @@ export default function Header() {
 
       {/* Mobile drawer */}
       {isOpen && (
-        <div
-          className="sm:hidden mx-3 mb-3 overflow-hidden"
-          style={{
-            background: "var(--md-sys-color-surface-container-low)",
-            boxShadow: "var(--md-sys-elevation-level2)",
-            borderRadius: "var(--md-sys-shape-corner-large)",
-          }}
+        <nav
+          id="mobile-nav"
+          aria-label="Main"
+          className="sm:hidden flex flex-col bg-white -mx-6"
+          style={{ borderTop: "1px solid var(--md-sys-color-outline-variant)" }}
         >
-          <nav className="flex flex-col py-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className="flex items-center gap-3 px-6 py-3 text-sm font-medium"
-                style={{
-                  color: isActive(link.to)
-                    ? "var(--md-sys-color-primary)"
-                    : "var(--md-sys-color-on-surface)",
-                  background: isActive(link.to)
-                    ? "var(--md-sys-color-secondary-container)"
-                    : "transparent",
-                  fontFamily: "var(--md-sys-typescale-label-large-font)",
-                }}
-                onClick={() => setIsOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <div
-              className="mx-4 my-1"
-              style={{ height: "1px", background: "var(--md-sys-color-outline-variant)" }}
-            />
-            <a
-              href="https://www.linkedin.com/in/sajidreshamwala"
-              target="_blank"
-              rel="noreferrer"
-              data-sound-external="linkedin"
-              className="flex items-center gap-3 px-6 py-3 text-sm font-medium"
+          {navLinks.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              aria-current={isActive(link.to) ? "page" : undefined}
+              className="px-6 py-4"
               style={{
-                color: "var(--md-sys-color-on-surface-variant)",
-                fontFamily: "var(--md-sys-typescale-label-large-font)",
+                fontWeight: 600,
+                fontSize: "1.35rem",
+                letterSpacing: "-0.01em",
+                lineHeight: 1.1,
+                color: isActive(link.to) ? "var(--terra)" : "var(--ink)",
+                borderBottom: "1px solid var(--md-sys-color-outline-variant)",
+                textDecoration: "none",
               }}
               onClick={() => setIsOpen(false)}
             >
-              LinkedIn
-            </a>
-          </nav>
-        </div>
+              {link.label}
+            </Link>
+          ))}
+          <a
+            href={LINKEDIN}
+            target="_blank"
+            rel="noreferrer"
+            data-sound-external="linkedin"
+            className="px-6 py-4 font-semibold bg-[var(--ink)] text-white"
+            style={{ textDecoration: "none" }}
+            onClick={() => setIsOpen(false)}
+          >
+            LinkedIn <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </nav>
       )}
     </header>
   )

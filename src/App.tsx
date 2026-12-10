@@ -22,8 +22,9 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <a href="#main" className="skip-link">Skip to content</a>
       <Header />
-      <main className="mt-0">
+      <main id="main" tabIndex={-1} className="mt-0 outline-none">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/services" element={<ServicesPage />} />

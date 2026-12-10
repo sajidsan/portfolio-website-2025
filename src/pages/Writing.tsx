@@ -1,4 +1,5 @@
 import { motion } from "framer-motion"
+import { Marker } from "@/components/Sketch"
 import ScrollReveal from "@/components/ScrollReveal"
 import Footer from "@/components/footer"
 
@@ -79,13 +80,6 @@ export default function WritingPage() {
         className="relative pt-48 pb-16 px-6 sm:px-10 lg:px-16 overflow-hidden"
         style={{ background: "var(--md-sys-color-background)" }}
       >
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 55% 50% at 20% 70%, color-mix(in srgb, var(--md-sys-color-secondary-container) 35%, transparent), transparent)",
-          }}
-        />
         <div className="relative z-10 max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -94,15 +88,15 @@ export default function WritingPage() {
           >
             <p
               className="mb-3 uppercase tracking-widest text-xs font-semibold"
-              style={{ color: "var(--md-sys-color-secondary)" }}
+              style={{ color: "var(--md-sys-color-primary)" }}
             >
               Thinking in public
             </p>
             <h1
               className="mb-4"
               style={{
-                fontSize: "clamp(2rem, 5vw, 3rem)",
-                lineHeight: 1.2,
+                fontSize: "clamp(4rem, 11vw, 10rem)",
+                lineHeight: 0.85,
                 color: "var(--md-sys-color-on-surface)",
                 fontFamily: "var(--md-sys-typescale-display-font)",
                 fontWeight: "var(--md-sys-typescale-display-weight)",
@@ -110,7 +104,7 @@ export default function WritingPage() {
                 letterSpacing: "var(--md-sys-typescale-display-tracking)",
               }}
             >
-              Writing
+              <Marker>Writing</Marker>
             </h1>
             <p
               className="max-w-xl"
@@ -121,7 +115,6 @@ export default function WritingPage() {
               }}
             >
               Essays on design, AI, creative practice, and the places they overlap.
-              Goal: signal clear thinking, not promote services.
             </p>
           </motion.div>
         </div>

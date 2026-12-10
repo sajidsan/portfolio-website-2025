@@ -18,7 +18,7 @@ export default function TextAndImageAndTitle({
 }: TextAndImageAndTitleProps) {
     return (
         
-            <div className="px-4 sm:px-56 py-4 flex flex-col">
+            <div className="case-wrap py-4 flex flex-col">
                 {!hideTitle && ( 
                     <h1 className="text-3xl font-light text-neutral-800 mb-4">{title}</h1>
                 )}
@@ -46,7 +46,7 @@ export default function TextAndImageAndTitle({
                                     w-full h-full object-cover
                                     "
                         src={imageUrl}
-                        alt={'Screenshot of ${title}'}
+                        alt={`Screenshot of ${title}`}
                         
                     />   
                 </div>

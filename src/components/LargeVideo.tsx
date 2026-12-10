@@ -15,7 +15,7 @@ interface LargeVideoProps {
 
 const variantStyles = {
     default: 'rounded-none',
-    rounded: 'rounded-4xl border-2',
+    rounded: 'rounded-none',
 
 };  
 
@@ -28,7 +28,7 @@ export default function LargeVideo({
 }: LargeVideoProps) {
     return (
         <ScrollReveal>
-            <div className="px-4 sm:px-10 md:px-14 lg:px-56 pb-4">
+            <div className="case-wrap pb-4">
                 <div className={clsx("relative overflow-hidden border-neutral-200", variantStyles[variant])}>
                     <video
                         src={videoUrl}

@@ -3,6 +3,8 @@ import { motion } from 'framer-motion'
 import ScrollReveal from './ScrollReveal'
 
 interface ImagesSideBySideProps {
+    /** Describe what the image shows; empty marks it decorative. */
+    alt?: string
     imageUrl1: string
     imageUrl2: string
     imageUrl3: string
@@ -11,6 +13,7 @@ interface ImagesSideBySideProps {
 
 
 export default function ImagesSideBySide({
+    alt = "",
     imageUrl1,
     imageUrl2,
     imageUrl3,
@@ -19,7 +22,7 @@ export default function ImagesSideBySide({
 }: ImagesSideBySideProps) {
     return (
         
-        <div className="px-4 sm:px-56 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="case-wrap grid grid-cols-1 md:grid-cols-3 gap-4">
             <ScrollReveal
                 delay={.1}
                 >
@@ -30,7 +33,7 @@ export default function ImagesSideBySide({
                                 hidden md:block
                                 "
                     src={imageUrl1}
-                    alt={'Screenshot of ${title}'}
+                    alt={alt}
                     
                 /> 
             </ScrollReveal>
@@ -45,7 +48,7 @@ export default function ImagesSideBySide({
                                 hidden md:block
                                 "
                     src={imageUrl2}
-                    alt={'Screenshot of ${title}'}
+                    alt={alt}
                     
                 />  
             </ScrollReveal>
@@ -59,7 +62,7 @@ export default function ImagesSideBySide({
                                 w-full h-full
                                 "
                     src={imageUrl3}
-                    alt={'Screenshot of ${title}'}
+                    alt={alt}
                     
                 />  
             </ScrollReveal>

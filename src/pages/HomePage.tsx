@@ -1,11 +1,10 @@
-import { motion } from "framer-motion"
 import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
-import { ArrowRight } from "lucide-react"
 import ScrollReveal from "@/components/ScrollReveal"
 import Footer from "@/components/footer"
 import Approach from "@/components/Approach"
 import ServicesListSection from "@/components/ServicesListSection"
+import { Marker, Underline, SketchArrow } from "@/components/Sketch"
 
 const thinkingPosts = [
   {
@@ -20,109 +19,126 @@ const thinkingPosts = [
   },
 ]
 
+const LINKEDIN = "https://www.linkedin.com/in/sajidreshamwala"
+
 export default function HomePage() {
   return (
     <>
-      {/* ── Hero ───────────────────────────────────────────────── */}
-      <section
-        className="relative w-full min-h-screen flex items-center justify-center overflow-hidden pt-48 pb-24 px-6 sm:px-10 lg:px-16"
-        style={{ background: "var(--md-sys-color-background)" }}
-      >
-        <div
-          className="absolute inset-0 pointer-events-none"
-          aria-hidden="true"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 60% at 60% 40%, color-mix(in srgb, var(--md-sys-color-primary-container) 40%, transparent), transparent)",
-          }}
-        />
+      {/* ── Hero ─────────────────────────────────────────────────
+          Built on a visible 4-column construction grid that continues
+          up through the header. Registration marks frame the headline. */}
+      <section className="relative w-full bg-white pt-16 px-6 sm:px-10 lg:px-16">
+        <div className="grid-frame max-w-screen-2xl mx-auto">
+          <div className="grid-cols-overlay" aria-hidden="true" />
 
-        <div className="relative z-10 max-w-4xl w-full mx-auto">
-          <ScrollReveal delay={0.05}>
-            <p
-              className="mb-5 uppercase tracking-widest text-xs font-semibold"
-              style={{ color: "var(--md-sys-color-secondary)", letterSpacing: "0.12em" }}
-            >
-              Double Mellow
-            </p>
-          </ScrollReveal>
+          {/* Row A — crosshair + byline */}
+          <div className="relative z-[1] grid-rule flex items-stretch h-20 sm:h-28">
+            {/* Printer's crop mark: unboxed, thin, clearly not a control */}
+            <svg className="absolute left-3 top-3" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+              <path d="M0 6 H12 M6 0 V12" stroke="var(--ink)" strokeWidth="1" opacity="0.55" />
+            </svg>
+            <ScrollReveal delay={0.05} className="self-end">
+              <p className="pl-10 sm:pl-12 pr-4 pb-4 text-[18px] sm:text-[21px] leading-tight" style={{ color: "var(--terra)" }}>
+                Design-led discovery for AI products, by Sajid Reshamwala
+              </p>
+            </ScrollReveal>
+          </div>
 
-          <ScrollReveal delay={0.15}>
-            <motion.h1
-              className="leading-tight mb-6"
-              style={{
-                fontSize: "clamp(2.5rem, 6vw, 4rem)",
-                lineHeight: 1.1,
-                color: "var(--md-sys-color-on-surface)",
-                fontFamily: "'Poppins', sans-serif",
-                fontWeight: 700,
-                letterSpacing: "-0.02em",
-              }}
-            >
-              Most companies are building AI tools nobody uses.
-            </motion.h1>
-          </ScrollReveal>
+          {/* Row B — headline band */}
+          <div className="relative z-[1] grid-rule px-4 sm:px-5 pt-10 sm:pt-14 pb-8 sm:pb-10">
+            <span className="reg-mark" style={{ top: 16, left: 16 }} aria-hidden="true" />
+            <span className="reg-mark" style={{ top: 16, right: 16 }} aria-hidden="true" />
+            <span className="reg-mark" style={{ bottom: 16, left: 16 }} aria-hidden="true" />
+            <span className="reg-mark" style={{ bottom: 16, right: 16 }} aria-hidden="true" />
 
-          <ScrollReveal delay={0.3}>
-            <p
-              className="mb-4 max-w-2xl"
-              style={{
-                fontSize: "var(--md-sys-typescale-title-large-size)",
-                lineHeight: 1.6,
-                color: "var(--md-sys-color-on-surface-variant)",
-                fontFamily: "var(--md-sys-typescale-body-font)",
-              }}
-            >
-              I find out what people actually need before your team commits six months to building it. Research, facilitation, and working prototypes, so the decision gets made with evidence instead of momentum.
-            </p>
-            <p
-              className="mb-10 max-w-2xl"
-              style={{
-                fontSize: "var(--md-sys-typescale-body-large-size)",
-                lineHeight: 1.6,
-                color: "var(--md-sys-color-on-surface-variant)",
-                fontFamily: "var(--md-sys-typescale-body-font)",
-              }}
-            >
-              Ten years designing AI products, including four at Google. Durham, NC.
-            </p>
-          </ScrollReveal>
+            <ScrollReveal delay={0.15}>
+              <h1
+                className="pt-2"
+                style={{
+                  fontSize: "clamp(3.6rem, 8.8vw, 10.5rem)",
+                  lineHeight: 0.8,
+                  color: "var(--ink)",
+                }}
+              >
+                Most companies are building AI tools{" "}
+                <span style={{ color: "var(--terra)" }}>
+                  <Underline weight={4} delay={0.9}>nobody uses.</Underline>
+                </span>
+              </h1>
+            </ScrollReveal>
 
-          <ScrollReveal delay={0.45}>
-            <div className="flex flex-wrap items-center gap-3">
-              <Button asChild size="lg">
-                <Link to="/services">How I work</Link>
-              </Button>
-              <Button asChild variant="outline" size="lg">
-                <Link to="/work">Past work</Link>
-              </Button>
+            <ScrollReveal delay={0.25}>
+              <div className="mt-8 sm:mt-10 pl-5 flex flex-wrap gap-x-8 gap-y-2">
+                {["Product design", "Design research", "Facilitation", "Prototypes"].map((t) => (
+                  <span key={t} className="mono-label">{t}</span>
+                ))}
+              </div>
+            </ScrollReveal>
+          </div>
+
+          {/* Row C — pitch (cols 1–2) + proof and actions (col 4) */}
+          <div className="relative z-[1] grid-rule grid grid-cols-1 lg:grid-cols-4">
+            <div className="lg:col-span-2 px-4 sm:px-5 py-10 sm:py-14">
+              <ScrollReveal delay={0.3}>
+                <p
+                  className="max-w-2xl"
+                  style={{
+                    fontSize: "clamp(1.3rem, 1.8vw, 1.6rem)",
+                    lineHeight: 1.32,
+                    color: "var(--ink)",
+                  }}
+                >
+                  I find out what people actually need before your team commits six
+                  months to building it. Design research, facilitation, and working prototypes,
+                  so the decision gets made with{" "}
+                  <Marker>evidence instead of momentum.</Marker>
+                </p>
+              </ScrollReveal>
             </div>
-          </ScrollReveal>
+
+            <div className="lg:col-start-3 lg:col-span-2 flex flex-col justify-end gap-4 px-4 sm:px-5 pb-10 sm:pb-14 lg:pt-14">
+              <ScrollReveal delay={0.45}>
+                <p className="mono-label mb-4" style={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+                  10 yrs designing AI products · 4 at Google
+                </p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button asChild size="lg">
+                    <Link to="/services">How I work <span aria-hidden="true">→</span></Link>
+                  </Button>
+                  <Button asChild variant="outline" size="lg">
+                    <Link to="/work">Past work</Link>
+                  </Button>
+                </div>
+              </ScrollReveal>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ── Credibility line ───────────────────────────────────── */}
-      <section
-        className="py-16 px-6 sm:px-10 lg:px-16"
-        style={{
-          background: "var(--md-sys-color-surface-container)",
-          borderTop: "1px solid var(--md-sys-color-outline-variant)",
-          borderBottom: "1px solid var(--md-sys-color-outline-variant)",
-        }}
-      >
-        <ScrollReveal delay={0.1}>
-          <p
-            className="max-w-3xl mx-auto text-center"
-            style={{
-              fontSize: "var(--md-sys-typescale-title-large-size)",
-              lineHeight: 1.65,
-              color: "var(--md-sys-color-on-surface)",
-              fontFamily: "var(--md-sys-typescale-body-font)",
-            }}
-          >
-            At Google I co-designed the co-creation program behind Bard and Gemini and helped ship Relay. Twelve engagements across eighteen months, and the process other teams used to run their own.
-          </p>
-        </ScrollReveal>
+      {/* ── Credibility band ───────────────────────────────────── */}
+      <section className="relative overflow-hidden px-6 sm:px-10 lg:px-16 py-14 sm:py-20" style={{ background: "var(--blue)" }}>
+        <div className="relative max-w-screen-2xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-0 items-start">
+          <ScrollReveal delay={0.05}>
+            <p className="kicker pt-2 lg:pl-5" style={{ color: "#fff" }}>At Google</p>
+          </ScrollReveal>
+          <ScrollReveal delay={0.1} className="lg:col-span-3 lg:pl-5">
+            <p
+              style={{
+                fontFamily: "var(--font-display)",
+                fontWeight: 600,
+                fontSize: "clamp(1.9rem, 3.2vw, 3rem)",
+                lineHeight: 1.02,
+                color: "#fff",
+                maxWidth: "34ch",
+              }}
+            >
+              I co-designed the co-creation program behind{" "}
+              <Underline color="var(--sun)" weight={10} delay={0.5}>Bard and Gemini</Underline> and helped
+              ship Relay. Over eighteen months I ran twelve of those engagements, then
+              turned the method into a playbook other teams used to run their own.
+            </p>
+          </ScrollReveal>
+        </div>
       </section>
 
       {/* ── The Approach (principles) ──────────────────────────── */}
@@ -132,153 +148,90 @@ export default function HomePage() {
       <ServicesListSection />
 
       {/* ── Thinking in public ─────────────────────────────────── */}
-      <section
-        className="py-24 px-6 sm:px-10 lg:px-16"
-        style={{ background: "var(--md-sys-color-surface-container-low)" }}
-      >
-        <div className="max-w-6xl mx-auto">
+      <section className="py-20 sm:py-28 px-6 sm:px-10 lg:px-16 bg-white">
+        <div className="max-w-screen-2xl mx-auto">
           <ScrollReveal delay={0.1}>
-            <p
-              className="mb-2 uppercase tracking-widest text-xs font-semibold"
-              style={{ color: "var(--md-sys-color-secondary)" }}
+            <div
+              className="flex flex-wrap items-end justify-between gap-6 pb-6 mb-2"
+              style={{ borderBottom: "2px solid var(--ink)" }}
             >
-              Thinking in public
-            </p>
-            <h2
-              className="mb-4 font-sans font-semibold"
-              style={{
-                fontSize: "var(--md-sys-typescale-headline-medium-size)",
-                lineHeight: "var(--md-sys-typescale-headline-medium-line-height)",
-                color: "var(--md-sys-color-on-surface)",
-              }}
-            >
-              Ideas I'm working through
-            </h2>
-            <p
-              className="mb-12 max-w-xl"
-              style={{
-                color: "var(--md-sys-color-on-surface-variant)",
-                fontSize: "var(--md-sys-typescale-body-large-size)",
-                lineHeight: 1.7,
-              }}
-            >
-              Essays on design, AI, and the odd overlap between jazz improvisation and product strategy.
-            </p>
+              <div>
+                <p className="kicker mb-3">Thinking in public</p>
+                <h2 style={{ fontSize: "var(--md-sys-typescale-headline-medium-size)", color: "var(--ink)" }}>
+                  Ideas I'm <Marker>working through</Marker>
+                </h2>
+              </div>
+              <div className="flex items-center gap-2">
+                <SketchArrow className="hidden sm:block w-16 h-8" color="var(--sun)" />
+                <Button asChild variant="ghost">
+                  <Link to="/writing">All essays <span aria-hidden="true">→</span></Link>
+                </Button>
+              </div>
+            </div>
           </ScrollReveal>
 
-          <div className="flex flex-col gap-4 max-w-2xl">
+          <div>
             {thinkingPosts.map((post, i) => (
               <ScrollReveal key={post.href} delay={0.2 + i * 0.1}>
                 <a
                   href={post.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-start justify-between gap-4 p-5 group"
+                  className="group grid grid-cols-1 sm:grid-cols-[180px_1fr_auto] items-baseline gap-2 sm:gap-8 py-6 sm:py-8"
                   style={{
-                    background: "var(--md-sys-color-surface)",
-                    borderRadius: "var(--md-sys-shape-corner-medium)",
-                    border: "1px solid var(--md-sys-color-outline-variant)",
+                    borderBottom: "1px solid var(--md-sys-color-outline-variant)",
                     textDecoration: "none",
-                    transition: "box-shadow 200ms",
-                  }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.boxShadow =
-                      "var(--md-sys-elevation-level1)"
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.boxShadow = "none"
                   }}
                 >
-                  <div>
-                    <span
-                      className="inline-block mb-2 px-2 py-0.5 rounded text-xs font-medium"
-                      style={{
-                        background: "var(--md-sys-color-tertiary-container)",
-                        color: "var(--md-sys-color-on-tertiary-container)",
-                      }}
-                    >
-                      {post.tag}
-                    </span>
-                    <p
-                      className="font-medium"
-                      style={{
-                        fontSize: "var(--md-sys-typescale-title-medium-size)",
-                        color: "var(--md-sys-color-on-surface)",
-                        lineHeight: 1.4,
-                      }}
-                    >
-                      {post.title}
-                    </p>
-                  </div>
+                  <span className="kicker">{post.tag}</span>
                   <span
-                    className="material-symbols-outlined shrink-0 mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
-                    style={{ fontSize: "20px", color: "var(--md-sys-color-primary)" }}
+                    className="transition-colors duration-150 group-hover:text-[var(--terra)]"
+                    style={{
+                      fontFamily: "var(--font-display)",
+                      fontWeight: 700,
+                      fontSize: "clamp(2.25rem, 5vw, 4.5rem)",
+                      lineHeight: 0.88,
+                      color: "var(--ink)",
+                    }}
                   >
-                    open_in_new
+                    {post.title}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </span>
+                  <span
+                    className="hidden sm:inline transition-transform duration-150 group-hover:translate-x-1 group-hover:-translate-y-1"
+                    style={{ fontSize: "1.75rem", color: "var(--terra)" }}
+                    aria-hidden="true"
+                  >
+                    ↗
                   </span>
                 </a>
               </ScrollReveal>
             ))}
           </div>
-
-          <ScrollReveal delay={0.5}>
-            <div className="mt-8 flex justify-start">
-              <Button asChild variant="ghost">
-                <Link to="/writing">All essays <ArrowRight className="ml-1 h-4 w-4" /></Link>
-              </Button>
-            </div>
-          </ScrollReveal>
         </div>
       </section>
 
       {/* ── CTA strip ──────────────────────────────────────────── */}
-      <section
-        className="py-20 px-6 sm:px-10 lg:px-16 text-center"
-        style={{
-          background: "var(--md-sys-color-primary)",
-          color: "var(--md-sys-color-on-primary)",
-        }}
-      >
-        <ScrollReveal delay={0.1}>
-          <p
-            className="mb-2 uppercase tracking-widest text-xs font-semibold opacity-70"
-          >
-            Let's talk
-          </p>
-          <h2
-            className="mb-4"
-            style={{
-              fontSize: "clamp(1.75rem, 4vw, 2.75rem)",
-              lineHeight: 1.2,
-              color: "var(--md-sys-color-on-primary)",
-              fontFamily: "'Poppins', sans-serif",
-              fontWeight: 700,
-              letterSpacing: "-0.02em",
-            }}
-          >
-            About to build something expensive?
-          </h2>
-          <p
-            className="mb-10 max-w-md mx-auto opacity-80"
-            style={{
-              fontSize: "var(--md-sys-typescale-body-large-size)",
-              lineHeight: 1.7,
-              fontFamily: "var(--md-sys-typescale-body-font)",
-            }}
-          >
-            Worth a conversation before you do. I take on a small number of engagements at a time: discovery, workshops, and design-led builds.
-          </p>
-          <Button asChild variant="secondary" size="lg">
-            <a
-              href="https://www.linkedin.com/in/sajidreshamwala"
-              target="_blank"
-              rel="noreferrer"
-              data-sound-external="linkedin"
-            >
-              Start a conversation
-            </a>
-          </Button>
-        </ScrollReveal>
+      <section className="relative overflow-hidden py-20 sm:py-28 px-6 sm:px-10 lg:px-16" style={{ background: "var(--terra)", color: "#fff" }}>
+        <div className="relative max-w-screen-2xl mx-auto grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-10 items-end">
+          <ScrollReveal delay={0.1}>
+            <p className="kicker mb-4" style={{ color: "#fff", opacity: 0.85 }}>Let's talk</p>
+            <h2 style={{ fontSize: "clamp(4rem, 11vw, 11rem)", lineHeight: 0.8, color: "#fff" }}>
+              About to build something expensive?
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal delay={0.2}>
+            <p className="mb-8 max-w-md" style={{ fontSize: "1.25rem", lineHeight: 1.4 }}>
+              Worth a conversation before you do. I take on a small number of
+              engagements at a time: discovery, workshops, and design-led builds.
+            </p>
+            <Button asChild variant="secondary" size="lg">
+              <a href={LINKEDIN} target="_blank" rel="noreferrer" data-sound-external="linkedin">
+                Start a conversation <span aria-hidden="true">→</span><span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </Button>
+          </ScrollReveal>
+        </div>
       </section>
 
       <Footer />

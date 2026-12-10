@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom"
+import { CatFace } from "@/components/Mellow"
 
 const links = [
   { label: "Services", to: "/services" },
@@ -10,12 +11,22 @@ const links = [
 export default function Footer() {
   return (
     <footer
+      data-on-dark
       style={{
         background: "var(--md-sys-color-inverse-surface)",
         color: "var(--md-sys-color-inverse-on-surface)",
       }}
     >
-      <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 py-16">
+      <div className="max-w-screen-2xl mx-auto px-6 sm:px-10 lg:px-16 py-16">
+        <div className="cat-wink flex items-end gap-4 sm:gap-6 mb-12">
+        <p
+          className="uppercase"
+          style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(3.5rem, 14vw, 13rem)", lineHeight: 0.82, color: "#fff" }}
+        >
+          Double <span style={{ color: "var(--terra)" }}>Mellow</span>
+        </p>
+        <CatFace className="shrink-0 w-[56px] h-[56px] sm:w-[120px] sm:h-[120px] mb-1 sm:mb-3" />
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-[2fr_1fr] gap-12 mb-12">
           {/* Brand */}
           <div>
@@ -26,10 +37,10 @@ export default function Footer() {
               Double Mellow / Sajid Reshamwala, Durham NC
             </p>
             <p
-              className="mb-5 text-sm leading-relaxed max-w-sm"
+              className="mb-5 text-base leading-snug max-w-sm"
               style={{ color: "color-mix(in srgb, var(--md-sys-color-inverse-on-surface) 60%, transparent)" }}
             >
-              Research, facilitation, and working prototypes, so decisions get made with evidence instead of momentum.
+              Design research, facilitation, and working prototypes, so decisions get made with evidence instead of momentum.
             </p>
             <a
               href="https://www.linkedin.com/in/sajidreshamwala"

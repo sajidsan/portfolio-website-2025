@@ -1,18 +1,22 @@
 import { useState } from "react"
 import { motion } from "framer-motion"
+import { Link } from "react-router-dom"
 import ScrollReveal from "@/components/ScrollReveal"
 
 const engagements = [
   {
     label: "Discovery",
-    tagline: "Two to four weeks. Research and facilitation to define the real problem and pressure-test what you're about to build. Ends with a decision your team can act on, not a deck.",
+    color: "var(--terra)",
+    tagline: "Two to four weeks. Design research and facilitation to define the real problem and pressure-test what you're about to build. Ends with a decision your team can act on, not a deck.",
   },
   {
     label: "Workshop",
+    color: "var(--blue)",
     tagline: "A single high-stakes session, designed and run. For teams that are stuck, misaligned, or about to spend a lot of money on the wrong thing.",
   },
   {
-    label: "Design-led build",
+    label: "Design\u2011led build",
+    color: "var(--mag)",
     tagline: "Discovery, then a working prototype in your hands. For when the answer needs to be seen and used before anyone commits engineering time.",
   },
 ]
@@ -22,113 +26,75 @@ function EngagementRow({ eng, index }: { eng: typeof engagements[0]; index: numb
 
   return (
     <ScrollReveal delay={0.1 + index * 0.08}>
-      <div
+      <Link
+        to="/services"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
+        className="block px-6 sm:px-10 lg:px-16"
+        style={{
+          borderBottom: "1px solid rgba(255,255,255,0.18)",
+          background: hovered ? eng.color : "transparent",
+          transition: "background 160ms ease",
+          textDecoration: "none",
+        }}
       >
-        <div
-          style={{
-            borderTop: "1px solid var(--md-sys-color-outline-variant)",
-            padding: "clamp(1.25rem, 2.5vw, 1.75rem) 0",
-            background: hovered ? "var(--md-sys-color-surface-container)" : "transparent",
-            transition: "background 180ms ease",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-            <span
-              style={{
-                fontFamily: "'Poppins', sans-serif",
-                fontWeight: 700,
-                fontSize: "clamp(1.5rem, 3.5vw, 2.75rem)",
-                lineHeight: 1.1,
-                color: hovered
-                  ? "var(--md-sys-color-primary)"
-                  : "var(--md-sys-color-on-surface)",
-                transition: "color 180ms ease",
-                flex: 1,
-              }}
-            >
-              {eng.label}
-            </span>
-
-            <motion.span
-              className="material-symbols-outlined"
-              animate={{ x: hovered ? 0 : -8, opacity: hovered ? 1 : 0 }}
-              transition={{ duration: 0.18, ease: "easeOut" }}
-              style={{
-                fontSize: "clamp(1.25rem, 2vw, 1.75rem)",
-                color: "var(--md-sys-color-primary)",
-                fontVariationSettings: "'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24",
-                flexShrink: 0,
-              }}
-            >
-              arrow_forward
-            </motion.span>
-          </div>
-
-          <p
+        <div className="max-w-screen-2xl mx-auto grid grid-cols-1 lg:grid-cols-[1.2fr_1fr_auto] items-center gap-x-10 gap-y-3 py-8 sm:py-10">
+          <span
             style={{
-              marginTop: "0.35rem",
-              fontSize: "var(--md-sys-typescale-body-medium-size)",
-              lineHeight: 1.6,
-              color: "var(--md-sys-color-on-surface-variant)",
-              maxWidth: "56ch",
+              fontFamily: "var(--font-display)",
+              fontWeight: 800,
+              fontSize: "clamp(3.75rem, 11vw, 10.5rem)",
+              lineHeight: 0.82,
+              color: "#fff",
+              textTransform: "uppercase",
             }}
           >
+            {eng.label}
+          </span>
+          <p style={{ fontSize: "1.05rem", lineHeight: 1.45, color: hovered ? "#fff" : "rgba(255,255,255,0.72)", maxWidth: "52ch" }}>
             {eng.tagline}
           </p>
+          <motion.span
+            aria-hidden="true"
+            className="hidden lg:block"
+            animate={{ x: hovered ? 0 : -12, opacity: hovered ? 1 : 0.25 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+            style={{ fontSize: "3rem", lineHeight: 1, color: "#fff" }}
+          >
+            →
+          </motion.span>
         </div>
-      </div>
+      </Link>
     </ScrollReveal>
   )
 }
 
 export default function ServicesListSection() {
   return (
-    <section
-      className="py-24 px-6 sm:px-10 lg:px-16"
-      style={{ background: "var(--md-sys-color-surface-container-low)" }}
-    >
-      <div className="max-w-6xl mx-auto">
+    <section data-on-dark className="pt-20 sm:pt-28 pb-16" style={{ background: "var(--ink)" }}>
+      <div className="max-w-screen-2xl mx-auto px-6 sm:px-10 lg:px-16">
         <ScrollReveal delay={0.05}>
-          <p
-            className="mb-2 uppercase tracking-widest text-xs font-semibold"
-            style={{ color: "var(--md-sys-color-secondary)" }}
-          >
-            How I work
-          </p>
-          <h2
-            className="mb-10 font-sans font-semibold"
-            style={{
-              fontSize: "var(--md-sys-typescale-headline-medium-size)",
-              lineHeight: "var(--md-sys-typescale-headline-medium-line-height)",
-              color: "var(--md-sys-color-on-surface)",
-            }}
-          >
+          <p className="kicker mb-3" style={{ color: "var(--sun)" }}>How I work</p>
+          <h2 className="mb-12" style={{ fontSize: "var(--md-sys-typescale-headline-medium-size)", color: "#fff" }}>
             Three ways in
           </h2>
         </ScrollReveal>
-
-        <div>
-          {engagements.map((eng, i) => (
-            <EngagementRow key={eng.label} eng={eng} index={i} />
-          ))}
-          <div style={{ borderTop: "1px solid var(--md-sys-color-outline-variant)" }} />
-        </div>
-
-        <ScrollReveal delay={0.4}>
-          <p
-            className="mt-8"
-            style={{
-              fontSize: "var(--md-sys-typescale-body-medium-size)",
-              color: "var(--md-sys-color-on-surface-variant)",
-              lineHeight: 1.6,
-            }}
-          >
-            Engagements are scoped per project. Most start with a call and a rough range within a day.
-          </p>
-        </ScrollReveal>
       </div>
+
+      <div style={{ borderTop: "1px solid rgba(255,255,255,0.18)" }}>
+        {engagements.map((eng, i) => (
+          <EngagementRow key={eng.label} eng={eng} index={i} />
+        ))}
+      </div>
+
+      <ScrollReveal delay={0.4}>
+        <p
+          className="max-w-screen-2xl mx-auto px-6 sm:px-10 lg:px-16 mt-10"
+          style={{ fontSize: "1rem", color: "rgba(255,255,255,0.75)", lineHeight: 1.45 }}
+        >
+          Engagements are scoped per project. Most start with a call and a rough range within a day.
+        </p>
+      </ScrollReveal>
     </section>
   )
 }

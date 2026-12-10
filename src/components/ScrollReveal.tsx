@@ -1,4 +1,4 @@
-import { motion, useInView } from "framer-motion"
+import { motion, useInView, useReducedMotion } from "framer-motion"
 import { useRef } from "react" 
 
 
@@ -18,6 +18,9 @@ export default function ScrollReveal({
 }: ScrollRevealProps) {
     const ref = useRef(null)
     const isInView = useInView(ref, { once: true, margin: "-100px" })
+    const reduce = useReducedMotion()
+
+    if (reduce) return <div className={className}>{children}</div>
 
 
     return (

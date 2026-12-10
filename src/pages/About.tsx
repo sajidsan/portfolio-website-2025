@@ -40,13 +40,6 @@ export default function AboutPage() {
         className="relative pt-48 pb-20 px-6 sm:px-10 lg:px-16 overflow-hidden"
         style={{ background: "var(--md-sys-color-background)" }}
       >
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 65% 55% at 80% 30%, color-mix(in srgb, var(--md-sys-color-primary-container) 40%, transparent), transparent)",
-          }}
-        />
 
         <div className="relative z-10 max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-12 items-start">
           {/* Photo */}
@@ -75,7 +68,7 @@ export default function AboutPage() {
           >
             <p
               className="mb-2 uppercase tracking-widest text-xs font-semibold"
-              style={{ color: "var(--md-sys-color-secondary)" }}
+              style={{ color: "var(--md-sys-color-primary)" }}
             >
               About
             </p>
@@ -101,9 +94,9 @@ export default function AboutPage() {
                 lineHeight: 1.65,
               }}
             >
-              I'm Sajid, based in Durham, North Carolina. I work as an independent
-              design and AI strategy advisor, helping organizations figure out what
-              to build and why.
+              I'm Sajid, based in Durham, North Carolina. I'm a designer who works
+              independently as a design and AI strategy partner, helping organizations
+              figure out what to build and why.
             </p>
 
             {/* Credential chips */}

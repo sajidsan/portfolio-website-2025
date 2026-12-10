@@ -1,7 +1,6 @@
 /* ─── Google Fonts ───────────────────────────────────────────── */
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300..800;1,400..700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap");
 
@@ -10,127 +9,140 @@
 
 
 /* ─── Tailwind font theme ────────────────────────────────────── */
+/* Editorial design-press pairing: heavy condensed grotesque for
+   display, tight neutral grotesk for everything else.            */
 @theme {
-  --font-primary:   "Poppins", sans-serif;
-  --font-serif:     "Newsreader", serif;
-  --font-sans:      "Poppins", sans-serif;
-  --font-condensed: "Barlow Condensed", sans-serif;
-  --font-syne:      "Newsreader", serif;
+  --font-display:   "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-primary:   "Inter Tight", system-ui, sans-serif;
+  --font-serif:     "Inter Tight", system-ui, sans-serif;
+  --font-sans:      "Inter Tight", system-ui, sans-serif;
+  --font-condensed: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-syne:      "Inter Tight", system-ui, sans-serif;
   --font-mono:      "Space Mono", monospace;
 }
 
 
 /* ══════════════════════════════════════════════════════════════
-   BASE THEME — Paper
-   Warm cream + oxblood magenta + near-black text
+   BASE THEME — Press
+   Pure white + terracotta + ink black. No grey fields.
 ══════════════════════════════════════════════════════════════ */
 :root {
   color-scheme: light;
 
-  /* ── Primary — oxblood magenta ─── */
-  --md-sys-color-primary:                #c83260;
+  --ink:   #111111;
+  --terra:  #bf4a26;  /* terracotta — 5.0:1 on white, white-on-accent passes AA */
+  --paper: #ffffff;
+  --sun:   #f4b331;   /* marigold — shared with the sketchnote blog */
+  /* Accent palette — color bands and hover fills */
+  --grid:  rgba(17,17,17,0.13);
+  --orange: #ff9a1f;
+  --mag:   #ec34d8;
+  --blue:  #4b4cf0;
+
+  /* ── Primary — terracotta ─── */
+  --md-sys-color-primary:                var(--terra);
   --md-sys-color-on-primary:             #ffffff;
-  --md-sys-color-primary-container:      #fcd4e4;
-  --md-sys-color-on-primary-container:   #3a0820;
+  --md-sys-color-primary-container:      #ffe4df;
+  --md-sys-color-on-primary-container:   #5a0d06;
 
-  /* ── Secondary — near-black ─── */
-  --md-sys-color-secondary:              #1a1810;
+  /* ── Secondary — ink ─── */
+  --md-sys-color-secondary:              var(--ink);
   --md-sys-color-on-secondary:           #ffffff;
-  --md-sys-color-secondary-container:    #e4ddd0;
-  --md-sys-color-on-secondary-container: #1a1810;
+  --md-sys-color-secondary-container:    var(--ink);
+  --md-sys-color-on-secondary-container: #ffffff;
 
-  /* ── Tertiary — amber ─── */
-  --md-sys-color-tertiary:               #8a5810;
-  --md-sys-color-on-tertiary:            #ffffff;
-  --md-sys-color-tertiary-container:     #f0e0c8;
-  --md-sys-color-on-tertiary-container:  #3a2200;
+  /* ── Tertiary — highlighter yellow ─── */
+  --md-sys-color-tertiary:               var(--ink);
+  --md-sys-color-on-tertiary:            var(--sun);
+  --md-sys-color-tertiary-container:     var(--sun);
+  --md-sys-color-on-tertiary-container:  var(--ink);
 
   /* ── Error ─── */
-  --md-sys-color-error:                  #c83018;
+  --md-sys-color-error:                  #c41d10;
   --md-sys-color-on-error:               #ffffff;
-  --md-sys-color-error-container:        #fdd8d4;
-  --md-sys-color-on-error-container:     #3e0800;
+  --md-sys-color-error-container:        #ffe4df;
+  --md-sys-color-on-error-container:     #5a0d06;
 
-  /* ── Surface & Background — warm cream paper ─── */
-  --md-sys-color-background:             #f0ebe0;
-  --md-sys-color-on-background:          #1a1810;
-  --md-sys-color-surface:                #faf7f2;
-  --md-sys-color-on-surface:             #1a1810;
-  --md-sys-color-surface-variant:        #e8e0d0;
-  --md-sys-color-on-surface-variant:     #4a4038;
-  --md-sys-color-surface-container-low:  #ece5d8;
-  --md-sys-color-surface-container:      #e4ddd0;
-  --md-sys-color-surface-container-high: #ddd6c8;
-  --md-sys-color-surface-bright:         #faf7f2;
-  --md-sys-color-surface-dim:            #d8d0c0;
-  --md-sys-color-inverse-surface:        #1a1810;
-  --md-sys-color-inverse-on-surface:     #f0ebe0;
-  --md-sys-color-inverse-primary:        #ff85b0;
+  /* ── Surfaces — all white; structure comes from rules, not fills ─── */
+  --md-sys-color-background:             var(--paper);
+  --md-sys-color-on-background:          var(--ink);
+  --md-sys-color-surface:                var(--paper);
+  --md-sys-color-on-surface:             var(--ink);
+  --md-sys-color-surface-variant:        var(--paper);
+  --md-sys-color-on-surface-variant:     #3b3b3b;
+  --md-sys-color-surface-container-low:  var(--paper);
+  --md-sys-color-surface-container:      var(--paper);
+  --md-sys-color-surface-container-high: var(--paper);
+  --md-sys-color-surface-bright:         var(--paper);
+  --md-sys-color-surface-dim:            var(--paper);
+  --md-sys-color-inverse-surface:        var(--ink);
+  --md-sys-color-inverse-on-surface:     #ffffff;
+  --md-sys-color-inverse-primary:        #ff7a6e;
 
-  /* ── Outline ─── */
-  --md-sys-color-outline:                #a09888;
-  --md-sys-color-outline-variant:        #d8d0c0;
+  /* ── Outline — ink for structure, red hairline for dividers ─── */
+  --md-sys-color-outline:                var(--ink);
+  --md-sys-color-outline-variant:        #f4b3ab;
   --md-sys-color-scrim:                  #000000;
 
-  /* ── Shape — utilitarian, minimal radius ─── */
+  /* ── Shape — square, print-like ─── */
   --md-sys-shape-corner-none:            0px;
-  --md-sys-shape-corner-extra-small:     3px;
-  --md-sys-shape-corner-small:           5px;
-  --md-sys-shape-corner-medium:          8px;
-  --md-sys-shape-corner-large:           12px;
-  --md-sys-shape-corner-extra-large:     16px;
-  --md-sys-shape-corner-full:            9999px;
+  --md-sys-shape-corner-extra-small:     0px;
+  --md-sys-shape-corner-small:           0px;
+  --md-sys-shape-corner-medium:          0px;
+  --md-sys-shape-corner-large:           0px;
+  --md-sys-shape-corner-extra-large:     0px;
+  --md-sys-shape-corner-full:            0px;
 
-  /* ── Elevation — warm, muted shadows ─── */
+  /* ── Elevation — flat; hard offset shadow for the one lift we use ─── */
   --md-sys-elevation-level0: none;
-  --md-sys-elevation-level1: 0px 1px 4px rgba(60,40,20,0.08);
-  --md-sys-elevation-level2: 0px 2px 8px rgba(60,40,20,0.10);
-  --md-sys-elevation-level3: 0px 4px 14px rgba(60,40,20,0.12);
-  --md-sys-elevation-level4: 0px 6px 20px rgba(60,40,20,0.14);
-  --md-sys-elevation-level5: 0px 8px 28px rgba(60,40,20,0.16);
+  --md-sys-elevation-level1: none;
+  --md-sys-elevation-level2: none;
+  --md-sys-elevation-level3: none;
+  --md-sys-elevation-level4: none;
+  --md-sys-elevation-level5: none;
 
   /* ── Type Scale ─── */
-  --md-sys-typescale-display-font:        "Poppins", sans-serif;
-  --md-sys-typescale-display-weight:      700;
+  --md-sys-typescale-display-font:        "Barlow Condensed", "Arial Narrow", sans-serif;
+  --md-sys-typescale-display-weight:      800;
   --md-sys-typescale-display-style:       normal;
-  --md-sys-typescale-display-tracking:    -0.02em;
+  --md-sys-typescale-display-tracking:    -0.005em;
   --md-sys-typescale-display-size-lg:     57px;
   --md-sys-typescale-display-size-md:     45px;
   --md-sys-typescale-display-size-sm:     36px;
-  --md-sys-typescale-headline-font:       "Poppins", sans-serif;
-  --md-sys-typescale-headline-weight:     700;
-  --md-sys-typescale-headline-tracking:   -0.01em;
-  --md-sys-typescale-title-font:          "Poppins", sans-serif;
+  --md-sys-typescale-headline-font:       "Barlow Condensed", "Arial Narrow", sans-serif;
+  --md-sys-typescale-headline-weight:     800;
+  --md-sys-typescale-headline-tracking:   0em;
+  --md-sys-typescale-title-font:          "Inter Tight", system-ui, sans-serif;
   --md-sys-typescale-title-weight:        500;
-  --md-sys-typescale-body-font:           "Newsreader", serif;
+  --md-sys-typescale-body-font:           "Inter Tight", system-ui, sans-serif;
   --md-sys-typescale-body-weight:         400;
 
   /* Individual typescale slots */
   --md-sys-typescale-display-large-font:         var(--md-sys-typescale-display-font);
-  --md-sys-typescale-display-large-size:         57px;
+  --md-sys-typescale-display-large-size:         96px;
   --md-sys-typescale-display-large-weight:       700;
-  --md-sys-typescale-display-large-line-height:  64px;
+  --md-sys-typescale-display-large-line-height:  90px;
   --md-sys-typescale-display-large-tracking:     -0.02em;
   --md-sys-typescale-display-medium-font:        var(--md-sys-typescale-display-font);
-  --md-sys-typescale-display-medium-size:        45px;
+  --md-sys-typescale-display-medium-size:        72px;
   --md-sys-typescale-display-medium-weight:      700;
-  --md-sys-typescale-display-medium-line-height: 52px;
+  --md-sys-typescale-display-medium-line-height: 68px;
   --md-sys-typescale-display-small-font:         var(--md-sys-typescale-display-font);
-  --md-sys-typescale-display-small-size:         36px;
+  --md-sys-typescale-display-small-size:         56px;
   --md-sys-typescale-display-small-weight:       600;
-  --md-sys-typescale-display-small-line-height:  44px;
+  --md-sys-typescale-display-small-line-height:  54px;
   --md-sys-typescale-headline-large-font:        var(--md-sys-typescale-headline-font);
-  --md-sys-typescale-headline-large-size:        32px;
+  --md-sys-typescale-headline-large-size:        clamp(64px, 10vw, 160px);
   --md-sys-typescale-headline-large-weight:      700;
-  --md-sys-typescale-headline-large-line-height: 40px;
+  --md-sys-typescale-headline-large-line-height: 0.95;
   --md-sys-typescale-headline-medium-font:       var(--md-sys-typescale-headline-font);
-  --md-sys-typescale-headline-medium-size:       28px;
+  --md-sys-typescale-headline-medium-size:       clamp(56px, 8.5vw, 136px);
   --md-sys-typescale-headline-medium-weight:     600;
-  --md-sys-typescale-headline-medium-line-height:36px;
+  --md-sys-typescale-headline-medium-line-height:0.82;
   --md-sys-typescale-headline-small-font:        var(--md-sys-typescale-headline-font);
-  --md-sys-typescale-headline-small-size:        24px;
+  --md-sys-typescale-headline-small-size:        clamp(36px, 4.5vw, 64px);
   --md-sys-typescale-headline-small-weight:      600;
-  --md-sys-typescale-headline-small-line-height: 32px;
+  --md-sys-typescale-headline-small-line-height: 1;
   --md-sys-typescale-title-large-font:           var(--md-sys-typescale-title-font);
   --md-sys-typescale-title-large-size:           22px;
   --md-sys-typescale-title-large-weight:         var(--md-sys-typescale-title-weight);
@@ -146,14 +158,14 @@
   --md-sys-typescale-title-small-line-height:    20px;
   --md-sys-typescale-title-small-tracking:       0.1px;
   --md-sys-typescale-body-large-font:            var(--md-sys-typescale-body-font);
-  --md-sys-typescale-body-large-size:            16px;
+  --md-sys-typescale-body-large-size:            20px;
   --md-sys-typescale-body-large-weight:          var(--md-sys-typescale-body-weight);
-  --md-sys-typescale-body-large-line-height:     24px;
+  --md-sys-typescale-body-large-line-height:     1.45;
   --md-sys-typescale-body-large-tracking:        0.15px;
   --md-sys-typescale-body-medium-font:           var(--md-sys-typescale-body-font);
-  --md-sys-typescale-body-medium-size:           14px;
+  --md-sys-typescale-body-medium-size:           18px;
   --md-sys-typescale-body-medium-weight:         var(--md-sys-typescale-body-weight);
-  --md-sys-typescale-body-medium-line-height:    20px;
+  --md-sys-typescale-body-medium-line-height:    1.45;
   --md-sys-typescale-body-medium-tracking:       0.25px;
   --md-sys-typescale-label-large-font:           var(--md-sys-typescale-body-font);
   --md-sys-typescale-label-large-size:           14px;
@@ -179,21 +191,21 @@
   --md-filled-tonal-button-container-shape:   var(--md-sys-shape-corner-full);
 
   /* ── Legacy shadcn bridge ─── */
-  --radius:               0.75rem;
+  --radius:               0rem;
   --background:           var(--md-sys-color-background);
   --foreground:           var(--md-sys-color-on-background);
   --card:                 var(--md-sys-color-surface-container-low);
   --card-foreground:      var(--md-sys-color-on-surface);
   --primary:              var(--md-sys-color-primary);
   --primary-foreground:   var(--md-sys-color-on-primary);
-  --secondary:            var(--md-sys-color-secondary-container);
-  --secondary-foreground: var(--md-sys-color-on-secondary-container);
+  --secondary:            #ffffff;
+  --secondary-foreground: var(--ink);
   --muted:                var(--md-sys-color-surface-container);
   --muted-foreground:     var(--md-sys-color-on-surface-variant);
-  --accent:               var(--md-sys-color-tertiary-container);
-  --accent-foreground:    var(--md-sys-color-on-tertiary-container);
+  --accent:               var(--md-sys-color-primary-container);
+  --accent-foreground:    var(--md-sys-color-on-primary-container);
   --border:               var(--md-sys-color-outline-variant);
-  --input:                var(--md-sys-color-surface-variant);
+  --input:                var(--ink);
   --ring:                 var(--md-sys-color-primary);
   --destructive:          var(--md-sys-color-error);
   --destructive-foreground: var(--md-sys-color-on-error);
@@ -281,7 +293,8 @@
 /* ─── Base Styles ─────────────────────────────────────────────── */
 @layer base {
   html {
-    @apply font-serif;
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
     background: var(--md-sys-color-background);
     color: var(--md-sys-color-on-background);
   }
@@ -290,8 +303,9 @@
     color: var(--md-sys-color-on-background);
     overflow-x: hidden;
   }
+  html { font-size: 112.5%; }
   p {
-    @apply leading-relaxed;
+    line-height: 1.45;
   }
   h1, h2, h3, h4, h5, h6 {
     color: var(--md-sys-color-on-surface);
@@ -311,3 +325,112 @@
   font-weight:    var(--md-sys-typescale-headline-weight);
   letter-spacing: var(--md-sys-typescale-headline-tracking);
 }
+
+
+/* ─── Press typography ──────────────────────────────────────────
+   Unlayered on purpose: beats Tailwind utilities like font-sans /
+   font-semibold that older components put on their headings.     */
+h1, h2 {
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.005em;
+  line-height: 0.82;
+  text-wrap: balance;
+}
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700 !important;
+  letter-spacing: 0;
+  line-height: 0.88;
+}
+::selection { background: var(--sun); color: var(--ink); }
+a { text-underline-offset: 0.18em; }
+
+/* Section kicker: small red label with a hairline rule under it */
+.kicker {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terra);
+}
+
+/* ─── Rag control: no orphans ──────────────────────────────────
+   Headings balance their lines; running text avoids a lone last
+   word. Both are progressive: unsupported browsers wrap normally. */
+h1, h2, h3, h4, h5, h6, blockquote { text-wrap: balance; }
+p, li, figcaption, dd { text-wrap: pretty; }
+
+/* ─── Optical button centering ─────────────────────────────────
+   Trim the font's ascender/descender padding so the label is
+   centered on cap height, not on the line box (which reads high). */
+.btn-label-trim {
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+}
+
+/* ─── Construction grid ───────────────────────────────────────
+   A visible 4-column grid (2 on mobile) that runs through the
+   header and hero: the layout's scaffolding left showing.        */
+.grid-frame { position: relative; border-left: 1px solid var(--grid); border-right: 1px solid var(--grid); }
+.grid-cols-overlay {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px);
+  background-size: 50% 100%;
+}
+@media (min-width: 1024px) { .grid-cols-overlay { background-size: 25% 100%; } }
+.grid-rule { border-bottom: 1px solid var(--grid); }
+.reg-mark { position: absolute; width: 10px; height: 10px; background: var(--terra); z-index: 2; }
+.mono-label {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink);
+}
+
+/* Mellow winks on hover */
+.cat-eye-r { transition: d 160ms ease; }
+.cat-wink:hover .cat-eye-r { d: path("M70 52 H90"); }
+.cat-wink:hover .cat-head { transform: rotate(-6deg); transition: transform 200ms ease; }
+.cat-head { transform-box: fill-box; transform-origin: center bottom; transition: transform 200ms ease; }
+
+/* ─── Sketch layer ─────────────────────────────────────────────
+   Hand-drawn annotation marks (see components/Sketch.tsx).       */
+.marker {
+  background: transparent url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'><path d='M4 10 C50 4 120 3 196 6 C198 16 197 26 195 34 C130 38 60 37 3 35 C2 26 2 18 4 10 Z' fill='%23f4b331' fill-opacity='0.85'/><path d='M8 14 C60 9 140 8 192 11 L190 30 C120 33 60 33 7 31 Z' fill='%23f4b331' fill-opacity='0.55'/></svg>") no-repeat center / 100% 100%;
+  color: inherit;
+  padding: 0.04em 0.28em 0.08em;
+  margin: 0 -0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.sketch-wrap { position: relative; display: inline-block; }
+.sketch-underline {
+  position: absolute; left: -2%; width: 104%;
+  bottom: -0.16em; height: 0.2em;
+  overflow: visible; pointer-events: none;
+}
+.sketch-circle {
+  position: absolute; left: -9%; top: -14%;
+  width: 118%; height: 128%;
+  overflow: visible; pointer-events: none;
+}
+
+/* ─── Accessibility baseline ──────────────────────────────────── */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.on-dark :focus-visible, [data-on-dark] :focus-visible { outline-color: #fff; }
+.skip-link {
+  position: fixed; left: 12px; top: -60px; z-index: 100;
+  background: var(--ink); color: #fff; padding: 12px 16px; font-weight: 600;
+  text-decoration: none; transition: top 120ms ease;
+}
+.skip-link:focus { top: 12px; }
+
+/* ─── Case-study container ─────────────────────────────────────
+   Same measure as the Work page so pages line up when navigating. */
+.case-wrap {
+  width: 100%; max-width: 1280px; margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+@media (min-width: 640px)  { .case-wrap { padding-inline: 2.5rem; } }
+@media (min-width: 768px)  { .case-wrap { padding-inline: 3.5rem; } }
+@media (min-width: 1024px) { .case-wrap { padding-inline: 5rem; } }
