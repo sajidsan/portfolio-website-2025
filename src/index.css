@@ -35,7 +35,7 @@
   --sun:   #f4b331;   /* marigold — shared with the sketchnote blog */
   /* Accent palette — color bands and hover fills */
   --grid:  rgba(17,17,17,0.13);
-  --orange: #ff9a1f;
+  --orange: #ff7300;  /* Mellow the cat only — straight from the favicon */
   --mag:   #ec34d8;
   --blue:  #4b4cf0;
 
@@ -389,7 +389,7 @@ p, li, figcaption, dd { text-wrap: pretty; }
 
 /* Mellow winks on hover */
 .cat-eye-r { transition: d 160ms ease; }
-.cat-wink:hover .cat-eye-r { d: path("M70 52 H90"); }
+.cat-wink:hover .cat-eye-r { d: path("M71 49 Q79 51 87 49"); }
 .cat-wink:hover .cat-head { transform: rotate(-6deg); transition: transform 200ms ease; }
 .cat-head { transform-box: fill-box; transform-origin: center bottom; transition: transform 200ms ease; }
 
