@@ -6,18 +6,18 @@ How the site is meant to look and behave, and the checks every change goes throu
 
 ## 1. The system in one paragraph
 
-A printed page with the construction showing. Heavy condensed display type (Barlow Condensed 800) set tight. A neutral grotesk for reading (Inter Tight). White paper, ink black, terracotta. A visible 4-column grid runs through the header and hero, with print registration and crop marks. On top sits a sparse **sketch layer** of hand-drawn pen and marker marks. It bridges to the sketchnote style of the personal blog.
+A printed page with the construction showing. Heavy condensed display type (Barlow Condensed 800) set tight. A neutral grotesk for reading (Inter Tight). White paper, ink black, and a runway palette led by fuchsia: a break from tech colors. A visible 4-column grid runs through the header and hero, with print registration and crop marks. On top sits a sparse **sketch layer** of hand-drawn pen and marker marks. It bridges to the sketchnote style of the personal blog.
 
 ## 2. Tokens (see `src/index.css`)
 
 | Token | Value | Use |
 |---|---|---|
 | `--ink` | `#111111` | Text, rules, dark bands |
-| `--terra` | `#bf4a26` | Terracotta: kickers, key words, primary buttons. **5.0:1 on white**; white on it passes too. Chosen over signal red, which read as an error state. Don't brighten: `#e8382b` failed AA at 4.17:1. |
-| `--sun` | `#f4b331` | Marigold. Marker highlights and selection. Shared with the blog's sketchnotes. |
-| `--blue` | `#4b4cf0` | Color band, white text only (5.9:1); marigold for pen marks, not text |
-| `--mag` | `#ec34d8` | Hover fill only |
-| `--orange` | `#ff9a1f` | Mellow the cat only |
+| `--fuchsia` | `#c71585` | Accent: wordmark, numbers, kickers, primary buttons, CTA band. 5.4:1 on white; white on it passes. Replaced signal red (alarming) and terracotta (flat). The palette comes from runway color, not tech UI. |
+| `--chart` | `#cfe03a` | Chartreuse: marker highlights, selection, pen marks on dark. Use it **behind** or **on dark**; never as text on white (1.5:1). |
+| `--blue` | `#4b4cf0` | Cobalt band, white text only (5.9:1); chartreuse for pen marks |
+| `--olive` | `#56632a` | Hover fill (white on it 6.5:1) |
+| `--orange` | `#ff7300` | Mellow the cat only, matching the favicon. Never used as UI color. |
 | `--grid` | `rgba(17,17,17,.13)` | Construction grid hairlines |
 
 Rules:
@@ -37,7 +37,7 @@ Rules:
 
 The site is the typeset proof; the sketch layer is the designer's markup on it.
 
-- `Marker`: a rough marigold swash behind a phrase.
+- `Marker`: a rough chartreuse swash behind a phrase.
 - `Underline`: a loose two-pass pen line.
 - `Circled`: an open loop around a word.
 - `SketchArrow`: a curly arrow.
@@ -113,7 +113,7 @@ Run this on every page before shipping. Each item is phrased as a check you can 
 | Issue | Fix |
 |---|---|
 | Boxed ✕ crosshair in the hero corner read as a close button | Replaced with an unboxed crop mark at 55% opacity |
-| Red `#e8382b` was 4.17:1, failing AA for body text, and read as alarming | Replaced with terracotta `--terra: #bf4a26` (5.0:1) |
+| Red `#e8382b` was 4.17:1, failing AA for body text, and read as alarming | Replaced, first with terracotta, then with fuchsia `#c71585` (5.4:1) |
 | No visible focus on nav links; no skip link | Global `:focus-visible` ring, white on dark sections; skip link added |
 | Hamburger was 40px with no state announced | 44px; `aria-expanded`, `aria-controls`, Escape to close, dynamic label |
 | Screen readers read "rightwards arrow" | Arrows wrapped in `aria-hidden`; new-tab hints added |

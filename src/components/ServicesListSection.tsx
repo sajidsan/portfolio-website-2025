@@ -6,7 +6,7 @@ import ScrollReveal from "@/components/ScrollReveal"
 const engagements = [
   {
     label: "Discovery",
-    color: "var(--terra)",
+    color: "var(--fuchsia)",
     tagline: "Two to four weeks. Design research and facilitation to define the real problem and pressure-test what you're about to build. Ends with a decision your team can act on, not a deck.",
   },
   {
@@ -16,7 +16,7 @@ const engagements = [
   },
   {
     label: "Design\u2011led build",
-    color: "var(--mag)",
+    color: "var(--olive)",
     tagline: "Discovery, then a working prototype in your hands. For when the answer needs to be seen and used before anyone commits engineering time.",
   },
 ]
@@ -74,7 +74,7 @@ export default function ServicesListSection() {
     <section data-on-dark className="pt-20 sm:pt-28 pb-16" style={{ background: "var(--ink)" }}>
       <div className="max-w-screen-2xl mx-auto px-6 sm:px-10 lg:px-16">
         <ScrollReveal delay={0.05}>
-          <p className="kicker mb-3" style={{ color: "var(--sun)" }}>How I work</p>
+          <p className="kicker mb-3" style={{ color: "var(--chart)" }}>How I work</p>
           <h2 className="mb-12" style={{ fontSize: "var(--md-sys-typescale-headline-medium-size)", color: "#fff" }}>
             Three ways in
           </h2>

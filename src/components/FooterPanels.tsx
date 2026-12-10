@@ -13,8 +13,8 @@ interface FooterPanelsProps {
 
 export default function FooterPanels({ panels }: FooterPanelsProps) {
   return (
-    <footer className="w-full mt-16">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 py-12 case-wrap bg-black">
+    <nav aria-label="More work" data-on-dark className="w-full mt-16" style={{ background: "var(--ink)" }}>
+      <div className="case-wrap grid grid-cols-1 sm:grid-cols-3 gap-4 py-12">
         {panels.map((panel, index) => {
           const isExternal =
             panel.link.startsWith("http") ||
@@ -23,7 +23,7 @@ export default function FooterPanels({ panels }: FooterPanelsProps) {
 
           const content = (
             <>
-              <div className="text-neutral-400 text-sm sm:text-base font-light">
+              <div className="mono-label" style={{ color: "rgba(255,255,255,0.75)" }}>
                 {panel.title}
               </div>
               <div className="relative aspect-[16/9] overflow-hidden">
@@ -51,6 +51,6 @@ export default function FooterPanels({ panels }: FooterPanelsProps) {
           )
         })}
       </div>
-    </footer>
+    </nav>
   )
 }

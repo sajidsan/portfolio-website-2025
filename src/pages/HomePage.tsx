@@ -38,7 +38,7 @@ export default function HomePage() {
               <path d="M0 6 H12 M6 0 V12" stroke="var(--ink)" strokeWidth="1" opacity="0.55" />
             </svg>
             <ScrollReveal delay={0.05} className="self-end">
-              <p className="pl-10 sm:pl-12 pr-4 pb-4 text-[18px] sm:text-[21px] leading-tight" style={{ color: "var(--terra)" }}>
+              <p className="pl-10 sm:pl-12 pr-4 pb-4 text-[18px] sm:text-[21px] leading-tight" style={{ color: "var(--fuchsia)" }}>
                 Design-led discovery for AI products, by Sajid Reshamwala
               </p>
             </ScrollReveal>
@@ -61,7 +61,7 @@ export default function HomePage() {
                 }}
               >
                 Most companies are building AI tools{" "}
-                <span style={{ color: "var(--terra)" }}>
+                <span style={{ color: "var(--fuchsia)" }}>
                   <Underline weight={4} delay={0.9}>nobody uses.</Underline>
                 </span>
               </h1>
@@ -133,7 +133,7 @@ export default function HomePage() {
               }}
             >
               I co-designed the co-creation program behind{" "}
-              <Underline color="var(--sun)" weight={10} delay={0.5}>Bard and Gemini</Underline> and helped
+              <Underline color="var(--chart)" weight={10} delay={0.5}>Bard and Gemini</Underline> and helped
               ship Relay. Over eighteen months I ran twelve of those engagements, then
               turned the method into a playbook other teams used to run their own.
             </p>
@@ -162,7 +162,7 @@ export default function HomePage() {
                 </h2>
               </div>
               <div className="flex items-center gap-2">
-                <SketchArrow className="hidden sm:block w-16 h-8" color="var(--sun)" />
+                <SketchArrow className="hidden sm:block w-16 h-8" color="var(--fuchsia)" />
                 <Button asChild variant="ghost">
                   <Link to="/writing">All essays <span aria-hidden="true">→</span></Link>
                 </Button>
@@ -185,7 +185,7 @@ export default function HomePage() {
                 >
                   <span className="kicker">{post.tag}</span>
                   <span
-                    className="transition-colors duration-150 group-hover:text-[var(--terra)]"
+                    className="transition-colors duration-150 group-hover:text-[var(--fuchsia)]"
                     style={{
                       fontFamily: "var(--font-display)",
                       fontWeight: 700,
@@ -199,7 +199,7 @@ export default function HomePage() {
                   </span>
                   <span
                     className="hidden sm:inline transition-transform duration-150 group-hover:translate-x-1 group-hover:-translate-y-1"
-                    style={{ fontSize: "1.75rem", color: "var(--terra)" }}
+                    style={{ fontSize: "1.75rem", color: "var(--fuchsia)" }}
                     aria-hidden="true"
                   >
                     ↗
@@ -212,7 +212,7 @@ export default function HomePage() {
       </section>
 
       {/* ── CTA strip ──────────────────────────────────────────── */}
-      <section className="relative overflow-hidden py-20 sm:py-28 px-6 sm:px-10 lg:px-16" style={{ background: "var(--terra)", color: "#fff" }}>
+      <section className="relative overflow-hidden py-20 sm:py-28 px-6 sm:px-10 lg:px-16" style={{ background: "var(--fuchsia)", color: "#fff" }}>
         <div className="relative max-w-screen-2xl mx-auto grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-10 items-end">
           <ScrollReveal delay={0.1}>
             <p className="kicker mb-4" style={{ color: "#fff", opacity: 0.85 }}>Let's talk</p>

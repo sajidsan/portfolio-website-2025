@@ -23,7 +23,7 @@ export default function Footer() {
           className="uppercase"
           style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(3.5rem, 14vw, 13rem)", lineHeight: 0.82, color: "#fff" }}
         >
-          Double <span style={{ color: "var(--terra)" }}>Mellow</span>
+          Double <span style={{ color: "var(--fuchsia)" }}>Mellow</span>
         </p>
         <CatFace className="shrink-0 w-[56px] h-[56px] sm:w-[120px] sm:h-[120px] mb-1 sm:mb-3" />
         </div>

@@ -51,7 +51,7 @@ export default function Header() {
               color: "var(--ink)",
             }}
           >
-            Double <span style={{ color: "var(--terra)" }}>Mellow</span>
+            Double <span style={{ color: "var(--fuchsia)" }}>Mellow</span>
           </span>
         </Link>
 
@@ -65,11 +65,11 @@ export default function Header() {
               key={link.to}
               to={link.to}
               aria-current={isActive(link.to) ? "page" : undefined}
-              className="relative py-1 text-[17px] font-medium transition-colors duration-150 hover:text-[var(--terra)]"
+              className="relative py-1 text-[17px] font-medium transition-colors duration-150 hover:text-[var(--fuchsia)]"
               style={{
-                color: isActive(link.to) ? "var(--terra)" : "var(--ink)",
+                color: isActive(link.to) ? "var(--fuchsia)" : "var(--ink)",
                 textDecoration: "none",
-                boxShadow: isActive(link.to) ? "inset 0 -2px 0 var(--terra)" : "none",
+                boxShadow: isActive(link.to) ? "inset 0 -2px 0 var(--fuchsia)" : "none",
               }}
             >
               {link.label}
@@ -87,7 +87,7 @@ export default function Header() {
             target="_blank"
             rel="noreferrer"
             data-sound-external="linkedin"
-            className="btn-label-trim inline-flex items-center h-10 px-4 text-[15px] font-semibold bg-[var(--ink)] text-white hover:bg-[var(--terra)] transition-colors duration-150"
+            className="btn-label-trim inline-flex items-center h-10 px-4 text-[15px] font-semibold bg-[var(--ink)] text-white hover:bg-[var(--fuchsia)] transition-colors duration-150"
             style={{ textDecoration: "none" }}
           >
             LinkedIn <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
@@ -130,7 +130,7 @@ export default function Header() {
                 fontSize: "1.35rem",
                 letterSpacing: "-0.01em",
                 lineHeight: 1.1,
-                color: isActive(link.to) ? "var(--terra)" : "var(--ink)",
+                color: isActive(link.to) ? "var(--fuchsia)" : "var(--ink)",
                 borderBottom: "1px solid var(--md-sys-color-outline-variant)",
                 textDecoration: "none",
               }}

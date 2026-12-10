@@ -44,7 +44,7 @@ export default function Approach() {
               </h2>
             </div>
             <p className="max-w-md lg:justify-self-end" style={{ fontSize: "1.2rem", lineHeight: 1.4, color: "var(--ink)" }}>
-              Not a methodology. Not a framework. Five things that show up in every engagement.
+              Five things that show up in every engagement.
             </p>
           </div>
         </ScrollReveal>
@@ -62,7 +62,7 @@ export default function Approach() {
                     fontWeight: 800,
                     fontSize: "clamp(3rem, 6vw, 5.5rem)",
                     lineHeight: 0.85,
-                    color: "var(--terra)",
+                    color: "var(--fuchsia)",
                   }}
                 >
                   {String(i + 1).padStart(2, "0")}

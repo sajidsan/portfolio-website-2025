@@ -24,25 +24,25 @@
 
 /* ══════════════════════════════════════════════════════════════
    BASE THEME — Press
-   Pure white + terracotta + ink black. No grey fields.
+   Pure white + fuchsia + ink black, with cobalt, chartreuse and olive. No grey fields.
 ══════════════════════════════════════════════════════════════ */
 :root {
   color-scheme: light;
 
   --ink:   #111111;
-  --terra:  #bf4a26;  /* terracotta — 5.0:1 on white, white-on-accent passes AA */
+  --fuchsia: #c71585; /* accent — 5.4:1 on white, white-on-fuchsia passes AA */
   --paper: #ffffff;
-  --sun:   #f4b331;   /* marigold — shared with the sketchnote blog */
-  /* Accent palette — color bands and hover fills */
+  --chart:  #cfe03a;  /* chartreuse — marker + selection; ink on it 12.9:1 */
+  /* Fashion palette — runway colors, not tech colors */
   --grid:  rgba(17,17,17,0.13);
   --orange: #ff7300;  /* Mellow the cat only — straight from the favicon */
-  --mag:   #ec34d8;
+  --olive:  #56632a;  /* hover fill — white on it 6.5:1 */
   --blue:  #4b4cf0;
 
-  /* ── Primary — terracotta ─── */
-  --md-sys-color-primary:                var(--terra);
+  /* ── Primary — fuchsia ─── */
+  --md-sys-color-primary:                var(--fuchsia);
   --md-sys-color-on-primary:             #ffffff;
-  --md-sys-color-primary-container:      #ffe4df;
+  --md-sys-color-primary-container:      #fbe0ee;
   --md-sys-color-on-primary-container:   #5a0d06;
 
   /* ── Secondary — ink ─── */
@@ -53,8 +53,8 @@
 
   /* ── Tertiary — highlighter yellow ─── */
   --md-sys-color-tertiary:               var(--ink);
-  --md-sys-color-on-tertiary:            var(--sun);
-  --md-sys-color-tertiary-container:     var(--sun);
+  --md-sys-color-on-tertiary:            var(--chart);
+  --md-sys-color-tertiary-container:     var(--chart);
   --md-sys-color-on-tertiary-container:  var(--ink);
 
   /* ── Error ─── */
@@ -77,11 +77,11 @@
   --md-sys-color-surface-dim:            var(--paper);
   --md-sys-color-inverse-surface:        var(--ink);
   --md-sys-color-inverse-on-surface:     #ffffff;
-  --md-sys-color-inverse-primary:        #ff7a6e;
+  --md-sys-color-inverse-primary:        var(--chart);
 
   /* ── Outline — ink for structure, red hairline for dividers ─── */
   --md-sys-color-outline:                var(--ink);
-  --md-sys-color-outline-variant:        #f4b3ab;
+  --md-sys-color-outline-variant:        var(--grid);
   --md-sys-color-scrim:                  #000000;
 
   /* ── Shape — square, print-like ─── */
@@ -343,7 +343,7 @@ h3 {
   letter-spacing: 0;
   line-height: 0.88;
 }
-::selection { background: var(--sun); color: var(--ink); }
+::selection { background: var(--chart); color: var(--ink); }
 a { text-underline-offset: 0.18em; }
 
 /* Section kicker: small red label with a hairline rule under it */
@@ -353,7 +353,7 @@ a { text-underline-offset: 0.18em; }
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--terra);
+  color: var(--fuchsia);
 }
 
 /* ─── Rag control: no orphans ──────────────────────────────────
@@ -381,7 +381,7 @@ p, li, figcaption, dd { text-wrap: pretty; }
 }
 @media (min-width: 1024px) { .grid-cols-overlay { background-size: 25% 100%; } }
 .grid-rule { border-bottom: 1px solid var(--grid); }
-.reg-mark { position: absolute; width: 10px; height: 10px; background: var(--terra); z-index: 2; }
+.reg-mark { position: absolute; width: 10px; height: 10px; background: var(--fuchsia); z-index: 2; }
 .mono-label {
   font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--ink);
@@ -396,7 +396,7 @@ p, li, figcaption, dd { text-wrap: pretty; }
 /* ─── Sketch layer ─────────────────────────────────────────────
    Hand-drawn annotation marks (see components/Sketch.tsx).       */
 .marker {
-  background: transparent url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'><path d='M4 10 C50 4 120 3 196 6 C198 16 197 26 195 34 C130 38 60 37 3 35 C2 26 2 18 4 10 Z' fill='%23f4b331' fill-opacity='0.85'/><path d='M8 14 C60 9 140 8 192 11 L190 30 C120 33 60 33 7 31 Z' fill='%23f4b331' fill-opacity='0.55'/></svg>") no-repeat center / 100% 100%;
+  background: transparent url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'><path d='M4 10 C50 4 120 3 196 6 C198 16 197 26 195 34 C130 38 60 37 3 35 C2 26 2 18 4 10 Z' fill='%23cfe03a' fill-opacity='0.85'/><path d='M8 14 C60 9 140 8 192 11 L190 30 C120 33 60 33 7 31 Z' fill='%23cfe03a' fill-opacity='0.55'/></svg>") no-repeat center / 100% 100%;
   color: inherit;
   padding: 0.04em 0.28em 0.08em;
   margin: 0 -0.12em;
