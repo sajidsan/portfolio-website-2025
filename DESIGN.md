@@ -56,6 +56,7 @@ Guidelines:
 
 - Lead with **design**. Sajid is a designer. Prefer "design research" over "research", "design partner" over "advisor", and "research and design problem" over "research and strategy problem".
 - Every sentence must parse on its own. Read it out loud. If a sentence has no verb ("Twelve engagements across eighteen months, and the process…"), rewrite it.
+- **No "this, not that" lines.** "I design with your team, not for it", "a decision, not a deck", "not just X, but Y", "X instead of Y", "I'm not a traditional consultant": this contrast shape is everywhere in AI-written copy and makes the site sound generated. Say what you do, plainly and positively, and let the reader draw the contrast.
 - Watch for internal notes leaking into page copy (e.g. "Goal: signal clear thinking…").
 - **Hero tags say "Working builds"**: short enough for the two-column tag grid on mobile, where "Working software" wrapped messily, and it echoes "working software" in the hero paragraph and footer. "Prototyping" sounded dated. "Polished UI" was rejected because it repeats "Product design" and implies late-stage polish, when the pitch is about early evidence.
 - **Say "working software", not "prototypes".** "Prototype" sounds dated next to vibe-coded builds. The offer is something real people can use. Case studies and old essay titles keep their historical wording.

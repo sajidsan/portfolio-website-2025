@@ -218,7 +218,7 @@ export default function ServicesPage() {
         tagline="Figure out what to build. Then build it."
         pricing="$20k–$60k+ per engagement"
         accent="var(--md-sys-color-surface)"
-        body="Software is cheap to build. The hard part is figuring out what to build. Most organizations are running critical workflows on spreadsheets, Slack threads, and decade-old enterprise software, not because they can't build better, but because no one has defined the problem clearly enough. I conduct UX research and design strategy to define the right solution, then build it using modern AI-assisted development tools. You get a clean, scoped deliverable, not an ongoing product to maintain."
+        body="Software is cheap to build. The hard part is figuring out what to build. Most organizations run critical workflows on spreadsheets, Slack threads, and decade-old enterprise software. They could build better. The problem just hasn't been defined clearly enough yet. I conduct UX research and design strategy to define the right solution, then build it using modern AI-assisted development tools. You get a clean, scoped deliverable with a clear finish line."
         bullets={[
           "UX research and stakeholder interviews to define the right problem",
           "Design strategy and solution architecture",
@@ -294,7 +294,7 @@ export default function ServicesPage() {
                 className="text-sm"
                 style={{ color: "var(--md-sys-color-on-surface-variant)" }}
               >
-                I work with a small number of clients (typically 5–10), not a large pipeline.
+                I work with a small number of clients, typically 5–10.
                 That means I stay engaged long enough to actually move the needle.
               </p>
             </div>

@@ -19,7 +19,7 @@ const items = [
   {
     title: "Design and AI strategy as one discipline",
     description:
-      "AI changes what's buildable, not why people need things. The teams that win aren't just moving fast. They're moving with clarity. That's a design problem.",
+      "AI changes what's buildable. Why people need things stays the same. The teams that win move fast and know where they're going. That's a design problem.",
   },
   {
     title: "Structure creates freedom",

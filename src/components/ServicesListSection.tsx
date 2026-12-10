@@ -7,7 +7,7 @@ const engagements = [
   {
     label: "Discovery",
     color: "var(--fuchsia)",
-    tagline: "Two to four weeks. Design research and facilitation to define the real problem and pressure-test what you're about to build. Ends with a decision your team can act on, not a deck.",
+    tagline: "Two to four weeks. Design research and facilitation to define the real problem and pressure-test what you're about to build. Ends with a decision your team can act on.",
   },
   {
     label: "Workshop",
