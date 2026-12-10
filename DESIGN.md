@@ -57,7 +57,7 @@ Guidelines:
 - Lead with **design**. Sajid is a designer. Prefer "design research" over "research", "design partner" over "advisor", and "research and design problem" over "research and strategy problem".
 - Every sentence must parse on its own. Read it out loud. If a sentence has no verb ("Twelve engagements across eighteen months, and the process…"), rewrite it.
 - Watch for internal notes leaking into page copy (e.g. "Goal: signal clear thinking…").
-- **Hero tags say "Prototyping"**: short enough to sit in the two-column tag grid on mobile. "Working software" wrapped messily there. It stays in the hero paragraph and footer.
+- **Hero tags say "Working builds"**: short enough for the two-column tag grid on mobile, where "Working software" wrapped messily, and it echoes "working software" in the hero paragraph and footer. "Prototyping" sounded dated. "Polished UI" was rejected because it repeats "Product design" and implies late-stage polish, when the pitch is about early evidence.
 - **Say "working software", not "prototypes".** "Prototype" sounds dated next to vibe-coded builds. The offer is something real people can use. Case studies and old essay titles keep their historical wording.
 - **The byline:** the hero standfirst reads "Design‑led discovery for AI products, by Sajid Reshamwala". It's a magazine dek plus a byline: Double Mellow is the brand, and the "by" says one real person does the work. Keep it. It's the most human line above the fold.
 
