@@ -40,7 +40,7 @@ export default function Footer() {
               className="mb-5 text-base leading-snug max-w-sm"
               style={{ color: "color-mix(in srgb, var(--md-sys-color-inverse-on-surface) 60%, transparent)" }}
             >
-              Design research, facilitation, and working software, so decisions get made with evidence instead of momentum.
+              Collaborative design, workshops, and working builds for AI products, shaped by the people who'll use them.
             </p>
             <a
               href="https://www.linkedin.com/in/sajidreshamwala"

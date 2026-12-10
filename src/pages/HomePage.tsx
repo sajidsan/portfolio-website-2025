@@ -39,7 +39,7 @@ export default function HomePage() {
             </svg>
             <ScrollReveal delay={0.05} className="self-end">
               <p className="pl-10 sm:pl-12 pr-4 pb-4 text-[18px] sm:text-[21px] leading-tight" style={{ color: "var(--fuchsia)" }}>
-                Design-led discovery for AI products, by Sajid Reshamwala
+                Collaborative design for AI products, by Sajid Reshamwala
               </p>
             </ScrollReveal>
           </div>
@@ -69,7 +69,7 @@ export default function HomePage() {
 
             <ScrollReveal delay={0.25}>
               <div className="mt-8 sm:mt-10 pl-5 grid grid-cols-2 gap-x-6 gap-y-2 sm:flex sm:flex-wrap sm:gap-x-8">
-                {["Product design", "Design research", "Facilitation", "Working builds"].map((t) => (
+                {["Co-design", "Workshops", "Working builds", "User insight"].map((t) => (
                   <span key={t} className="mono-label">{t}</span>
                 ))}
               </div>
@@ -88,10 +88,9 @@ export default function HomePage() {
                     color: "var(--ink)",
                   }}
                 >
-                  I find out what people actually need before your team commits six
-                  months to building it. Design research, facilitation, and working software,
-                  so the decision gets made with{" "}
-                  <Marker>evidence instead of momentum.</Marker>
+                  I join your team at the kickoff and we design together. We make the idea
+                  real fast and put it in front of the people it's for,{" "}
+                  <Marker>so what you ship lands.</Marker>
                 </p>
               </ScrollReveal>
             </div>
