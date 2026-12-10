@@ -40,13 +40,15 @@ The site is the typeset proof; the sketch layer is the designer's markup on it.
 - `Marker`: a rough chartreuse swash behind a phrase.
 - `Underline`: a loose two-pass pen line.
 - `Circled`: an open loop around a word.
-- `SketchArrow`: a curly arrow.
+- `SketchArrow`: a curly arrow. Draw it big enough to read as a real pen stroke (96px wide next to "All essays"). At 64px it looked timid.
 
 Guidelines:
 - **One mark per moment.** Density goes up as the reader approaches Writing, the hand-off to the blog.
 - Marks emphasize what the copy already emphasizes. Never decorate for its own sake.
 - No handwriting fonts. The real lettering lives on the blog; a stock script would cheapen it.
 - Marks draw on once when scrolled into view, and stay static under reduced motion.
+- **The marks are a colored Sharpie.** That's where the human feel comes from: Sajid sketches with a colored Sharpie. Keep marks in accent colors with a confident, even stroke, like a real marker. Don't make them thin pencil lines.
+- A link next to a mark should sit tight against it. The underline under "All essays →" is one unbroken fuchsia line: `text-decoration-skip-ink: none`, with the label and arrow wrapped in a single `<span>` so flex `gap` doesn't split it.
 
 **Illustration:** no geometric shape compositions for now. The first attempt read as a direct copy of a Figma reference. Large illustrative moments need dedicated design time; don't improvise them in code.
 
@@ -55,6 +57,33 @@ Guidelines:
 - Lead with **design**. Sajid is a designer. Prefer "design research" over "research", "design partner" over "advisor", and "research and design problem" over "research and strategy problem".
 - Every sentence must parse on its own. Read it out loud. If a sentence has no verb ("Twelve engagements across eighteen months, and the process…"), rewrite it.
 - Watch for internal notes leaking into page copy (e.g. "Goal: signal clear thinking…").
+- **Say "working software", not "prototypes".** "Prototype" sounds dated next to vibe-coded builds. The offer is something real people can use. Case studies and old essay titles keep their historical wording.
+- **The byline:** the hero standfirst reads "Design‑led discovery for AI products, by Sajid Reshamwala". It's a magazine dek plus a byline: Double Mellow is the brand, and the "by" says one real person does the work. Keep it. It's the most human line above the fold.
+
+## 5a. Mellow the cat (`src/components/Mellow.tsx`)
+
+Drawn from Sajid's own illustration (the orange cat on a striped scarf body), not invented.
+
+- **Head:** wide flat crown with the ears at the corners, full cheeks tapering to a round chin. He's chubby, never narrow.
+- **Eyes:** happy-squint arcs (∩).
+- **Nose:** one small upturned curve. Not a "w"; that looked fussy.
+- **Grin:** all teeth, edge to edge, with a big front pair. No orange gap below the teeth.
+- **Whiskers:** three a side, drawn *over* the cheeks, not tucked behind the head.
+- **Hover:** both eyes close into upturned curves (‿), like a contented smile, with a 3° head tilt. A single wink with a flat eye and a 6° tilt read as sly; Mellow should only ever look friendly.
+- Color is `--orange` only, with a `#2b2b2b` outline.
+
+## 5b. Making it more human (backlog)
+
+Ideas for bringing in real people and places, in rough order of impact:
+1. Workshop photos marked up with the Sharpie layer (circles, arrows, short notes).
+2. Short silent workshop loops (hands on stickies, a whiteboard filling up) as texture.
+3. Real artifacts, shown rough: sketchbook pages, journey maps, research walls.
+4. Durham where the work happens (desk, café table, the ride over), not tourism-board drone shots.
+5. Field photos from research locations, where they're shareable.
+6. A few scanned words in Sajid's own Sharpie handwriting, used as SVGs. This is real handwriting, not a script font.
+7. Mellow in more places: the 404 page, loading states, peeking from the edge of Writing.
+8. A "Currently:" line, updated monthly.
+9. A 60-second voice or video clip on About or Services.
 
 ---
 
@@ -123,7 +152,20 @@ Run this on every page before shipping. Each item is phrased as a check you can 
 | Body text too small with loose leading | 18–22px at ~1.45 |
 | Internal note on the Writing page | Removed |
 
+**2026-12-10: polish pass**
+
+| Issue | Fix |
+|---|---|
+| Mellow didn't match the source illustration: narrow head, "w" nose, gap under the teeth | Redrawn from the illustration (see 5a) |
+| The wink read as sly | Both eyes close into smile curves; tilt halved |
+| "All essays" underline broke at the arrow and skipped the "y"; 20px padding pushed the link away from the arrow | One span, `skip-ink: none`, `px-0`; arrow enlarged 64→96px |
+| "Prototypes" sounded dated | "Working software" in the hero tags, hero paragraph and footer |
+| Accent palette: terracotta and marigold | Fuchsia, chartreuse, olive (section 2) |
+
+**Shipping:** pushing to `main` deploys sajidsan.com on Vercel. `localhost:5180` (`npm run dev`) is the live working copy. `localhost:4173` (`vite preview`) is a frozen build that only updates after `npm run build`, so it isn't staging.
+
 **Still open**
 - Per-route `<title>` and meta descriptions.
 - Visible mute control for UI sounds, or make them opt-in.
 - The case-study pages (`/coCreation`, `/relay`, …) inherit the tokens but haven't been scrubbed individually.
+- The Services tagline still says "a working prototype in your hands"; decide whether it becomes "working software".

@@ -2,7 +2,7 @@
    Drawn from the old favicon: flat-topped head with corner ears,
    happy-squint eyes, a small upturned nose, whiskers over the cheeks,
    and a grin that is all teeth.
-   Winks (right eye closes flat) when its parent .cat-wink is hovered. */
+   Closes both eyes in a contented smile when its parent .cat-wink is hovered. */
 
 const OUTLINE = "#2b2b2b"
 const GRIN = "M27 71 Q60 79 93 71 Q91 98 60 98 Q29 98 27 71 Z"
@@ -29,7 +29,7 @@ export function CatFace({
 
         {/* happy-squint eyes */}
         <g fill="none" strokeWidth="3.5">
-          <path d="M33 52 Q41 41 49 52" />
+          <path className="cat-eye-l" d="M33 52 Q41 41 49 52" />
           <path className="cat-eye-r" d="M71 52 Q79 41 87 52" />
         </g>
 

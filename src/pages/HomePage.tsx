@@ -69,7 +69,7 @@ export default function HomePage() {
 
             <ScrollReveal delay={0.25}>
               <div className="mt-8 sm:mt-10 pl-5 flex flex-wrap gap-x-8 gap-y-2">
-                {["Product design", "Design research", "Facilitation", "Prototypes"].map((t) => (
+                {["Product design", "Design research", "Facilitation", "Working software"].map((t) => (
                   <span key={t} className="mono-label">{t}</span>
                 ))}
               </div>
@@ -89,7 +89,7 @@ export default function HomePage() {
                   }}
                 >
                   I find out what people actually need before your team commits six
-                  months to building it. Design research, facilitation, and working prototypes,
+                  months to building it. Design research, facilitation, and working software,
                   so the decision gets made with{" "}
                   <Marker>evidence instead of momentum.</Marker>
                 </p>
@@ -161,10 +161,10 @@ export default function HomePage() {
                   Ideas I'm <Marker>working through</Marker>
                 </h2>
               </div>
-              <div className="flex items-center gap-2">
-                <SketchArrow className="hidden sm:block w-16 h-8" color="var(--fuchsia)" />
-                <Button asChild variant="ghost">
-                  <Link to="/writing">All essays <span aria-hidden="true">→</span></Link>
+              <div className="flex items-center gap-3">
+                <SketchArrow className="hidden sm:block w-24 h-12" color="var(--fuchsia)" />
+                <Button asChild variant="ghost" className="px-0">
+                  <Link to="/writing"><span>All essays <span aria-hidden="true">→</span></span></Link>
                 </Button>
               </div>
             </div>

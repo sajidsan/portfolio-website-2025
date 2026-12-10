@@ -387,9 +387,10 @@ p, li, figcaption, dd { text-wrap: pretty; }
   text-transform: uppercase; color: var(--ink);
 }
 
-/* Mellow winks on hover */
-.cat-eye-r { transition: d 160ms ease; }
-.cat-wink:hover .cat-eye-r { d: path("M71 47 Q79 56 87 47"); }  /* friendly closed eye, curved like a smile */
+/* Mellow closes both eyes on hover: friendly closed eyes, curved like smiles */
+.cat-eye-l, .cat-eye-r { transition: d 160ms ease; }
+.cat-wink:hover .cat-eye-l { d: path("M33 47 Q41 56 49 47"); }
+.cat-wink:hover .cat-eye-r { d: path("M71 47 Q79 56 87 47"); }
 .cat-wink:hover .cat-head { transform: rotate(-3deg); transition: transform 200ms ease; }
 .cat-head { transform-box: fill-box; transform-origin: center bottom; transition: transform 200ms ease; }
 
