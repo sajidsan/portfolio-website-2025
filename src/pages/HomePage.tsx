@@ -68,7 +68,7 @@ export default function HomePage() {
 
             <ScrollReveal delay={0.25}>
               <div className="mt-8 sm:mt-10 pl-5 grid grid-cols-2 gap-x-6 gap-y-2 sm:flex sm:flex-wrap sm:gap-x-8">
-                {["Co-design", "Workshops", "Working builds", "User insight"].map((t) => (
+                {["Co-design", "Workshops", "Working builds", "Research"].map((t) => (
                   <span key={t} className="mono-label">{t}</span>
                 ))}
               </div>
@@ -87,8 +87,8 @@ export default function HomePage() {
                     color: "var(--ink)",
                   }}
                 >
-                  I join your team at the kickoff and we design together. We make the idea
-                  real fast and put it in front of the people it's for,{" "}
+                  I join your team at the kickoff and we design together. We quickly make the
+                  idea real and put it in front of the people it's for,{" "}
                   <Marker>so what you ship lands.</Marker>
                 </p>
               </ScrollReveal>
@@ -183,7 +183,7 @@ export default function HomePage() {
                 >
                   <span className="kicker">{post.tag}</span>
                   <span
-                    className="transition-colors duration-150 group-hover:text-[var(--fuchsia)]"
+                    className="text-balance transition-colors duration-150 group-hover:text-[var(--fuchsia)]"
                     style={{
                       fontFamily: "var(--font-display)",
                       fontWeight: 700,

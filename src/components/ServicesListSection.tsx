@@ -40,6 +40,7 @@ function EngagementRow({ eng, index }: { eng: typeof engagements[0]; index: numb
       >
         <div className="max-w-screen-2xl mx-auto grid grid-cols-1 lg:grid-cols-[1.2fr_1fr_auto] items-center gap-x-10 gap-y-3 py-8 sm:py-10">
           <span
+            className="text-balance"
             style={{
               fontFamily: "var(--font-display)",
               fontWeight: 800,
