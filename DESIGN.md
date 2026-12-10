@@ -37,7 +37,7 @@ Rules:
 
 The site is the typeset proof; the sketch layer is the designer's markup on it.
 
-- `Marker`: a rough chartreuse swash behind a phrase.
+- `Marker`: a rough chartreuse swash behind a phrase. Where it wraps and lines overlap, the swashes darken like real highlighter ink, but the text always sits above every swash (`.marker-ink`).
 - `Underline`: a loose two-pass pen line.
 - `Circled`: an open loop around a word.
 - `SketchArrow`: a curly arrow. Draw it big enough to read as a real pen stroke (96px wide next to "All essays"). At 64px it looked timid.
@@ -57,6 +57,7 @@ Guidelines:
 - Lead with **design**. Sajid is a designer. Prefer "design research" over "research", "design partner" over "advisor", and "research and design problem" over "research and strategy problem".
 - Every sentence must parse on its own. Read it out loud. If a sentence has no verb ("Twelve engagements across eighteen months, and the process…"), rewrite it.
 - Watch for internal notes leaking into page copy (e.g. "Goal: signal clear thinking…").
+- **Hero tags say "Prototyping"**: short enough to sit in the two-column tag grid on mobile. "Working software" wrapped messily there. It stays in the hero paragraph and footer.
 - **Say "working software", not "prototypes".** "Prototype" sounds dated next to vibe-coded builds. The offer is something real people can use. Case studies and old essay titles keep their historical wording.
 - **The byline:** the hero standfirst reads "Design‑led discovery for AI products, by Sajid Reshamwala". It's a magazine dek plus a byline: Double Mellow is the brand, and the "by" says one real person does the work. Keep it. It's the most human line above the fold.
 

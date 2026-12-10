@@ -19,9 +19,11 @@ const draw = (reduce: boolean | null, delay = 0) =>
       }
 
 /* Rough marker swash behind text. Pure CSS (see .marker in index.css)
-   so it wraps across lines cleanly. */
+   so it wraps across lines cleanly. The inner span lifts the text above
+   every line's swash: where swashes overlap they darken, like real
+   highlighter ink, but they never veil the letters. */
 export function Marker({ children }: { children: ReactNode }) {
-  return <span className="marker">{children}</span>
+  return <span className="marker"><span className="marker-ink">{children}</span></span>
 }
 
 /* Loose two-pass pen underline. */

@@ -68,8 +68,8 @@ export default function HomePage() {
             </ScrollReveal>
 
             <ScrollReveal delay={0.25}>
-              <div className="mt-8 sm:mt-10 pl-5 flex flex-wrap gap-x-8 gap-y-2">
-                {["Product design", "Design research", "Facilitation", "Working software"].map((t) => (
+              <div className="mt-8 sm:mt-10 pl-5 grid grid-cols-2 gap-x-6 gap-y-2 sm:flex sm:flex-wrap sm:gap-x-8">
+                {["Product design", "Design research", "Facilitation", "Prototyping"].map((t) => (
                   <span key={t} className="mono-label">{t}</span>
                 ))}
               </div>

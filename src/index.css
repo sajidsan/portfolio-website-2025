@@ -404,6 +404,7 @@ p, li, figcaption, dd { text-wrap: pretty; }
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+.marker-ink { position: relative; }  /* text paints above all swashes */
 .sketch-wrap { position: relative; display: inline-block; }
 .sketch-underline {
   position: absolute; left: -2%; width: 104%;
