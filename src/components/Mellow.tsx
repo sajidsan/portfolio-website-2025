@@ -1,9 +1,11 @@
 /* ── Mellow, the cat ────────────────────────────────────────────
    Drawn from the old favicon: flat-topped head with corner ears,
-   happy-squint eyes, whiskers past the cheeks, a big toothy grin.
+   happy-squint eyes, a small upturned nose, whiskers over the cheeks,
+   and a grin that is all teeth.
    Winks (right eye closes flat) when its parent .cat-wink is hovered. */
 
 const OUTLINE = "#2b2b2b"
+const GRIN = "M27 71 Q60 79 93 71 Q91 98 60 98 Q29 98 27 71 Z"
 
 export function CatFace({
   size = 120,
@@ -14,21 +16,13 @@ export function CatFace({
     <svg viewBox="0 0 120 120" width={size} height={size} className={`cat-face ${className ?? ""}`} aria-hidden="true">
       <defs>
         <clipPath id="mellow-grin">
-          <path d="M25 73 Q60 83 95 73 Q92 103 60 103 Q28 103 25 73 Z" />
+          <path d={GRIN} />
         </clipPath>
       </defs>
       <g className="cat-head" stroke={OUTLINE} strokeLinecap="round" strokeLinejoin="round">
-        {/* whiskers (behind the head) */}
-        <g strokeWidth="3">
-          <path d="M1 57 L28 61" />
-          <path d="M1 70 L28 66" />
-          <path d="M119 57 L92 61" />
-          <path d="M119 70 L92 66" />
-        </g>
-
-        {/* head: corner ears, slight dip between them, chubby cheeks */}
+        {/* head: wide flat crown, corner ears, full cheeks tapering to a round chin */}
         <path
-          d="M14 12 L37 27 Q60 22 83 27 L106 12 L107 64 Q106 110 60 110 Q14 110 13 64 Z"
+          d="M12 12 L36 24 Q60 20 84 24 L108 12 C110 42 108 66 100 84 Q88 106 60 106 Q32 106 20 84 C12 66 10 42 12 12 Z"
           fill={fill}
           strokeWidth="3.5"
         />
@@ -39,15 +33,25 @@ export function CatFace({
           <path className="cat-eye-r" d="M71 52 Q79 41 87 52" />
         </g>
 
-        {/* little "w" mouth */}
-        <path d="M52 63 Q56 68 60 63 Q64 68 68 63" fill="none" strokeWidth="3" />
+        {/* nose: one small upturned curve */}
+        <path d="M54 61 Q60 66 66 61" fill="none" strokeWidth="3" />
 
-        {/* grin: filled edge to edge with teeth, clipped to the mouth */}
+        {/* grin: teeth edge to edge, big front pair */}
         <g clipPath="url(#mellow-grin)">
-          <rect x="22" y="70" width="76" height="36" fill="#fff" stroke="none" />
-          <path d="M42 70 V106 M60 70 V106 M78 70 V106" strokeWidth="2.5" />
+          <rect x="20" y="66" width="80" height="40" fill="#fff" stroke="none" />
+          <path d="M45 66 V106 M60 66 V106 M75 66 V106" strokeWidth="2.5" />
         </g>
-        <path d="M25 73 Q60 83 95 73 Q92 103 60 103 Q28 103 25 73 Z" fill="none" strokeWidth="3.5" />
+        <path d={GRIN} fill="none" strokeWidth="3.5" />
+
+        {/* whiskers: three a side, crossing over the cheeks */}
+        <g strokeWidth="2.5">
+          <path d="M26 62 L2 56" />
+          <path d="M26 66 L1 66" />
+          <path d="M26 70 L3 76" />
+          <path d="M94 62 L118 56" />
+          <path d="M94 66 L119 66" />
+          <path d="M94 70 L117 76" />
+        </g>
       </g>
     </svg>
   )
