@@ -4,7 +4,7 @@ const items = [
   {
     title: "Design first, build second",
     description:
-      "Building the wrong internal tool is expensive. The gap is almost never engineering capacity. It's problem definition. That's what this practice is built to close.",
+      "Building the wrong tool is expensive. Teams usually have the engineering capacity. What's missing is a clear definition of the problem, and that's what this practice is built to close.",
   },
   {
     title: "See the problem clearly first",
