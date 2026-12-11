@@ -87,8 +87,8 @@ export default function HomePage() {
                     color: "var(--ink)",
                   }}
                 >
-                  I join your team at the kickoff and we design together. We quickly make the
-                  idea real and put it in front of the people it's for,{" "}
+                  I join your team at kickoff, we design it with the people it's for, and
+                  put a working version in their hands early,{" "}
                   <Marker>so what you ship lands.</Marker>
                 </p>
               </ScrollReveal>

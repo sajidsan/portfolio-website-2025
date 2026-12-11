@@ -2,24 +2,24 @@ import ScrollReveal from "@/components/ScrollReveal"
 
 const items = [
   {
+    title: "Build a shared understanding of the problem",
+    description:
+      "Most teams jump to solutions before they agree on what the problem is. I slow things down just long enough to get everyone looking at the same problem, in the same words.",
+  },
+  {
     title: "Design first, build second",
     description:
-      "Building the wrong tool is expensive. Teams usually have the engineering capacity. What's missing is a clear definition of the problem, and that's what this practice is built to close.",
+      "Building the wrong tool is expensive, and teams usually have the engineering capacity. Designing first shows what's worth building before the expensive part starts.",
   },
   {
-    title: "See the problem clearly first",
+    title: "Co-design with the people it's for",
     description:
-      "Most teams jump to solutions before the problem is well-defined. The most valuable thing I do is often slow things down just long enough to ask whether we're solving the right thing.",
+      "The people who'll use it help shape it from the start. We put a working version in their hands early, while changing course is still cheap.",
   },
   {
-    title: "Workshops that earn their day rate",
+    title: "Design and strategy as one discipline",
     description:
-      "Not Post-it theater. Every session produces a clear output: a defined problem, a prioritized set of options, or a decision the team can act on.",
-  },
-  {
-    title: "Design and AI strategy as one discipline",
-    description:
-      "AI changes what's buildable. Why people need things stays the same. The teams that win move fast and know where they're going. That's a design problem.",
+      "Technology changes what's buildable. Why people need things stays the same. The teams that win move fast and know where they're going. That's a design problem.",
   },
 ]
 
@@ -39,7 +39,7 @@ export default function Approach() {
               </h2>
             </div>
             <p className="max-w-md lg:justify-self-end" style={{ fontSize: "1.2rem", lineHeight: 1.4, color: "var(--ink)" }}>
-              Five things that show up in every engagement.
+              Four things that show up in every engagement.
             </p>
           </div>
         </ScrollReveal>
