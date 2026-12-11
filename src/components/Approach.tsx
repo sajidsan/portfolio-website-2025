@@ -17,7 +17,7 @@ const items = [
       "The people who'll use it help shape it from the start. We put a working version in their hands early, while changing course is still cheap.",
   },
   {
-    title: "Design and strategy as one discipline",
+    title: "Design and strategy act as one discipline",
     description:
       "Technology changes what's buildable. Why people need things stays the same. The teams that win move fast and know where they're going. That's a design problem.",
   },

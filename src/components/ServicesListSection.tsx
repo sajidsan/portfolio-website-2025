@@ -17,7 +17,7 @@ const engagements = [
   {
     label: "Design\u2011led build",
     color: "var(--olive)",
-    tagline: "Discovery, then a working prototype in your hands. For when the answer needs to be seen and used before anyone commits engineering time.",
+    tagline: "Discovery, then a working build in your codebase. For when the answer needs to be seen and used before the roadmap locks in.",
   },
 ]
 
