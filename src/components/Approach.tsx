@@ -12,9 +12,9 @@ const items = [
       "Building the wrong tool is expensive, and teams usually have the engineering capacity. Designing first shows what's worth building before the expensive part starts.",
   },
   {
-    title: "Co-design with the people it's for",
+    title: "Shape it with the people it's for",
     description:
-      "The people who'll use it help shape it from the start. We put a working version in their hands early, while changing course is still cheap.",
+      "Sometimes they're in the room, sometimes we reach them through research and testing. Either way, a working version gets to them early, while changing course is still cheap.",
   },
   {
     title: "Design and strategy act as one discipline",
