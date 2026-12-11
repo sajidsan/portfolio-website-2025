@@ -17,7 +17,7 @@ A printed page with the construction showing. Heavy condensed display type (Barl
 | `--chart` | `#cfe03a` | Chartreuse: marker highlights, selection, pen marks on dark. Use it **behind** or **on dark**; never as text on white (1.5:1). |
 | `--blue` | `#4b4cf0` | Cobalt band, white text only (5.9:1); chartreuse for pen marks |
 | `--olive` | `#56632a` | Hover fill (white on it 6.5:1) |
-| `--orange` | `#ff7300` | Mellow the cat only, matching the favicon. Never used as UI color. |
+| `--orange` | `#ff7300` | Mellow's color, matching the favicon. Used for the cat and as the "pen" for a few hand-drawn marks (the Bard and Gemini underline, the All essays arrow). Never for UI controls, text or fills: white on orange fails contrast. |
 | `--grid` | `rgba(17,17,17,.13)` | Construction grid hairlines |
 
 Rules:

@@ -170,21 +170,21 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ── Service: Advisory ──────────────────────────────────── */}
+      {/* ── Service: Discovery ─────────────────────────────────── */}
       <ServiceDetail
-        id="advisory"
-        icon="psychology"
-        title="Design & Strategy Advisory"
-        tagline="A design partner who sees the problem clearly from the outside."
-        pricing="Advisory retainers $3k–$10k/mo · Project engagements $20k–$50k"
+        id="discovery"
+        icon="travel_explore"
+        title="Discovery"
+        tagline="Find the real problem, then pressure-test what you're about to build."
+        pricing="$20k–$50k per engagement"
         accent="var(--md-sys-color-surface)"
-        body="Most organizations have no shortage of smart, capable people. What they often lack is someone who can see the whole picture from outside the building, name what's not working, and say clearly what needs to change. I work with founders, product leaders, and design teams as that person."
+        body="Two to four weeks of hands-on work alongside your team. I run strategic research with the people closest to the problem, then explore it through design: sketches, flows, and rough prototypes that make the options concrete enough to judge. You finish with a clear problem, a tested direction, and a decision your team can act on."
         bullets={[
-          "Weekly or biweekly design and strategy calls, plus async support",
-          "Design and AI strategy for product direction",
-          "Feedback on roadmaps, positioning, and team structure",
-          "Design leadership coaching and org design",
-          "Workshop design and facilitation",
+          "Strategic research with users, stakeholders, and the people closest to the work",
+          "Exploratory design: sketches, flows, and rough prototypes",
+          "Facilitated working sessions to agree on the real problem",
+          "Pressure-testing the plan before engineering time is committed",
+          "Ends with a clear direction and a decision your team can act on",
         ]}
       />
 
@@ -210,11 +210,11 @@ export default function ServicesPage() {
 
       <div style={{ height: "1px", background: "var(--md-sys-color-outline-variant)" }} />
 
-      {/* ── Service: Internal Tools ────────────────────────────── */}
+      {/* ── Service: Design-Led Tools ─────────────────────────── */}
       <ServiceDetail
         id="tools"
         icon="construction"
-        title="Design-Led Internal Tools"
+        title="Design-Led Tools"
         tagline="Figure out what to build. Then build it."
         pricing="$20k–$60k+ per engagement"
         accent="var(--md-sys-color-surface)"

@@ -131,7 +131,7 @@ export default function HomePage() {
               }}
             >
               I co-designed the co-creation program behind{" "}
-              <Underline color="var(--chart)" weight={10} delay={0.5}>Bard and Gemini</Underline> and helped
+              <Underline color="var(--orange)" weight={10} delay={0.5}>Bard and Gemini</Underline> and helped
               ship Relay. Over eighteen months I ran twelve of those engagements, then
               turned the method into a playbook other teams used to run their own.
             </p>
@@ -160,7 +160,7 @@ export default function HomePage() {
                 </h2>
               </div>
               <div className="flex items-center gap-3">
-                <SketchArrow className="hidden sm:block w-24 h-12" color="var(--fuchsia)" />
+                <SketchArrow className="hidden sm:block w-24 h-12" color="var(--orange)" />
                 <Button asChild variant="ghost" className="px-0">
                   <Link to="/writing"><span>All essays <span aria-hidden="true">→</span></span></Link>
                 </Button>
