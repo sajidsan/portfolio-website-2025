@@ -51,10 +51,12 @@ function ServiceDetail({
           <div>
             <span
               className="material-symbols-outlined mb-5 block"
+              aria-hidden="true"
               style={{
-                fontSize: "40px",
+                fontSize: "48px",
                 color: "var(--md-sys-color-primary)",
-                fontVariationSettings: "'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 40",
+                // Heavy weight to sit with the 800-weight display headings
+                fontVariationSettings: "'FILL' 0, 'wght' 700, 'GRAD' 0, 'opsz' 48",
               }}
             >
               {icon}
@@ -214,7 +216,7 @@ export default function ServicesPage() {
       <ServiceDetail
         id="tools"
         icon="construction"
-        title="Design-Led Tools"
+        title={"Design\u2011Led Tools"}
         tagline="Figure out what to build. Then build it."
         pricing="$20k–$60k+ per engagement"
         accent="var(--md-sys-color-surface)"
