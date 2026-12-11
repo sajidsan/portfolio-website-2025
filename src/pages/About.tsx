@@ -143,7 +143,7 @@ export default function AboutPage() {
 
           {[
             "I spent a decade in product design, six years of it at Google, plus Yahoo, Jut, and Therachat. At Google, I helped ship Relay (a generative UI research project turned product) and co-designed a co-creation program for Bard and Gemini that grew into twelve engagements across the company. At Therachat, I led six months of design sprints and guided a successful product pivot. At Yahoo, I started in user research, conducting ethnographic studies before moving into product design.",
-            "These days I work as an independent advisor. I help founders, product leaders, and operations teams figure out what to build and why, starting with what will actually work for the people using it.",
+            "These days I work as an independent designer. I help founders, product leaders, and operations teams figure out what to build and why, starting with what will actually work for the people using it.",
             "What I bring to this work is an unusual combination: deep product design experience, Google-scale systems thinking, a background in ethnographic research, and a genuine interest in philosophy, humanities, and jazz improvisation.",
             "I work with a small number of organizations I believe in, and I stay engaged long enough to see things through. If you're working on something that needs that kind of thinking, I'd be glad to have a conversation.",
           ].map((para, i) => (

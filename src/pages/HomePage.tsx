@@ -39,7 +39,7 @@ export default function HomePage() {
             </svg>
             <ScrollReveal delay={0.05} className="self-end">
               <p className="pl-10 sm:pl-12 pr-4 pb-4 text-[18px] sm:text-[21px] leading-tight" style={{ color: "var(--fuchsia)" }}>
-                Collaborative product design, by Sajid Reshamwala
+                Collaborative product design, Sajid Reshamwala
               </p>
             </ScrollReveal>
           </div>
