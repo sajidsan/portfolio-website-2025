@@ -9,7 +9,7 @@ const credentials = [
   { icon: "work", label: "Yahoo, UX Researcher" },
   { icon: "work", label: "Therachat, Head of Design" },
   { icon: "school", label: "Academy of Art University, Graduate Instructor" },
-  { icon: "music_note", label: "NCCU, Studying Jazz" },
+  { icon: "music_note", label: "NCCU, Jazz Studies" },
   { icon: "location_on", label: "Durham, North Carolina" },
 ]
 
@@ -84,7 +84,7 @@ export default function AboutPage() {
                 letterSpacing: "var(--md-sys-typescale-display-tracking)",
               }}
             >
-              Designer, strategist, sometime jazz student.
+              Designer, researcher, sometime jazz student.
             </h1>
             <p
               className="mb-6 max-w-xl"
@@ -94,9 +94,8 @@ export default function AboutPage() {
                 lineHeight: 1.65,
               }}
             >
-              I'm Sajid, based in Durham, North Carolina. I'm a designer who works
-              independently as a design and AI strategy partner, helping organizations
-              figure out what to build and why.
+              I'm Sajid, based in Durham, North Carolina. I'm an independent designer
+              who works with teams to figure out what to build and why.
             </p>
 
             {/* Credential chips */}
