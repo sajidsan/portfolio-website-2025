@@ -1,6 +1,5 @@
 import { Link, useLocation } from "react-router-dom"
 import { useEffect, useState } from "react"
-import { CatFace } from "@/components/Mellow"
 
 const navLinks = [
   { label: "Services", to: "/services" },
@@ -17,15 +16,6 @@ export default function Header() {
   const location = useLocation()
 
   const isActive = (to: string) => location.pathname === to
-
-  // Mellow only shows at the top of the page; he ducks out once you scroll
-  const [atTop, setAtTop] = useState(true)
-  useEffect(() => {
-    const onScroll = () => setAtTop(window.scrollY < 24)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
 
   // Escape closes the mobile menu
   useEffect(() => {
@@ -47,7 +37,7 @@ export default function Header() {
         {/* Wordmark */}
         <Link
           to="/"
-          className="cat-wink flex items-center gap-2.5 shrink-0 pl-4 sm:pl-5 pr-6 leading-none lg:border-r"
+          className="flex items-center shrink-0 pl-4 sm:pl-5 pr-6 leading-none lg:border-r"
           style={{ textDecoration: "none", borderColor: "var(--grid)" }}
           onClick={() => setIsOpen(false)}
         >
@@ -62,9 +52,6 @@ export default function Header() {
             }}
           >
             Double <span style={{ color: "var(--fuchsia)" }}>Mellow</span>
-          </span>
-          <span className="header-cat shrink-0" data-hidden={!atTop || undefined}>
-            <CatFace size={28} weight={1.45} className="-rotate-[12deg]" />
           </span>
         </Link>
 
