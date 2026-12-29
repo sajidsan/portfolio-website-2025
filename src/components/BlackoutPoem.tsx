@@ -20,12 +20,12 @@ import { useReducedMotion } from "framer-motion"
 const BRIEF =
   "Program kickoff. Phase one of the platform rebuild spans four teams, two vendors, a data migration, " +
   "three integrations, and a compliance review. Every workstream is [building] [for] its own milestones " +
-  "against a fixed launch date, and nobody owns how the pieces fit together or what [the] [people] [who] " +
-  "[will] [use] [it] actually need. The plan cuts discovery to protect the schedule, which leadership " +
-  "says [means] [building] [faster,] while the risk quietly moves to Q4, [because] the rework is already " +
-  "scoped as phase two and nobody wants to say out loud that [you] [only] [build] [it] [once.]"
+  "against a fixed launch date, and nobody owns how the pieces fit together or what the people who " +
+  "will [use] it actually need. The plan cuts discovery to protect the schedule, which leadership " +
+  "says [means] [building] [faster.] Meanwhile the risk quietly moves to Q4, the rework is already " +
+  "scoped as phase two, and nobody wants to say out loud that you only build it once."
 
-const POEM = "building for the people who will use it means building faster, because you only build it once"
+const POEM = "building for use means building faster"
 
 // Small deterministic jitter so every bar looks hand-laid but renders the same each time.
 const jitter = (i: number, salt: number) => {
@@ -83,7 +83,7 @@ export default function BlackoutPoem() {
   const words = BRIEF.split(" ")
 
   return (
-    <section className="w-full bg-white px-6 sm:px-10 lg:px-16 py-20 sm:py-28">
+    <section className="w-full bg-white px-6 sm:px-10 lg:px-16 py-20 sm:py-28 lg:py-44">
       <div className="max-w-screen-2xl mx-auto flex justify-center">
         <div ref={ref} style={{ width: "100%", maxWidth: "54ch", fontSize: "clamp(1.05rem, 1.35vw, 1.3rem)" }}>
           <p className="sr-only">
