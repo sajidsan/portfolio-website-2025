@@ -436,3 +436,47 @@ p, li, figcaption, dd { text-wrap: pretty; }
 @media (min-width: 640px)  { .case-wrap { padding-inline: 2.5rem; } }
 @media (min-width: 768px)  { .case-wrap { padding-inline: 3.5rem; } }
 @media (min-width: 1024px) { .case-wrap { padding-inline: 5rem; } }
+
+/* Hero split headline (see SplitHeadline.tsx): outline copy */
+.headline-outline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+  margin: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: max(1.5px, 0.012em) currentColor;
+}
+/* Architectural grid paper on the outline side: 12px cells, heavier every 60px.
+   z-index -1 keeps it under the text but above the band's own background. */
+.split-paper {
+  position: absolute; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(17,17,17,0.10) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17,17,17,0.10) 1px, transparent 1px),
+    linear-gradient(to right, rgba(17,17,17,0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17,17,17,0.045) 1px, transparent 1px);
+  background-size: 60px 60px, 60px 60px, 12px 12px, 12px 12px;
+}
+
+/* Blackout poem (see BlackoutPoem.tsx). Each struck word carries a marker bar:
+   an ink gradient whose width is --f (0..1), set from the pointer "pen".
+   Per-word --h/--y make every pass a little uneven. The trailing space sits
+   inside the span, so neighbouring bars join into one long stroke. */
+.bo-word {
+  background-image: linear-gradient(var(--ink), var(--ink));
+  background-repeat: no-repeat;
+  background-position: 0 var(--y, 52%);
+  background-size: calc(var(--f, 0) * 100%) var(--h, 1.1em);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: background-size 90ms linear;
+}
+.bo-before-keep { background-size: calc(var(--f, 0) * (100% - 0.14em)) var(--h, 1.1em); }
+.bo-keep { position: relative; }
+
+/* Hero registration marks on the outline side of the split headline turn to
+   ink outlines, matching the outlined words (toggled by SplitHeadline). */
+.reg-mark { transition: background-color 120ms ease, box-shadow 120ms ease; }
+.reg-mark.is-outline { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); }

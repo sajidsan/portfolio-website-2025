@@ -5,6 +5,9 @@ import Footer from "@/components/footer"
 import Approach from "@/components/Approach"
 import ServicesListSection from "@/components/ServicesListSection"
 import { Marker, Underline, SketchArrow } from "@/components/Sketch"
+import { SplitHeadline } from "@/components/SplitHeadline"
+import BlackoutPoem from "@/components/BlackoutPoem"
+import { useRef } from "react"
 
 const thinkingPosts = [
   {
@@ -22,6 +25,7 @@ const thinkingPosts = [
 const LINKEDIN = "https://www.linkedin.com/in/sajidreshamwala"
 
 export default function HomePage() {
+  const headlineBand = useRef<HTMLDivElement>(null)
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────────
@@ -33,41 +37,64 @@ export default function HomePage() {
 
           {/* Row A — crosshair + byline */}
           <div className="relative z-[1] grid-rule flex items-stretch h-20 sm:h-28">
-            {/* Printer's crop mark: unboxed, thin, clearly not a control */}
-            <svg className="absolute left-3 top-3" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-              <path d="M0 6 H12 M6 0 V12" stroke="var(--ink)" strokeWidth="1" opacity="0.55" />
+            {/* Printer's crop mark: unboxed, thin, clearly not a control. Top-right, clear of the headshot */}
+            <svg className="absolute right-3 top-3 hidden sm:block" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+              <path d="M6 6 H18 M12 0 V12" stroke="var(--ink)" strokeWidth="1" opacity="0.55" />
             </svg>
             <ScrollReveal delay={0.05} className="self-end">
-              <p className="pl-10 sm:pl-12 pr-4 pb-4 text-[18px] sm:text-[21px] leading-tight" style={{ color: "var(--fuchsia)" }}>
-                Collaborative product design, Sajid Reshamwala
-              </p>
+              <div className="flex items-center gap-3 sm:gap-4 pl-4 sm:pl-5 pr-4 pb-3 sm:pb-4">
+                {/* Headshot sits with the byline so the name has a face above the fold.
+                    Left edge lines up with the headline; -2px optical overshoot for the circle. */}
+                <img
+                  src="/images/photo-me-288.png"
+                  alt=""
+                  width={72}
+                  height={72}
+                  className="shrink-0 w-12 h-12 sm:w-[72px] sm:h-[72px] -ml-0.5"
+                  fetchPriority="high"
+                />
+                <p className="text-[18px] sm:text-[21px] leading-tight" style={{ color: "var(--fuchsia)" }}>
+                  Collaborative product design, Sajid Reshamwala
+                </p>
+              </div>
             </ScrollReveal>
           </div>
 
           {/* Row B — headline band */}
-          <div className="relative z-[1] grid-rule px-4 sm:px-5 pt-10 sm:pt-14 pb-8 sm:pb-10">
+          <div ref={headlineBand} className="relative z-[1] grid-rule px-4 sm:px-5 pt-10 sm:pt-14 pb-8 sm:pb-10">
             <span className="reg-mark" style={{ top: 16, left: 16 }} aria-hidden="true" />
             <span className="reg-mark" style={{ top: 16, right: 16 }} aria-hidden="true" />
             <span className="reg-mark" style={{ bottom: 16, left: 16 }} aria-hidden="true" />
             <span className="reg-mark" style={{ bottom: 16, right: 16 }} aria-hidden="true" />
 
             <ScrollReveal delay={0.15}>
-              <h1
+              <SplitHeadline
+                bandRef={headlineBand}
                 className="pt-2"
                 style={{
                   fontSize: "clamp(3.6rem, 8.8vw, 10.5rem)",
                   lineHeight: 0.8,
                   color: "var(--ink)",
                 }}
-              >
-                With AI, we can build tools{" "}
-                <Underline weight={4} delay={0.9}>nobody uses</Underline>{" "}
-                <span style={{ color: "var(--fuchsia)" }}>faster than ever.</span>
-              </h1>
+                filled={
+                  <>
+                    With AI, we can build tools{" "}
+                    <Underline weight={4} delay={0.9}>nobody uses</Underline>{" "}
+                    <span style={{ color: "var(--fuchsia)" }}>faster than ever.</span>
+                  </>
+                }
+                outline={
+                  <>
+                    With AI, we can build tools{" "}
+                    <span className="sketch-wrap">nobody uses</span>{" "}
+                    <span style={{ color: "var(--fuchsia)" }}>faster than ever.</span>
+                  </>
+                }
+              />
             </ScrollReveal>
 
             <ScrollReveal delay={0.25}>
-              <div className="mt-8 sm:mt-10 pl-5 grid grid-cols-2 gap-x-6 gap-y-2 sm:flex sm:flex-wrap sm:gap-x-8">
+              <div className="mt-8 sm:mt-10 grid grid-cols-2 gap-x-6 gap-y-2 sm:flex sm:flex-wrap sm:gap-x-8">
                 {["Co-design", "Workshops", "Working builds", "Research"].map((t) => (
                   <span key={t} className="mono-label">{t}</span>
                 ))}
@@ -87,7 +114,7 @@ export default function HomePage() {
                     color: "var(--ink)",
                   }}
                 >
-                  I join your team at kickoff and we design it with the people
+                  I join your team at kickoff and we focus on the people
                   it's for,{" "}
                   <Marker>so what you ship gets used.</Marker>
                 </p>
@@ -209,8 +236,17 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── Blackout poem: secondary motion, plays on its own ───── */}
+      <BlackoutPoem />
+
       {/* ── CTA strip ──────────────────────────────────────────── */}
       <section className="relative overflow-hidden py-20 sm:py-28 px-6 sm:px-10 lg:px-16" style={{ background: "var(--fuchsia)", color: "#fff" }}>
+        {/* Topographic contours: mapping the terrain before you build. Lighter fuchsia, decorative. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{ backgroundImage: "url(/images/topo.svg)", backgroundSize: "cover", backgroundPosition: "center" }}
+        />
         <div className="relative max-w-screen-2xl mx-auto grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-10 items-end">
           <ScrollReveal delay={0.1}>
             <p className="kicker mb-4" style={{ color: "#fff", opacity: 0.85 }}>Let's talk</p>

@@ -41,25 +41,7 @@ export default function AboutPage() {
         style={{ background: "var(--md-sys-color-background)" }}
       >
 
-        <div className="relative z-10 max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-12 items-start">
-          {/* Photo */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="flex flex-col items-center sm:items-start"
-          >
-            <img
-              src="/images/photo-me.png"
-              alt="Sajid Reshamwala"
-              className="w-28 h-28 sm:w-36 sm:h-36 object-cover object-top"
-              style={{
-                borderRadius: "var(--md-sys-shape-corner-extra-large)",
-                boxShadow: "var(--md-sys-elevation-level2)",
-              }}
-            />
-          </motion.div>
-
+        <div className="relative z-10 max-w-5xl mx-auto">
           {/* Intro text */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}

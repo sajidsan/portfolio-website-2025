@@ -18,7 +18,7 @@ export default function Footer() {
       }}
     >
       <div className="max-w-screen-2xl mx-auto px-6 sm:px-10 lg:px-16 py-16">
-        <div className="cat-wink flex items-end gap-4 sm:gap-6 mb-12">
+        <div className="cat-wink flex items-end gap-4 sm:gap-6 mb-5 sm:mb-6">
         <p
           className="uppercase"
           style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(3.5rem, 14vw, 13rem)", lineHeight: 0.82, color: "#fff" }}
@@ -27,6 +27,13 @@ export default function Footer() {
         </p>
         <CatFace className="shrink-0 w-[56px] h-[56px] sm:w-[120px] sm:h-[120px] mb-1 sm:mb-3" />
         </div>
+        {/* Tagline: the line the blackout poem leaves behind, carried into the sign-off */}
+        <p
+          className="mb-12 font-semibold"
+          style={{ fontSize: "clamp(1.4rem, 2.6vw, 2.4rem)", lineHeight: 1.15, color: "#fff" }}
+        >
+          Build something <span style={{ whiteSpace: "nowrap" }}>people will use.</span>
+        </p>
         <div className="grid grid-cols-1 sm:grid-cols-[2fr_1fr] gap-12 mb-12">
           {/* Brand */}
           <div>
