@@ -86,7 +86,7 @@ export default function HomePage() {
                 outline={
                   <>
                     With AI, we can build tools{" "}
-                    <span className="sketch-wrap">nobody uses</span>{" "}
+                    nobody uses{" "}
                     <span style={{ color: "var(--fuchsia)" }}>faster than ever.</span>
                   </>
                 }

@@ -6,7 +6,7 @@
    Use sparingly: one mark per moment, more as you approach Writing.
 ────────────────────────────────────────────────────────────── */
 import { motion, useReducedMotion } from "framer-motion"
-import type { ReactNode } from "react"
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 
 const draw = (reduce: boolean | null, delay = 0) =>
   reduce
@@ -26,7 +26,16 @@ export function Marker({ children }: { children: ReactNode }) {
   return <span className="marker"><span className="marker-ink">{children}</span></span>
 }
 
-/* Loose two-pass pen underline. */
+/* Loose two-pass pen underline.
+   Drawn as a background on the inline text (not a box around it), with
+   box-decoration-break: clone, so when the phrase wraps each line gets its
+   own stroke. It draws in left to right once it scrolls into view. The SVG
+   is a data URI, so a var(--token) color is resolved to its value first. */
+const UNDERLINE_PATHS = [
+  { d: "M3 11 C70 5 150 6 297 8", w: 1 },
+  { d: "M18 19 C100 13 200 15 284 14", w: 0.8 },
+]
+
 export function Underline({
   children,
   color = "var(--ink)",
@@ -39,21 +48,46 @@ export function Underline({
   delay?: number
 }) {
   const reduce = useReducedMotion()
+  const ref = useRef<HTMLSpanElement>(null)
+  const [ink, setInk] = useState<string | null>(null)
+  const [drawn, setDrawn] = useState(false)
+
+  useLayoutEffect(() => {
+    const m = color.match(/^var\((--[\w-]+)\)$/)
+    const el = ref.current
+    setInk(m && el ? getComputedStyle(el).getPropertyValue(m[1]).trim() || "#111" : color)
+  }, [color])
+
+  useEffect(() => {
+    if (reduce) { setDrawn(true); return }
+    const el = ref.current
+    if (!el) return
+    let t = 0
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { t = window.setTimeout(() => setDrawn(true), delay * 1000); io.disconnect() }
+    }, { threshold: 0.8 })
+    io.observe(el)
+    return () => { io.disconnect(); window.clearTimeout(t) }
+  }, [reduce, delay])
+
+  const svg = ink
+    ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 24" preserveAspectRatio="none">` +
+      UNDERLINE_PATHS.map((p) =>
+        `<path d="${p.d}" fill="none" stroke="${ink}" stroke-width="${weight * p.w}" stroke-linecap="round"/>`).join("") +
+      `</svg>`
+    : null
+
   return (
-    <span className="sketch-wrap">
+    <span
+      ref={ref}
+      className="sketch-underline-text"
+      style={{
+        backgroundImage: svg ? `url("data:image/svg+xml,${encodeURIComponent(svg)}")` : undefined,
+        backgroundSize: `${drawn ? 100 : 0}% 0.2em`,
+        transition: reduce ? "none" : "background-size 0.75s cubic-bezier(0.65, 0, 0.35, 1)",
+      }}
+    >
       {children}
-      <svg className="sketch-underline" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
-        <motion.path
-          d="M3 11 C70 5 150 6 297 8"
-          fill="none" stroke={color} strokeWidth={weight} strokeLinecap="round"
-          {...draw(reduce, delay)}
-        />
-        <motion.path
-          d="M18 19 C100 13 200 15 284 14"
-          fill="none" stroke={color} strokeWidth={weight * 0.8} strokeLinecap="round"
-          {...draw(reduce, delay + 0.35)}
-        />
-      </svg>
     </span>
   )
 }

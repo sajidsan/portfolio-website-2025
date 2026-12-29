@@ -406,6 +406,13 @@ p, li, figcaption, dd { text-wrap: pretty; }
 }
 .marker-ink { position: relative; }  /* text paints above all swashes */
 .sketch-wrap { position: relative; display: inline-block; }
+/* Underline as a per-line background (see Underline in Sketch.tsx). The stroke sits at
+   the bottom of each line box, just under the descenders. */
+.sketch-underline-text {
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
 .sketch-underline {
   position: absolute; left: -2%; width: 104%;
   bottom: -0.16em; height: 0.2em;
