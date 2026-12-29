@@ -19,9 +19,9 @@ import { useReducedMotion } from "framer-motion"
 
 const BRIEF =
   "Program kickoff. Phase one of the platform rebuild spans four teams, two vendors, a data migration, " +
-  "three integrations, and a compliance review. Every workstream is [building] [for] its own milestones " +
+  "three integrations, and a compliance review. Every workstream is [building] [for] [use] cases it scoped on its own, " +
   "against a fixed launch date, and nobody owns how the pieces fit together or what the people who " +
-  "will [use] it actually need. The plan cuts discovery to protect the schedule, which leadership " +
+  "will use it actually need. The plan cuts discovery to protect the schedule, which leadership " +
   "says [means] [building] [faster.] Meanwhile the risk quietly moves to Q4, the rework is already " +
   "scoped as phase two, and nobody wants to say out loud that you only build it once."
 
