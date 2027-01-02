@@ -1,7 +1,7 @@
 /* ──────────────────────────────────────────────────────────────
    BlackoutPoem — a found poem, made the way you make one with a
-   newspaper and a marker. A kickoff brief for a sprawling program is
-   blacked out until only the brief worth building is left.
+   newspaper and a marker. A short passage on why we build at all is
+   blacked out until only the idea underneath is left.
 
    The pointer is the marker. Every struck word before the pen in
    reading order is blacked out: lines above the pen fully, and on the
@@ -18,12 +18,13 @@ import { useEffect, useRef } from "react"
 import { useReducedMotion } from "framer-motion"
 
 const BRIEF =
-  "Program kickoff. Phase one of the platform rebuild spans four teams, two vendors, a data migration, " +
-  "three integrations, and a compliance review. Every workstream is [building] [for] [use] cases it scoped on its own, " +
-  "against a fixed launch date, and nobody owns how the pieces fit together or what the people who " +
-  "will use it actually need. The plan cuts discovery to protect the schedule, which leadership " +
-  "says [means] [building] [faster.] Meanwhile the risk quietly moves to Q4, the rework is already " +
-  "scoped as phase two, and nobody wants to say out loud that you only build it once."
+  "Nobody needs more software. The only reason to build anything is to make a real person's day a " +
+  "little better, so every product decision is quietly a bet about someone's life. When a team is " +
+  "[building]\u00a0[for]\u00a0[use] instead of for the roadmap or the demo, the questions change: who is this " +
+  "for, what gets in their way, and what would actually help. Time spent with the people we're " +
+  "building for isn't a detour from the work. It [means]\u00a0[building] the right thing first, finding " +
+  "the places where we can add real value to their lives, and getting there a lot [faster.] " +
+  "Everything else is just features."
 
 const POEM = "building for use means building faster"
 
@@ -59,6 +60,11 @@ export default function BlackoutPoem() {
         const r = b.getBoundingClientRect()
         const f = at.y >= r.bottom ? 1 : at.y < r.top ? 0 : Math.min(1, Math.max(0, (at.x - r.left) / r.width))
         b.style.setProperty("--f", f.toFixed(3))
+        // the short bar only makes sense when the surviving word is on the same line
+        if (b.dataset.bk) {
+          const next = b.nextElementSibling?.getBoundingClientRect()
+          b.classList.toggle("bo-before-keep", !!next && Math.abs(next.top - r.top) < 2)
+        }
       }
     }
     const kick = () => { if (!raf) raf = requestAnimationFrame(paint) }
@@ -87,7 +93,7 @@ export default function BlackoutPoem() {
       <div className="max-w-screen-2xl mx-auto flex justify-center">
         <div ref={ref} style={{ width: "100%", maxWidth: "54ch", fontSize: "clamp(1.05rem, 1.35vw, 1.3rem)" }}>
           <p className="sr-only">
-            A kickoff brief for a sprawling, many-team program, blacked out with a marker until one sentence remains: {POEM}.
+            A short passage on why we build, blacked out with a marker until one sentence remains: {POEM}.
           </p>
           <p
             ref={paraRef}
@@ -110,6 +116,7 @@ export default function BlackoutPoem() {
                 <span
                   key={i}
                   className={beforeKeep ? "bo-word bo-before-keep" : "bo-word"}
+                  data-bk={beforeKeep ? "1" : undefined}
                   style={{
                     ["--h" as string]: `${1.1 + jitter(i, 2) * 0.1}em`,
                     ["--y" as string]: `${52 + jitter(i, 3) * 8}%`,

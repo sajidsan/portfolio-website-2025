@@ -157,10 +157,10 @@ export default function HomePage() {
                 maxWidth: "34ch",
               }}
             >
-              I co-designed the co-creation program behind{" "}
-              <Underline color="var(--orange)" weight={10} delay={0.5}>Bard and Gemini</Underline> and helped
-              ship Relay. Over eighteen months I ran twelve of those engagements, then
-              turned the method into a playbook other teams used to run their own.
+              I co-designed the {"co\u2011creation"} program that helped ship{" "}
+              <Underline color="var(--orange)" weight={10} delay={0.5}>Bard and Gemini</Underline>, twelve
+              engagements over eighteen months, and helped ship Relay. The method became a
+              playbook other teams used.
             </p>
           </ScrollReveal>
         </div>
